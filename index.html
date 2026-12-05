@@ -1,0 +1,2247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shanghai · the Bund · Nanjing Road | 10–14 Dec 2026</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e6e9ee">
+<link rel="preload" href="fonts/outfit-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-thai-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Pudong at night: concrete, river black, window-light amber. Red is only for Chinese a driver has to read. */
+  @font-face { font-family:"City"; src:url(fonts/outfit-400.woff2) format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"City"; src:url(fonts/outfit-500.woff2) format("woff2"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"City"; src:url(fonts/outfit-600.woff2) format("woff2"); font-weight:600 700; font-display:swap; }
+  /* Thai only. IBM Plex Sans Thai is the grotesque that sits next to Outfit. */
+  @font-face { font-family:"Thai"; src:url(fonts/plex-thai-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0E00-0E7F; }
+  @font-face { font-family:"Thai"; src:url(fonts/plex-thai-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0E00-0E7F; }
+  @font-face { font-family:"Thai"; src:url(fonts/plex-thai-600.woff2) format("woff2"); font-weight:600 700; font-display:swap; unicode-range:U+0E00-0E7F; }
+  :root {
+    --snow:#e6e9ee; --paper:#f5f6f8; --ink:#12151c; --mute:#5e6772; --line:#d3dae3; --line-soft:#e4e9ef;
+    --lake:#17304f; --lake-deep:#081018; --lake-tint:#e5eef6; --larch:#9a5c0c; --larch-soft:rgb(154 92 12 / 16%);
+    --led:#f0c56b;
+    --chili:#b42318; --chili-line:rgb(180 35 24 / 22%);
+    --ok:#1f6b52; --warn:#8a5a12; --warnbg:#f6f1e4; --warnline:#e4dcc8;
+    --r-card:18px; --r-field:4px; --r-pill:3px;
+    --shadow:0 1px 0 rgb(18 21 28 / 5%), 0 18px 40px -28px rgb(18 21 28 / 24%);
+    --serif:"City","Thai",ui-sans-serif,sans-serif;
+    --sans:"City","Thai",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    --zh:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--snow); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; font-family:var(--sans); }
+  main { max-width:760px; margin:0 auto; padding:0 20px 24px; }
+  h1, h2, h3 { font-family:var(--sans); font-weight:500; letter-spacing:-.03em; }
+
+  /* hero */
+  .hero { position:relative; min-height:min(88svh,820px); display:flex; align-items:flex-end; overflow:hidden; color:#fff; background:var(--lake-deep); }
+  .hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgb(8 16 24 / 42%) 0%,rgb(8 16 24 / 0%) 28%,rgb(8 16 24 / 8%) 48%,rgb(8 16 24 / 92%) 100%); }
+  /* countdown to the first flight, then the day of the trip */
+  .cd { display:inline-block; margin:0 0 24px; padding:14px 18px 12px; border:1px solid rgb(255 255 255 / 18%); border-radius:var(--r-field); background:rgb(8 16 24 / 46%); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2); }
+  .cd:empty { display:none; }
+  .hero .cd p { margin:0; padding:0; border:0; max-width:none; }
+  .hero .cd-cap { display:flex; align-items:center; gap:10px; margin:0 0 10px; font-size:.68rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--led); }
+  .cd-cap::before, .cd-cap::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,rgb(240 197 107 / 60%)); }
+  .cd-cap::after { background:linear-gradient(90deg,rgb(240 197 107 / 60%),transparent); }
+  .cd-units { display:flex; justify-content:center; align-items:flex-end; gap:clamp(10px,4vw,22px); }
+  .cd-unit { display:flex; flex-direction:column; align-items:center; min-width:2ch; }
+  .cd-unit b { font-family:var(--sans); font-size:clamp(2.6rem,12vw,3.8rem); font-weight:500; line-height:.9; letter-spacing:-.04em; font-variant-numeric:lining-nums tabular-nums; }
+  .cd-unit small { margin-top:6px; font-size:.62rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgb(255 255 255 / 70%); }
+  .cd-sep { align-self:flex-start; margin-top:.35em; width:1px; height:clamp(2rem,9vw,2.9rem); background:rgb(255 255 255 / 28%); }
+  .cd-unit.sec b { color:var(--led); }
+  .cd-trip b { font-family:var(--sans); font-size:clamp(2.6rem,12vw,3.8rem); font-weight:500; line-height:.9; letter-spacing:-.04em; }
+  .cd-trip b small { font-size:.45em; color:rgb(255 255 255 / 60%); }
+  .hero .cd-trip p:last-child:not(.cd-cap) { margin-top:8px; font-size:.9rem; }
+  .hero-inner { position:relative; z-index:1; width:100%; max-width:760px; margin:0 auto; padding:0 20px 34px; text-align:center; }
+  .hero h1 { margin:0; font-size:clamp(2.9rem,14vw,4.6rem); font-weight:500; line-height:.92; letter-spacing:-.045em; text-wrap:balance; }
+  .hero p { margin:16px auto 0; padding-top:14px; border-top:1px solid rgb(255 255 255 / 28%); font-size:.9rem; letter-spacing:.01em; color:rgb(255 255 255 / 86%); max-width:44ch; }
+
+  /* day strip: an altitude ridge through each day's highest point */
+  nav { position:sticky; top:0; z-index:10; display:grid; grid-template-columns:repeat(5,1fr); margin:0 -20px; padding:calc(10px + env(safe-area-inset-top)) 14px 8px;
+        background:color-mix(in srgb,var(--snow) 86%,transparent); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); border-bottom:1px solid var(--line); }
+  .ridge { grid-row:1; grid-column:1 / -1; width:100%; height:34px; overflow:visible; pointer-events:none; }
+  .ridge path { fill:url(#ridge-fill); }
+  .ridge polyline { fill:none; stroke:#8d99a8; stroke-width:1.25; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  nav a { grid-row:1; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:1px; min-height:70px; padding-top:34px; color:var(--mute); text-decoration:none; line-height:1.15; -webkit-tap-highlight-color:transparent; }
+  nav .peak { position:absolute; left:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; border-radius:50%; background:var(--snow); border:1.25px solid #8d99a8; transition:all .2s; }
+  nav small { font-size:.7rem; letter-spacing:.02em; }
+  nav b { font-family:var(--serif); font-size:1.08rem; font-weight:500; font-variant-numeric:lining-nums; }
+  nav a.active { color:var(--ink); }
+  nav a.active .peak { width:11px; height:11px; margin:-5.5px 0 0 -5.5px; background:var(--larch); border-color:var(--larch); box-shadow:0 0 0 4px var(--larch-soft); }
+  nav a.today small { color:var(--larch); font-weight:650; }
+  nav a.today .peak { background:var(--larch); border-color:var(--larch); }
+  /* opening: the ridge draws left to right and a gold dot climbs with it to today */
+  nav.intro .ridge { animation:ridge-draw var(--intro-ms) linear both; }
+  nav.intro .peak { animation:peak-in .25s ease-out both; animation-delay:calc(var(--intro-ms) * var(--at)); }
+  .climber { position:absolute; left:0; top:0; z-index:1; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%; background:var(--larch); box-shadow:0 0 0 4px var(--larch-soft); pointer-events:none; }
+  @keyframes ridge-draw { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+  @keyframes peak-in { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:scale(1); } }
+
+  h2.block { margin:52px 0 16px; font-size:2rem; line-height:1.05; }
+  .card { background:var(--paper); border-radius:var(--r-card); padding:18px 20px; margin:12px 0; box-shadow:var(--shadow); }
+
+  /* flights: a dark boarding-pass panel */
+  .flight { position:relative; background:var(--lake-deep); color:#fff; border-radius:var(--r-card); box-shadow:var(--shadow); margin:12px 0; overflow:hidden; }
+  .f-head { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:16px 20px 0; color:rgb(255 255 255 / 70%); font-size:.8rem; letter-spacing:.01em; }
+  .f-head .chip { padding:0; color:#fff; font-weight:500; font-size:.8rem; }
+  .f-route { display:grid; grid-template-columns:auto 1fr auto; align-items:end; gap:12px; padding:10px 20px 20px; }
+  .f-end b { display:block; font-family:var(--sans); font-size:2.6rem; font-weight:500; line-height:1; letter-spacing:-.04em; font-variant-numeric:lining-nums; }
+  .f-end span { display:block; margin-top:8px; font-size:.86rem; font-weight:600; letter-spacing:.08em; color:var(--led); }
+  .f-end small { display:block; font-size:.76rem; color:rgb(255 255 255 / 62%); line-height:1.3; }
+  .f-end.to { text-align:right; }
+  .f-mid { align-self:center; text-align:center; color:rgb(255 255 255 / 62%); font-size:.72rem; padding-bottom:18px; }
+  .f-mid .f-line { display:flex; align-items:center; gap:6px; margin-top:4px; color:var(--led); }
+  .f-mid .f-line::before, .f-mid .f-line::after { content:""; flex:1; border-top:1px solid rgb(255 255 255 / 24%); }
+  .f-line svg { flex:none; width:18px; height:18px; stroke-width:1.5; transform:rotate(45deg); }
+  .flight-note { margin:4px 2px 0; color:var(--mute); font-size:.78rem; }
+
+  /* open items */
+  .warn { background:var(--warnbg); border:1px solid var(--warnline); box-shadow:none; }
+  .warn summary { display:flex; align-items:center; min-height:28px; color:var(--warn); font-weight:600; font-size:.9rem; cursor:pointer; }
+  .warn ul { margin:10px 0 0; padding-left:20px; font-size:.88rem; }
+  .warn li { margin:5px 0; }
+  .todo { list-style:none; padding-left:0 !important; }
+  .todo li + li { border-top:1px solid var(--warnline); }
+  .todo label { display:flex; align-items:flex-start; gap:12px; min-height:44px; padding:10px 0; cursor:pointer; line-height:1.45; }
+  .todo input { flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--ok); }
+  .todo input:checked + span { color:var(--mute); text-decoration:line-through; }
+  .warn.all-done { background:var(--paper); border-color:transparent; box-shadow:var(--shadow); }
+  .warn.all-done summary { color:var(--ok); }
+  .warn.all-done .todo li + li { border-color:var(--line-soft); }
+
+  /* tonight's hotel, shown only during the trip */
+  .tonight { margin-top:22px; }
+  .tonight-h { margin:0; font-size:1.25rem; line-height:1.2; }
+  .tonight-h::before { content:""; display:inline-block; width:7px; height:7px; margin:0 10px 3px 0; border-radius:50%; background:var(--larch); box-shadow:0 0 0 4px var(--larch-soft); }
+  .tonight .txt { padding:6px 0 0; }
+
+  /* days: photo with the title set on it, timeline on the page */
+  .day { margin:44px 0 0; scroll-margin-top:calc(92px + env(safe-area-inset-top)); }
+  .cover { position:relative; display:flex; align-items:flex-end; min-height:230px; margin:0 -20px; color:#fff; background:var(--lake-deep); overflow:hidden; }
+  .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .cover::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgb(8 16 24 / 0%) 25%,rgb(8 16 24 / 90%) 100%); }
+  .cover > div { position:relative; z-index:1; padding:20px; }
+  .dlabel { font-size:.8rem; font-weight:500; letter-spacing:.02em; color:rgb(255 255 255 / 84%); }
+  .day.today .dlabel::before { content:""; display:inline-block; width:7px; height:7px; margin:0 8px 1px 0; border-radius:50%; background:var(--larch); box-shadow:0 0 0 3px rgb(154 92 12 / 32%); }
+  .th-line { margin:8px 0 0; font-size:1.05rem; letter-spacing:.01em; color:rgb(255 255 255 / 82%); }
+  .cover h2 { margin:6px 0 0; font-size:2rem; font-weight:500; line-height:1.05; letter-spacing:-.03em; text-wrap:balance; }
+  /* Thai reading in brackets after a place name: smaller and quieter than the name */
+  .th { font-family:var(--sans); font-weight:500; letter-spacing:0; opacity:.78; white-space:nowrap; }
+  .t .th { font-size:.94em; }
+  .dsub { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; font-size:.86rem; color:var(--mute); border-bottom:1px solid var(--line); }
+  .dsub-tools { flex:none; display:flex; gap:6px; }
+  .picks { padding:4px 0 8px; }
+  .picks .sub { margin:18px 0 6px; }
+  .pick { display:grid; grid-template-columns:64px minmax(0,1fr) auto; gap:12px; align-items:start; padding:10px 0; border-top:1px solid var(--line-soft); }
+  .pick-photo { width:64px; height:64px; object-fit:cover; border-radius:var(--r-field); background:var(--lake-tint); }
+  .pick-txt { min-width:0; }
+  .pick-txt b { display:block; font-weight:600; line-height:1.3; }
+  .pick-txt small { display:block; margin-top:2px; color:var(--mute); font-size:.78rem; }
+  .pick-zh { display:block; min-height:32px; margin-top:2px; padding:0; border:0; background:none; font-family:var(--zh); font-size:1rem; color:var(--chili); text-align:left; cursor:pointer; }
+  .pick .icon-btn { min-width:44px; min-height:44px; margin-top:-8px; }
+  .pick-photo { margin-top:3px; }
+  .picks-more { margin-top:10px; color:var(--ink); border-color:var(--ink); min-height:44px; }
+  .dsub .icon-btn, .guide-bar .icon-btn { min-height:44px; padding:0 12px 0 10px; color:var(--ink); background:transparent; border-color:var(--ink); }
+  .not-booked { color:var(--warn); font-weight:600; }
+
+  /* timeline: time column, hairline rail, content */
+  ul.tl { list-style:none; margin:0; padding:8px 0 0; }
+  .ev { display:grid; grid-template-columns:15px 1fr; gap:0 14px; scroll-margin-top:calc(104px + env(safe-area-inset-top)); }
+  /* a day's first stop also keeps the day's Guide and Route bar above it in view */
+  .tl > .ev:first-child { scroll-margin-top:calc(180px + env(safe-area-inset-top)); }
+  /* the map button gets its own column beside the time and title rows, so a long title wraps before it */
+  .ev-head { display:contents; }
+  .ev-tools { grid-column:2; grid-row:1 / span 2; align-self:start; display:flex; gap:6px; margin:-8px -2px 0 10px; }
+  .ev-tools .icon-btn { min-height:44px; min-width:44px; }
+  .time { color:var(--mute); font-variant-numeric:tabular-nums; font-size:.8rem; font-weight:600; letter-spacing:.03em; line-height:1.6; }
+  .ev.next .time { color:var(--larch); }
+  .ev.next .time::after { content:"Next"; margin-left:8px; padding:2px 8px; border-radius:var(--r-pill); background:var(--larch); color:#fff; font-size:.7rem; letter-spacing:.04em; vertical-align:1px; }
+  .ev.next .line i { width:11px; height:11px; margin-left:-5.5px; background:var(--larch); border-color:var(--larch); box-shadow:0 0 0 5px var(--larch-soft); }
+  .line { position:relative; }
+  .line::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; margin-left:-.5px; background:var(--line); }
+  .ev:first-child .line::before { top:24px; }
+  .ev:last-child .line::before { bottom:calc(100% - 24px); }
+  .line i { position:absolute; left:50%; top:19px; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:var(--snow); border:1.5px solid var(--lake); }
+  .txt { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; min-width:0; padding:14px 0 16px; font-size:.95rem; }
+  .txt > .time { grid-column:1; min-height:22px; }
+  .txt > .t { grid-column:1; }
+  .txt > .detail, .txt > .zh-row { grid-column:1 / -1; }
+  .txt .t { margin-top:3px; font-weight:560; line-height:1.4; letter-spacing:-.003em; }
+  .t svg { width:16px; height:16px; margin:-3px 6px 0 0; vertical-align:middle; color:var(--larch); stroke-width:1.6; }
+  .chip { display:inline-block; padding:0 8px; border-radius:var(--r-pill); font-size:.75rem; font-weight:600; line-height:1.6; }
+  .detail { margin-top:3px; color:var(--mute); font-size:.85rem; line-height:1.5; }
+  .ev-photo { grid-column:1 / -1; width:100%; aspect-ratio:16 / 10; object-fit:cover; margin:10px 0 2px; border-radius:var(--r-field); background:var(--lake-tint); }
+  .zh-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding:2px 2px 2px 14px; background:var(--paper); border:1px solid var(--chili-line); border-radius:var(--r-field); }
+  .zh { flex:1; min-width:0; min-height:44px; padding:0; border:0; background:none; text-align:left; cursor:pointer; font:inherit; font-family:var(--zh); font-size:1.08rem; line-height:1.3; letter-spacing:.02em; color:var(--chili); }
+  .zh-row .icon-btn { background:none; border-color:transparent; color:var(--chili); }
+  .ref { flex:1; padding:8px 0; font-size:.9rem; color:var(--mute); }
+  .ref b { color:var(--ink); font-weight:650; letter-spacing:.02em; }
+  .icon-btn { gap:6px; justify-content:center; min-height:44px; min-width:44px; padding:0 10px; font:inherit; font-size:.7rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--lake); background:transparent; border:1px solid transparent; border-radius:var(--r-pill);
+          touch-action:manipulation; -webkit-tap-highlight-color:transparent; display:inline-flex; align-items:center; text-decoration:none; cursor:pointer; transition:transform .12s; }
+  .icon-btn svg { width:18px; height:18px; stroke-width:1.4; }
+  .icon-btn:active { transform:scale(.94); }
+  .icon-btn.done { color:var(--ok); }
+  .icon-btn.done svg { animation:pop .28s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes pop { from { opacity:0; transform:scale(.4); } to { opacity:1; transform:scale(1); } }
+
+  /* parks and weather: a card per stop */
+  /* a side-scrolling row that bleeds to the screen edge; the next card peeks in to show there is more */
+  .wx-list { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 -20px; padding:4px 20px 14px; scroll-padding:0 20px; overscroll-behavior-x:contain; }
+  .wx-list::-webkit-scrollbar { display:none; }
+  .wx { flex:0 0 min(82%, 330px); margin:0; padding:16px 18px; scroll-snap-align:start; display:flex; flex-direction:column; }
+  @media (min-width:640px) { .wx-list { margin:0; padding:4px 0 14px; scroll-padding:0; } }
+  .wx header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .wx h3 { margin:0; font-size:1.35rem; line-height:1.15; }
+  .wx header .th { display:block; margin-top:2px; font-size:.85rem; color:var(--mute); }
+  .wx .chip { flex:none; margin-top:3px; background:var(--lake-tint); color:var(--lake); }
+  .wx dl { margin:12px 0 0; }
+  .wx-row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:7px 0; border-top:1px solid var(--line-soft); }
+  .wx-row dt { color:var(--mute); font-size:.82rem; }
+  .wx-row dd { margin:0; font-size:.9rem; text-align:right; font-variant-numeric:tabular-nums; }
+  .wx-row dd b { font-weight:600; }
+  .wx-row.wx-high dd { color:var(--warn); }
+  .wx-note { margin:8px 0 0; padding:7px 10px; border-radius:var(--r-field); background:var(--warnbg); color:var(--warn); font-size:.85rem; line-height:1.4; }
+  .wx-note + .wx-note { margin-top:6px; }
+  table { width:100%; font-variant-numeric:tabular-nums; border-collapse:collapse; font-size:.88rem; }
+  td:first-child { font-weight:600; }
+  td:not(:first-child) { white-space:nowrap; }
+  th, td { text-align:left; padding:11px 8px 11px 0; border-top:1px solid var(--line-soft); }
+  th { color:var(--mute); font-weight:500; font-size:.76rem; letter-spacing:.02em; border-top:0; padding-top:0; }
+  .sub { margin:26px 0 8px; font-family:var(--serif); font-size:1.15rem; color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:18px; }
+  .grid a { display:block; padding:12px 16px; border-radius:var(--r-field); border:1px solid var(--line); color:var(--mute); font-size:.8rem; text-decoration:none; }
+  .grid b { display:block; margin-top:2px; color:var(--ink); font-family:var(--serif); font-size:1.9rem; font-weight:500; line-height:1.1; font-variant-numeric:lining-nums; }
+  .tips { margin:0; padding-left:18px; font-size:.88rem; line-height:1.55; }
+  .tips li { margin:10px 0; padding-left:4px; }
+  .tips li::marker { color:var(--larch); }
+  footer { max-width:760px; margin:40px auto 0; padding:24px 20px calc(100px + env(safe-area-inset-bottom)); text-align:center; color:var(--mute); font-size:.76rem; line-height:1.6; border-top:1px solid var(--line); }
+  footer a { display:inline-block; padding:10px 2px; margin:-10px 0; color:inherit; }
+  #offline-status { margin:0 0 6px; font-weight:600; color:var(--ink); }
+  /* show card: Chinese sized to fill the width, for a driver or a waiter to read at arm's length */
+  .overlay { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; padding:calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); background:#fff; color:var(--chili); text-align:center; animation:fade-in .16s ease-out both; }
+  .show-body { flex:1; min-height:0; overflow:hidden auto; display:flex; flex-direction:column; gap:22px; }
+  /* auto margins centre the stack but, unlike justify-content, never push a tall one off the top */
+  .show-body > :first-child { margin-top:auto; } .show-body > :last-child { margin-bottom:auto; }
+  .show-driver { display:flex; flex-direction:column; align-items:center; gap:2px; padding-bottom:16px; border-bottom:1px solid var(--chili-line); }
+  .show-driver span { font-family:var(--zh); font-size:1.6rem; font-weight:600; line-height:1.3; }
+  .show-driver small, .show-place { color:var(--mute); font-size:.9rem; }
+  .show-entry { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .show-entry + .show-entry { padding-top:22px; border-top:1px solid var(--chili-line); }
+  .overlay .big { width:100%; font-family:var(--zh); font-size:3rem; line-height:1.2; font-weight:600; text-wrap:balance; animation:grow-in .26s cubic-bezier(.2,.9,.3,1) both; }
+  .show-addr { margin-top:6px; color:var(--ink); font-family:var(--zh); font-size:1.25rem; line-height:1.4; }
+  .show-th { color:var(--ink); font-size:1.3rem; font-weight:600; line-height:1.35; }
+  .show-rd { color:#2b4245; font-size:1.1rem; line-height:1.4; }
+  .show-entry .drop { position:absolute; right:0; bottom:-6px; }
+  .show-entry:has(.drop) :is(.show-th, .show-rd) { padding:0 44px; }
+  .show-bar { flex:none; display:flex; justify-content:center; gap:10px; padding-top:14px; }
+  .show-bar button { min-height:48px; padding:0 26px; border:1px solid var(--ink); border-radius:var(--r-pill); background:var(--ink); color:#fff; font:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
+  .show-bar .add { background:transparent; color:var(--ink); }
+  .show-cap { color:var(--mute); font-size:.9rem; }
+  @keyframes fade-in { from { opacity:0; } }
+  @keyframes grow-in { from { opacity:0; transform:scale(.88); } }
+  @media (orientation:landscape) and (max-height:500px) { .show-body { gap:10px; } .show-driver { padding-bottom:8px; } .show-entry + .show-entry { padding-top:10px; } }
+
+  /* 说: the phrase sheet from anywhere, bottom right */
+  .say-fab { position:fixed; z-index:92; right:calc(16px + env(safe-area-inset-right)); bottom:calc(16px + env(safe-area-inset-bottom)); width:58px; height:58px; display:grid; place-items:center; padding:0 0 3px; border:0; border-radius:var(--r-field); background:var(--lake-deep); color:#fff; box-shadow:inset 0 -3px 0 var(--led), 0 10px 24px -8px rgb(8 16 24 / 55%); font-family:var(--zh); font-size:1.65rem; font-weight:600; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .12s; }
+  .say-fab:active { transform:scale(.94); }
+  .ps-scrim { position:fixed; inset:0; z-index:95; background:rgb(8 16 24 / 46%); animation:fade-in .16s ease-out both; }
+  .ps { position:fixed; z-index:96; left:0; right:0; bottom:0; max-width:760px; max-height:min(88svh,900px); margin:0 auto; display:flex; flex-direction:column; background:var(--snow); border-radius:var(--r-card) var(--r-card) 0 0; box-shadow:0 -12px 40px -20px rgb(8 16 24 / 50%); animation:sheet-up .24s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes sheet-up { from { transform:translateY(40%); opacity:0; } }
+  .ps-head { flex:none; display:flex; align-items:center; gap:8px; padding:12px 8px 0 16px; border-bottom:1px solid var(--line); }
+  .ps-head::before { content:""; position:absolute; left:50%; top:6px; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:var(--line); }
+  .ps-tabs { flex:1; display:flex; gap:18px; }
+  .ps-tabs button { min-height:48px; padding:6px 2px 0; border:0; background:none; color:var(--mute); font:inherit; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; box-shadow:inset 0 -1.5px 0 transparent; }
+  .ps-tabs button[aria-selected="true"] { color:var(--ink); box-shadow:inset 0 -1.5px 0 var(--larch); }
+  .ps-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:14px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .ps-adding { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; padding:8px 4px 8px 12px; border:1px solid var(--chili-line); border-radius:var(--r-field); background:var(--paper); color:var(--chili); font-size:.88rem; font-weight:600; }
+  .ps-adding span { font-family:var(--zh); }
+  .ps-h { margin:20px 0 8px; font-family:var(--serif); font-size:1.08rem; font-weight:500; }
+  .ps-h:first-child { margin-top:0; }
+  .ph-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  @media (min-width:640px) { .ph-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .ph-cell { position:relative; display:flex; }
+  .ph-tile { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:92px; padding:11px 12px 10px; text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-field); color:var(--ink); font:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .ph-tile:active { background:var(--lake-tint); }
+  .ph-tile b { font-size:.95rem; font-weight:600; line-height:1.3; }
+  .ph-zh { color:var(--chili); font-family:var(--zh); font-size:1.3rem; font-weight:500; line-height:1.25; }
+  .ph-rd { color:#1f3538; font-size:.98rem; line-height:1.35; }
+  .ph-recent { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:0 16px 2px; }
+  .ph-recent::-webkit-scrollbar { display:none; }
+  .ph-recent .ph-tile { flex:0 0 auto; min-height:0; max-width:62%; padding:8px 12px; }
+  .ph-recent .ph-zh { font-size:1.15rem; }
+  .hotel-tile { width:100%; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 12px; padding:12px 14px; text-align:left; border:0; border-radius:var(--r-field); background:var(--lake-deep); color:#fff; font:inherit; cursor:pointer; box-shadow:inset 0 -3px 0 var(--led); -webkit-tap-highlight-color:transparent; }
+  .hotel-tile svg { grid-row:1 / span 3; width:24px; height:24px; color:var(--led); stroke-width:1.6; }
+  .hotel-tile b { font-family:var(--serif); font-size:1.15rem; font-weight:500; }
+  .hotel-tile small { color:rgb(255 255 255 / 72%); font-size:.8rem; }
+  .hotel-tile span { color:var(--led); font-family:var(--zh); font-size:1.05rem; }
+  /* ¥ amounts carry their baht; the converter types one side and the other follows */
+  .thb { color:var(--lake); font-weight:500; white-space:nowrap; opacity:.85; }
+  .rate-label.stale { color:var(--warn); }
+  .rate-label.stale::after { content:" · may be out of date"; }
+  .cv { display:flex; flex-direction:column; gap:8px; }
+  .cv-line { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:0 12px; padding:12px 16px; text-align:left; border:1px solid var(--line); border-radius:var(--r-field); background:var(--paper); color:var(--ink); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .cv-line.from { border-color:var(--ink); box-shadow:inset 3px 0 0 var(--larch); cursor:default; }
+  .cv-line b { min-width:0; overflow-wrap:anywhere; font-family:var(--serif); font-size:2.6rem; font-weight:500; line-height:1.1; font-variant-numeric:lining-nums; text-align:right; }
+  .cv-line.to b { font-size:2rem; color:var(--lake); }
+  .cv-sym { grid-row:1 / span 2; font-family:var(--serif); font-size:1.6rem; color:var(--mute); }
+  .cv-line small { grid-column:2; color:var(--mute); font-size:.78rem; text-align:right; }
+  .cv-fee { display:flex; align-items:center; gap:10px; min-height:44px; font-size:.88rem; cursor:pointer; }
+  .cv-fee input { flex:none; width:20px; height:20px; margin:0; accent-color:var(--lake); }
+  .cv-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .cv-pad button { min-height:58px; border:1px solid var(--line); border-radius:var(--r-field); background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:1.7rem; font-weight:500; font-variant-numeric:lining-nums; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .cv-pad button:active { background:var(--lake-tint); }
+  .cv-rate { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--mute); font-size:.82rem; }
+  .cv-link { flex:none; min-height:44px; padding:0 2px; border:0; background:none; color:var(--lake); font:inherit; font-size:.82rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .cv-own[hidden] { display:none; }
+  .cv-own { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; }
+  .cv-own label { flex:1 1 160px; font-size:.78rem; color:var(--mute); }
+  .cv-own input { display:block; width:100%; margin-top:4px; padding:10px 12px; font:inherit; font-size:16px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:var(--r-field); }
+  .cv-own button[type=submit] { min-height:44px; padding:0 20px; border:0; border-radius:var(--r-pill); background:var(--lake); color:#fff; font:inherit; font-weight:650; cursor:pointer; }
+  .plan { margin:0; }
+  .plan button { display:block; width:100%; padding:0; border:0; border-radius:var(--r-field); overflow:hidden; background:var(--paper); cursor:zoom-in; -webkit-tap-highlight-color:transparent; }
+  .plan img, .plan svg { display:block; width:100%; height:auto; }
+  .poster button { background:var(--snow); box-shadow:var(--shadow); border-radius:var(--r-card); }
+  .plan figcaption { margin:10px 2px 0; color:var(--mute); font-size:.78rem; }
+  .viewer { position:fixed; inset:0; z-index:100; overflow:auto; padding-top:calc(68px + env(safe-area-inset-top)); background:var(--lake-deep); overscroll-behavior:contain; }
+  .viewer-media { display:block; max-width:none; height:auto; margin:0 auto; cursor:zoom-in; }
+  .viewer.zoomed .viewer-media { cursor:zoom-out; }
+  .viewer-bar { position:fixed; top:calc(12px + env(safe-area-inset-top)); right:12px; display:flex; gap:8px; }
+  .viewer-bar button { min-height:44px; padding:0 20px; border:0; border-radius:var(--r-pill); background:var(--paper); color:var(--ink); font:inherit; font-weight:650; cursor:pointer; box-shadow:0 2px 10px rgb(0 0 0 / 30%); }
+  .viewer-bar button:disabled { color:var(--mute); cursor:progress; }
+  :focus-visible { outline:2px solid var(--larch); outline-offset:3px; }
+  @media (min-width:640px) { .card { padding:24px 28px; } .cover { margin:0; min-height:300px; border-radius:var(--r-card); } .cover h2 { font-size:2.5rem; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; animation:none !important; } }
+  .sheet { position:fixed; inset:0; z-index:90; overflow-y:auto; overscroll-behavior:contain; background:var(--snow); padding:0 16px calc(40px + env(safe-area-inset-bottom)); }
+  .sheet > * { max-width:760px; margin-left:auto; margin-right:auto; }
+  .sheet-bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; margin:0 -16px !important; max-width:none !important; padding:calc(8px + env(safe-area-inset-top)) 16px 8px;
+          background:color-mix(in srgb,var(--snow) 88%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  .sheet-bar h2 { margin:0; font-size:1.2rem; }
+  .sheet-bar button { min-height:44px; padding:0 22px; border:0; border-radius:var(--r-pill); background:var(--lake); color:#fff; font:inherit; font-weight:650; cursor:pointer; }
+  /* guide: a .sheet with two-row bar (back + title, then section pills) */
+  .guide { padding-bottom:calc(150px + env(safe-area-inset-bottom)); }
+  body:has(.guide) .say-fab { bottom:calc(74px + env(safe-area-inset-bottom)); }
+  .guide-bar { flex-wrap:wrap; gap:6px 12px; padding-bottom:10px; }
+  .guide-bar h2 { flex:1; }
+  /* the guide's sections are a bottom tab bar, spread evenly like a phone app's */
+  .gd-pills { position:fixed; z-index:91; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(6,1fr); max-width:none !important; padding:0 max(8px, calc((100vw - 760px) / 2)) env(safe-area-inset-bottom);
+          background:color-mix(in srgb,var(--snow) 90%,transparent); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3); border-top:1px solid var(--line); }
+  .gd-pills a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:58px; padding:6px 0 7px; color:var(--mute); font-size:.6rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; box-shadow:inset 0 1.5px 0 transparent; -webkit-tap-highlight-color:transparent; }
+  .gd-pills a svg { width:21px; height:21px; stroke-width:1.4; }
+  .gd-pills a[aria-current] { color:var(--ink); box-shadow:inset 0 1.5px 0 var(--larch); }
+  .gd-pills a[aria-current] svg { color:var(--larch); }
+  .gd-pills a[data-id="saved"][aria-current] svg { color:var(--chili); fill:var(--chili); }
+  .gd-sec { scroll-margin-top:calc(72px + env(safe-area-inset-top)); }
+  .gd-sec > h2 { margin:32px 0 4px; font-size:2rem; line-height:1.05; }
+  .gd-sec > h2 .th, h2.block .th { font-size:.5em; vertical-align:.35em; }
+  .gd-sec .sub { margin:20px 0 6px; }
+  .gd-sec .ph-tile { min-height:0; padding:9px 11px 8px; }
+  .gd-item { padding:0; overflow:hidden; }
+  .gd-photo { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; background:var(--lake-tint); }
+  .gd-credit { margin:0; padding:6px 20px 0; color:var(--mute); font-size:.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gd-item { margin:8px 0; }
+  .gd-item .gd-row { padding-right:4px; }
+  .gd-item .gd-tools { flex-direction:column; }
+  .gd-item .gd-tools .icon-btn { padding:0; }
+  .gd-item:not(.open) :is(.gd-photo, .gd-credit, .gd-more) { display:none; }
+  .gd-item.open .gd-row :is(.gd-thumb, .gd-mini) { display:none; }
+  .gd-item.open .gd-toggle { padding:12px 4px 4px 20px; }
+  .gd-item.open .gd-name b { font-size:1.4rem; line-height:1.15; }
+  .gd-more { padding:0 20px 8px; }
+  .gd-close { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:44px; margin-top:12px; border:0; border-top:1px solid var(--line-soft); background:none; color:var(--mute); font:inherit; font-size:.7rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+  .gd-close svg { width:16px; height:16px; transform:rotate(90deg); }
+  .gd-tools { flex:none; display:flex; }
+  .heart { color:var(--mute); }
+  .heart[aria-pressed="true"] { color:var(--chili); }
+  .heart[aria-pressed="true"] svg { fill:currentColor; animation:pop .28s cubic-bezier(.3,1.6,.5,1) both; }
+  .ph-cell .heart { position:absolute; top:0; right:0; }
+  .ph-cell:has(.heart) .ph-tile b { padding-right:30px; }
+  .gd-saved-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:24px 0 4px; }
+  .gd-saved-head h2 { margin:0; font-size:2rem; line-height:1.05; }
+  .gd-saved-head h2 .th { font-size:.5em; vertical-align:.35em; }
+  .gd-saved-head .icon-btn { flex:none; min-height:44px; padding:0 12px 0 10px; color:var(--ink); border-color:var(--ink); }
+  .gd-empty { margin:8px 0 0; color:var(--mute); font-size:.9rem; }
+  .gd-list { padding:4px 0; }
+  .gd-row { display:flex; align-items:center; gap:4px; padding:0 8px 0 0; }
+  .gd-list .gd-row + .gd-row { border-top:1px solid var(--line-soft); }
+  .gd-toggle { flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:10px 4px 10px 12px; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .gd-thumb { flex:none; width:64px; height:64px; border-radius:var(--r-pill); object-fit:cover; background:var(--lake-tint); }
+  .gd-name { min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .gd-name b { font-family:var(--serif); font-size:1.08rem; font-weight:500; line-height:1.25; }
+  .gd-th { color:var(--mute); font-size:.85rem; line-height:1.35; }
+  /* one line of tags: a tag that does not fit whole wraps onto a hidden second line */
+  .gd-mini { display:flex; flex-wrap:wrap; gap:4px; max-height:calc(.7rem * 1.6); margin-top:4px; overflow:hidden; }
+  .gd-mini .chip { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--lake-tint); color:var(--lake); font-size:.7rem; }
+  .zh-show { flex:none; color:var(--chili) !important; border-color:var(--chili-line) !important; }
+  .gd-item { scroll-margin-top:calc(124px + env(safe-area-inset-top)); }
+  .gd-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .gd-tags .chip { background:var(--lake-tint); color:var(--lake); }
+  .gd-note { margin:10px 0 0; font-size:.92rem; }
+  .gd-ask { margin:12px 0 -4px; color:var(--mute); font-size:.85rem; }
+  .gd-tip { margin:8px 0; padding:0; }
+  .gd-tip summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:56px; padding:10px 18px 10px 20px; cursor:pointer; list-style:none; }
+  .gd-tip summary::-webkit-details-marker { display:none; }
+  .gd-tip summary::after { content:""; flex:none; width:8px; height:8px; margin-top:-4px; border:solid var(--mute); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:transform .2s; }
+  .gd-tip[open] summary::after { transform:rotate(-135deg); margin-top:4px; }
+  .gd-tip h3 { margin:0; font-size:1.1rem; line-height:1.3; }
+  .gd-tip p { margin:0; padding:0 20px 18px; font-size:.92rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img id="hero-img" alt="" crossorigin="anonymous">
+  <div class="hero-inner">
+    <div class="cd" id="countdown" role="timer" aria-live="off"></div>
+    <h1>Shanghai</h1>
+    <p>10–14 Dec 2026 · four nights by Nanjing Road</p>
+  </div>
+</header>
+
+<main>
+  <nav id="nav"></nav>
+
+  <div id="tonight"></div>
+
+  <h2 class="block">Flights</h2>
+  <div id="flights"></div>
+  <p class="flight-note">Local times. MU8612 lands at 00:15 on Friday 11 Dec, at Pudong Terminal 1. TG665 leaves from Terminal 2.</p>
+
+  <details class="card warn" id="open-items">
+    <summary></summary>
+    <ul class="todo"></ul>
+  </details>
+
+  <h2 class="block">Daily plan</h2>
+  <div id="days"></div>
+
+
+  <h2 class="block">Infographic <span class="th">(แผนเที่ยวในภาพเดียว)</span></h2>
+  <figure class="plan poster">
+    <button type="button" id="poster-btn" aria-label="Open the infographic full screen"></button>
+    <figcaption>Tap to open full screen or save as an image.</figcaption>
+  </figure>
+
+  <h2 class="block">Weather and hours</h2>
+  <div id="places-wx" class="wx-list"></div>
+  <p class="flight-note">Mid-December. The Bund wind feels colder than the number, and the sun sets at 16:52.</p>
+
+  <h2 class="block">Tips and emergency numbers</h2>
+  <div class="card">
+    <ul class="tips">
+      <li>Message the hotel before you fly. You land at 00:15 and reach the desk around 01:30.</li>
+      <li>You arrive at Pudong Terminal 1. The flight home leaves from Terminal 2.</li>
+      <li>Coat, comfortable shoes, and a power bank in your cabin bag. The metro closes around 23:00.</li>
+    </ul>
+    <div class="grid">
+      <a href="tel:110">Police<b>110</b></a><a href="tel:119">Fire<b>119</b></a>
+      <a href="tel:120">Ambulance<b>120</b></a><a href="tel:122">Traffic accident<b>122</b></a>
+    </div>
+  </div>
+</main>
+<footer>
+  <p id="offline-status" role="status">Preparing offline…</p>
+  Photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (licensed by each photographer)
+</footer>
+<button class="say-fab" id="say-fab" type="button" lang="zh-CN" aria-label="Chinese phrases and the hotel address">说</button>
+
+<script>
+/* zh = ชื่อภาษาจีนสำหรับคัดลอกให้คนขับ · map = คำค้นแผนที่ */
+const IMAGES = {
+  bund:"e/e4/A_night_at_the_Bund_in_Shanghai.jpg",
+  bund2:"f/f2/The_Bund_at_night%2C_Shanghai%2C_Aug_10_2023.jpg",
+  nanjing:"c/c0/2024-Apr_Shanghai_East_Nanjing_Road_morning_01.jpg",
+  nanjing2:"a/a5/20090705_Shanghai_Nanjing_Road_0602.jpg",
+  yuyuan:"7/72/Shanghai_-_Yu_Garden_-_0034.jpg",
+  tower:"e/e0/Shanghai_-_Shanghai_Tower_-_0001.jpg",
+  lujiazui:"8/8c/Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu.jpg",
+  pudong:"3/32/Pudong_Shanghai_November_2017_HDR_panorama.jpg",
+  jingan:"b/b8/Jing%27an_Temple_Shanghai_11.jpg",
+  tianzi:"a/a4/Tianzifang_20140309_114717.jpg",
+  bridge:"1/14/Waibaidu_Bridge_Shanghai.jpg",
+  bao:"b/bd/Xiaolongbao.jpg",
+  t1:"d/dd/201908_Pudong_International_Airport_Terminal_1.jpg",
+  t2:"2/22/Pudong_International_Airport_Terminal_2.jpg",
+  bundday:"b/bc/Shanghai_skyline_waterfront_pudong_5166168_69_70.jpg",
+  nanjingnight:"a/a2/East_Nanjing_Road_at_night%2C_Shanghai.jpg",
+  mansion:"4/41/Wukang_Mansion_20251128.jpg",
+  pearl:"1/1f/Oriental_Pearl_Tower_in_Shanghai.jpg",
+  shengjian:"b/ba/Shengjian_Mantou_on_a_Pan.jpg",
+  xintiandi:"c/c2/Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg",
+  square:"f/f1/Fountain_People%27s_Square_Shanghai.jpg",
+  bazaar:"5/51/Yuyuan_Tourist_Mart_gate%2C_Lishui_Road%2C_Shanghai.jpg",
+  citygod:"b/be/20090510_Shanghai_City_God_Temple_6514.jpg",
+  jade:"0/0a/Shanghai_Jade_Buddha_Temple-20150517-RM-095254.jpg",
+};
+// ใช้ลิงก์ตรงของ upload.wikimedia.org เพราะ Special:FilePath ใช้ fetch ข้ามโดเมนไม่ได้ (redirect ไม่มี CORS)
+const HERO = "bund";
+const thumbUrl = (path, w = 960) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${w}px-${path.split("/").pop()}`;
+const imgUrl = key => thumbUrl(IMAGES[key], key === HERO ? 1280 : 960);
+
+const FLIGHTS = [
+  { airline:"China Eastern", no:"MU8612", date:"2026-12-10", dur:"4h 10m", depart:"19:05", arrive:"00:15",
+    note:"Operated by Shanghai Airlines · Boeing 737 · Pudong Terminal 1. The metro has stopped by the time you land",
+    from:{ code:"BKK", city:"Bangkok" }, to:{ code:"PVG", city:"Pudong · T1" } },
+  { airline:"Thai Airways", no:"TG665", date:"2026-12-14", dur:"4h 40m", depart:"17:15", arrive:"20:55",
+    note:"Airbus A350 · leave from Pudong Terminal 2",
+    from:{ code:"PVG", city:"Pudong · T2" }, to:{ code:"BKK", city:"Bangkok" } },
+];
+
+// checkOut is the morning you leave. The night of 10 Dec is the room you reach after midnight.
+const HOTELS = {
+  lusso: { checkIn:"2026-12-10", checkOut:"2026-12-14", short:"SK Lusso, Nanjing Road",
+    name:"SK Lusso (เอสเค ลุสโซ), People's Square · Nanjing Road",
+    zh:"上海外滩南京路步行街SK简奢·逅熙酒店",
+    addr:"上海市黄浦区北京东路668号上海科技京城G区",
+    detail:"4 nights, 10–14 Dec · check-in after 14:00 · check-out before 12:00 · +86 21 2356 0678" },
+};
+const nightHotel = date => Object.values(HOTELS).find(h => h.checkIn <= date && date < h.checkOut);
+const morningHotel = date => Object.values(HOTELS).find(h => h.checkIn < date && date <= h.checkOut);
+const hotelToReturnTo = date => nightHotel(date) ?? morningHotel(date) ?? (date < DAYS[0].date ? Object.values(HOTELS)[0] : null);
+const hotelEv = (time, key) => { const h = HOTELS[key];
+  return { time, text:`Check in: ${h.name}`, th:"เช็กอินที่พัก", detail:h.detail, zh:h.zh, map:h.zh, hotel:key }; };
+
+// map query → Thai name and GCJ-02 [lng, lat]. Hotel pin is the Beijing East Rd / Fujian Middle Rd corner of 科技京城 (OSM has no building centroid). Airport pin is the shared T1/T2 terminal, so the Chinese name is what tells them which door.
+const PLACES = {
+  "上海浦东国际机场1号航站楼": { th:"สนามบินผู่ตง T1", at:[121.80606, 31.150347] },
+  "上海浦东国际机场2号航站楼": { th:"สนามบินผู่ตง T2", at:[121.80606, 31.150347] },
+  "南京东路站":           { th:"สถานีหนานจิงตงลู่", at:[121.484653, 31.238298] },
+  "南京路步行街":         { th:"ถนนคนเดินหนานจิง", at:[121.47982, 31.235741] },
+  "外滩":                { th:"เดอะบันด์", at:[121.492108, 31.233356] },
+  "外白渡桥":             { th:"สะพานไว่ไป่ตู้", at:[121.490228, 31.243338] },
+  "豫园":                { th:"สวนหยูหยวน", at:[121.492449, 31.226944] },
+  "城隍庙":              { th:"ศาลเจ้าเมือง", at:[121.492665, 31.225894] },
+  "南翔馒头店":           { th:"เสี่ยวหลงเปาหนานเซียง", at:[121.491579, 31.226553] },
+  "武康大楼":             { th:"ตึกอู่คัง", at:[121.438352, 31.204388] },
+  "田子坊":              { th:"เถียนจื่อฟาง", at:[121.468655, 31.208413] },
+  "新天地":              { th:"ซินเทียนตี้", at:[121.475235, 31.217389] },
+  "静安寺":              { th:"วัดจิ้งอัน", at:[121.445404, 31.223345] },
+  "人民广场":             { th:"จัตุรัสประชาชน", at:[121.473515, 31.23327] },
+  "玉佛禅寺":             { th:"วัดหยกพุทธะ", at:[121.444399, 31.241827] },
+  "东方明珠":             { th:"หอไข่มุกบูรพา", at:[121.49971, 31.239947] },
+  "上海中心大厦":         { th:"เซี่ยงไฮ้ทาวเวอร์", at:[121.505682, 31.233629] },
+  "老吉士":              { th:"เหลาจี๋ซื่อ", at:[121.437942, 31.20282] },
+  "莱莱小笼":             { th:"เสี่ยวหลงเปาไหลไหล", at:[121.478846, 31.236746] },
+  "小杨生煎":             { th:"เซิงเจียนเสี่ยวหยาง", at:[121.459307, 31.229237] },
+  [HOTELS.lusso.zh]:    { th:"โรงแรมเอสเค ลุสโซ", at:[121.4785, 31.239] },
+};
+
+const OPEN_ITEMS = [
+  { id:"hotel-late", label:"hotel not told about 01:30 arrival", thLabel:"ยังไม่ได้บอกโรงแรม", th:"บอกโรงแรมว่าจะถึงประมาณตีหนึ่ง", text:"Message the hotel before you fly. MU8612 lands at 00:15 on 11 Dec and the taxi gets you there around 01:30. The room is the night of 10 Dec, so ask them to keep it. A line you can send: 航班00:15到浦东T1，大约凌晨1:30到酒店，请保留房间。谢谢。" },
+  { id:"alipay", label:"Alipay not set up", th:"ผูกบัตรใน Alipay และลง Amap ก่อนบิน", text:"Link a Visa or Mastercard in Alipay, and install Amap, before you fly. WeChat Pay is the backup. Bring some cash yuan for the airport taxi in case the card fails. Google, WhatsApp, Instagram and YouTube do not open in China." },
+  { id:"arrival-card", label:"arrival card not filled in", th:"กรอกบัตรขาเข้าจีนก่อนลงเครื่อง", text:"Fill in China's arrival card before landing. A Thai ordinary passport enters visa-free for up to 30 days on a tourist stay." },
+  { id:"tower", label:"tower ticket not booked", thLabel:"ตั๋วหอ เป็นทางเลือก", th:"จองเซี่ยงไฮ้ทาวเวอร์วันอาทิตย์ ถ้าจะขึ้น", text:"Sunday's plan works without it: the Lujiazui riverside faces the Bund and is free. The observation deck is ¥180, real-name, and needs your passport. Sunset is 16:52, so a slot around 16:00 if you book. Last entry 21:30." },
+];
+
+// hours for the sights that have a gate. Yu Garden is closed on Monday 14 Dec, which is why it sits on Saturday.
+const PARKS = [
+  { en:"Yu Garden", th:"หยูหยวน", open:"09:00–16:30", last:"16:00", note:"¥30 ในเดือนธันวาคม · ปิดทุกวันจันทร์" },
+  { en:"The Bund", th:"เดอะบันด์", open:"ตลอดวัน", note:"ฟรี · ไฟตึกฝั่งผู่ตงติดช่วงพลบค่ำ" },
+  { en:"Shanghai Tower", th:"เซี่ยงไฮ้ทาวเวอร์", open:"08:30–22:00", last:"21:30", note:"¥180 · จองชื่อจริง พกพาสปอร์ต" },
+  { en:"Jing'an Temple", th:"วัดจิ้งอัน", open:"เช้า–เย็น", note:"ซื้อตั๋วที่หน้าวัด" },
+];
+const WEATHER = [
+  { en:"Shanghai", th:"เซี่ยงไฮ้", temp:"3–12°C", rise:"06:43", set:"16:52" },
+];
+
+// alt = metres of the day's highest viewpoint. The city is about 4 m; Sunday's deck is 546 m. The nav uses this only as the shape of the day strip.
+const DAYS = [
+  { date:"2026-12-10", alt:4, altAt:"Suvarnabhumi", cover:"pudong", guide:true, title:"Bangkok → Shanghai", th:"กรุงเทพฯ → เซี่ยงไฮ้", sub:"Evening flight. You land after midnight, at Terminal 1", events:[
+    { time:"Before flight", text:"Leave for Suvarnabhumi (สุวรรณภูมิ)", th:"ไปสุวรรณภูมิ", detail:"MU8612 departs 19:05. Shanghai Airlines operates it, so the gate screen may show their flight number beside MU8612." },
+    { flight:0, map:"上海浦东国际机场1号航站楼", photo:"t1" },
+  ]},
+  { date:"2026-12-11", alt:4, altAt:"the Bund", cover:"bund", guide:true, title:"Land, sleep, then the Bund", th:"ถึงตีหนึ่ง แล้วเดินเดอะบันด์", sub:"Metro is closed when you land. Sunset on the Bund is 16:52", needs:"hotel-late", events:[
+    { time:"00:15", text:"Land at Pudong (ผู่ตง) Terminal 1", th:"ถึงผู่ตง T1", detail:"Immigration and bags. Line 2 and the maglev have stopped. Follow the signs for the official taxi queue, 出租车, and ignore ride offers inside the terminal.", zh:"上海浦东国际机场1号航站楼", map:"上海浦东国际机场1号航站楼" },
+    { time:"~01:30", text:"Taxi to the hotel", th:"แท็กซี่ไปโรงแรม", detail:"About 45–70 min at this hour. Show the hotel card. The meter adds a night charge from 23:00 to 05:00. Pay in the Alipay taxi, or in cash if the card is not ready yet.", zh:HOTELS.lusso.zh, map:HOTELS.lusso.zh },
+    hotelEv("~02:00", "lusso"),
+    { time:"13:00", text:"Xiaolongbao at Lai Lai (ไหลไหล), then Nanjing Road", th:"เสี่ยวหลงเปาที่ไหลไหล", detail:"Hotel breakfast is 07:00–10:00, so you will miss it. Go straight to Lai Lai, 天津路506号, the street just south of Nanjing Road. This is the xiaolongbao shop Thai reviews queue for. Order 蟹粉鲜肉小笼 and the fried pork chop. The lunch sitting ends at 14:00, and the shop opens again at 15:00. Then walk east on the pedestrian street. Nanjing East Road metro is about 800 m east of the hotel.", zh:"莱莱小笼", map:"莱莱小笼", photo:"nanjing" },
+    { time:"16:20", text:"The Bund (เดอะบันด์) for sunset", th:"เดอะบันด์ ช่วงพระอาทิตย์ตก", detail:"About 2.5 km from the hotel, a half-hour walk once you are on the pedestrian street. Sun sets 16:52. Stay for the lights on the Pudong towers. The promenade is free. Waibaidu Bridge (外白渡桥) is a short walk north if you want one more photo.", map:"外滩", photo:"bundday" },
+    { time:"19:00", text:"Walk back along Nanjing Road", th:"เดินกลับตามถนนหนานจิง", detail:"The pedestrian street is the show on the way home. Shen Dacheng (沈大成) at 南京东路636号 is the old snack counter on that walk: 双酿团 and 条头糕. For a table, Haidilao (海底捞) is on the 5th floor of the No.1 Department Store, 南京东路830号. Order 番茄锅 if you do not want the spicy hotpot.", map:"南京路步行街", photo:"nanjingnight" },
+  ]},
+  { date:"2026-12-12", alt:4, altAt:"Yu Garden", cover:"yuyuan", guide:true, title:"Old city, then the French Concession", th:"เมืองเก่า แล้วเขตสัมปทานฝรั่งเศส", sub:"Yu Garden is closed on Monday, so this is the day. Sunset 16:52", events:[
+    { time:"08:40", text:"Metro Line 10 to Yu Garden (หยูหยวน)", th:"สาย 10 ไปหยูหยวน", detail:"From 南京东路 station, Line 10 south to 豫园. Same line as the hotel's station, no change.", zh:"豫园", map:"豫园" },
+    { time:"09:00", text:"Yu Garden when it opens", th:"เข้าสวนหยูหยวน", detail:"09:00–16:30, last entry 16:00, ¥30 in December. The garden is the ticket. The bazaar lanes around it are free and much more crowded.", map:"豫园" },
+    { time:"11:00", text:"Xiaolongbao at Nanxiang (หนานเซียง)", th:"เสี่ยวหลงเปาที่หนานเซียง", detail:"The shop in the bazaar, the one with the queue. Go when you leave the garden. A steamer of soup dumplings. A short walk west, Xian De Lai (鲜得来) at 云南南路36号 is the pork-chop rice cake, 排骨年糕, that the same Thai reviews queue for.", zh:"南翔馒头店", map:"南翔馒头店", photo:"bao" },
+    { time:"13:30", text:"Stay on Line 10 to the French Concession", th:"สาย 10 ต่อไปเขตกงเซสชั่น", detail:"From 豫园 stay on Line 10 to 上海图书馆, then walk to Wukang Road. You want to be there while there is still light." },
+    { time:"14:30", text:"Wukang Road (อู่คังลู่) and Anfu Road (อันฝูลู่)", th:"ถนนอู่คังและอันฝู", detail:"Plane trees, the wedge-shaped Wukang Mansion on the corner, and cafés on Anfu Road one block north. This is the walk. It gets dark at 16:52. Further east on Huaihai Road, 鼎特乐粥面馆 at 淮海中路494号 is the prawn-congee shop in the Thai reviews.", map:"武康大楼", photo:"mansion" },
+    { time:"17:30", text:"Tianzifang (เถียนจื่อฟาง), then dinner", th:"เถียนจื่อฟาง แล้วกินข้าว", detail:"Taxi, or Line 10 back to 一大会址·新天地 and walk. The lanes are the evening. Din Tai Fung (鼎泰丰) is in Xintiandi at 兴业路123弄, the xiaolongbao Thai people already know from Bangkok. Lao Ji Shi (老吉士), Shanghainese, is at 天平路41号 if you would rather eat beside Wukang before you leave that neighbourhood.", zh:"田子坊", map:"田子坊", photo:"tianzi" },
+  ]},
+  { date:"2026-12-13", alt:546, altAt:"Shanghai Tower", cover:"lujiazui", guide:true, title:"Jing'an, then the Pudong skyline", th:"จิ้งอัน แล้วฝั่งผู่ตงตอนพระอาทิตย์ตก", sub:"One metro line each way. The tower is optional", events:[
+    { time:"10:00", text:"Line 2 west to Jing'an Temple (จิ้งอันซื่อ)", th:"สาย 2 ไปวัดจิ้งอัน", detail:"From 南京东路, Line 2 toward 徐泾东, get off at 静安寺. The temple sits on the square above the station. Ticket at the gate.", zh:"静安寺", map:"静安寺", photo:"jingan" },
+    { time:"12:00", text:"Shengjian at Yang's (เสี่ยวหยาง), Wujiang Road", th:"เซิงเจียนที่เสี่ยวหยาง", detail:"Pan-fried buns, crisp on the bottom, soup inside. This branch of 小杨生煎 is on 吴江路, a few minutes from the temple toward West Nanjing Road. It is the chain Thai reviews mean. The Huanghe Road branch, nearer the hotel, is the other queue.", zh:"小杨生煎", map:"小杨生煎", photo:"shengjian" },
+    { time:"14:00", text:"Line 2 east to Lujiazui (ลู่เจียจุ่ย)", th:"สาย 2 ข้ามแม่น้ำไปลู่เจียจุ่ย", detail:"Stay on Line 2, now eastbound, through People's Square and Nanjing East Road, and get off at 陆家嘴. No change of train.", zh:"东方明珠", map:"东方明珠" },
+    { time:"14:40", text:"The riverside, facing the Bund", th:"ทางเดินริมแม่น้ำ ฝั่งผู่ตง", detail:"Walk toward the river. The Oriental Pearl is the tower with the spheres; you do not need to go up it. The view back at the Bund is the point, and it is free.", map:"东方明珠", photo:"pearl" },
+    { time:"16:00", text:"Shanghai Tower (เซี่ยงไฮ้ทาวเวอร์), if you booked", th:"ขึ้นหอ ถ้าจองไว้", detail:"Observatory on floors 118–119, 546 m, ¥180, last entry 21:30. Bring the passport you booked with. If you have no ticket, stay on the riverside for sunset at 16:52 and the lights after.", zh:"上海中心大厦", map:"上海中心大厦", photo:"tower" },
+    { time:"18:30", text:"Line 2 home, dinner near the hotel", th:"สาย 2 กลับ กินข้าวใกล้ที่พัก", detail:"陆家嘴 back to 南京东路, then the walk to the hotel. A ferry crosses the river near Dongchang Road if you would rather arrive at the Bund on the water.", map:"南京东路站" },
+  ]},
+  { date:"2026-12-14", alt:4, altAt:"Pudong T2", cover:"nanjing", guide:true, title:"Shanghai → Bangkok", th:"เซี่ยงไฮ้ → กรุงเทพฯ", sub:"Check out by 12:00. The flight leaves Terminal 2 at 17:15", events:[
+    { time:"09:00", text:"Breakfast and bags", th:"กินเช้า เก็บกระเป๋า", detail:"Yu Garden is closed today. A last walk only works if you are back, checked out and in a taxi by 12:15." },
+    { time:"11:30", text:"Check out", th:"เช็กเอาต์", detail:"The desk wants you out before 12:00. The hotel can hold a bag for a few minutes if the taxi is late.", zh:HOTELS.lusso.zh, map:HOTELS.lusso.zh },
+    { time:"12:15", text:"Taxi to Pudong Terminal 2", th:"แท็กซี่ไปผู่ตง T2", detail:"About 50–70 min. Show 浦东机场2号航站楼. You landed at Terminal 1; this flight leaves from Terminal 2. Aim to be at the terminal by 14:15. Backup if you cannot get a taxi: Line 2 from 南京东路 to 浦东国际机场, about 80 min, so you would leave the hotel earlier.", zh:"上海浦东国际机场2号航站楼", map:"上海浦东国际机场2号航站楼", photo:"t2" },
+    { flight:1, map:"上海浦东国际机场2号航站楼" },
+  ]},
+];
+
+const GUIDE = [
+  { id:"see", title:"Places", th:"ที่เที่ยว", groups:[
+    { title:"Around the hotel", items:[
+      { id:"bund", name:"The Bund", zh:"外滩", th:"เดอะบันด์", at:[121.492108, 31.233356], photo:"e/e4/A_night_at_the_Bund_in_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"The riverside walk facing Pudong. Come before 16:52 so you see the skyline in daylight, then stay for the lights. Free, and it does not close.", tags:["Free", "Sunset 16:52", "About 2.5 km from the hotel"] },
+      { id:"nanjing-road", name:"Nanjing Road Pedestrian Street", zh:"南京路步行街", th:"ถนนคนเดินหนานจิง", at:[121.47982, 31.235741], photo:"c/c0/2024-Apr_Shanghai_East_Nanjing_Road_morning_01.jpg", photoCredit:"Wikimedia Commons", note:"The walking street from the metro toward the Bund. Department stores, snack shops and, after dark, the lights. The hotel is north of its west end.", tags:["Free", "Best after dark", "南京东路 station, lines 2 and 10"] },
+      { id:"waibaidu", name:"Waibaidu Bridge", zh:"外白渡桥", th:"สะพานไว่ไป่ตู้", at:[121.490228, 31.243338], photo:"1/14/Waibaidu_Bridge_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"The steel bridge at the north end of the Bund, over Suzhou Creek. A ten-minute walk from the main Bund photo spot.", tags:["Free", "North end of the Bund"] },
+      { id:"peoples-square", name:"People's Square", zh:"人民广场", th:"จัตุรัสประชาชน", at:[121.473515, 31.23327], photo:"f/f1/Fountain_People%27s_Square_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"The open square between the hotel and Jing'an: park, pigeons, and the metro interchange for lines 1, 2 and 8. The museum building on the square is running one ticketed exhibition during this trip. The permanent galleries are at the East branch.", tags:["Free", "Line 1, 2 or 8", "Walk from the hotel"] },
+    ]},
+    { title:"Old city, Saturday", items:[
+      { id:"yuyuan", name:"Yu Garden", zh:"豫园", addr:"黄浦区福佑路168号", th:"สวนหยูหยวน", at:[121.492449, 31.226944], photo:"7/72/Shanghai_-_Yu_Garden_-_0034.jpg", photoCredit:"Wikimedia Commons", note:"A Ming garden in the old city. Go at 09:00 on Saturday, before the tour groups. Closed Mondays, including 14 Dec. ¥30 in December, last entry 16:00. The bazaar outside is free and is not the garden.", tags:["¥30 in December", "09:00–16:30, last entry 16:00", "Closed Mondays", "Line 10, 豫园"] },
+      { id:"chenghuang", name:"City God Temple bazaar", zh:"上海城隍庙", th:"เชิงหวงเมี่ยว", at:[121.492665, 31.225894], photo:"b/be/20090510_Shanghai_City_God_Temple_6514.jpg", photoCredit:"Wikimedia Commons", note:"The lanes and the temple beside the garden. Walk them after the garden. The temple itself is small; the point is the streets, the dumplings and the crowds.", tags:["Lanes free", "Beside Yu Garden"] },
+    ]},
+    { title:"French Concession, Saturday afternoon", items:[
+      { id:"wukang", name:"Wukang Road and Wukang Mansion", zh:"武康路 · 武康大楼", th:"อู่คังลู่ · ตึกอู่คัง", at:[121.438352, 31.204388], photo:"4/41/Wukang_Mansion_20251128.jpg", photoCredit:"Wikimedia Commons", note:"The plane-tree street and the wedge-shaped apartment building on the corner of Huaihai Road. Anfu Road, one block north, is cafés. Be here before sunset.", tags:["Free", "Line 10 to 上海图书馆, then walk", "Go while it is light"] },
+      { id:"tianzifang", name:"Tianzifang", zh:"田子坊", th:"เถียนจื่อฟาง", at:[121.468655, 31.208413], photo:"a/a4/Tianzifang_20140309_114717.jpg", photoCredit:"Wikimedia Commons", note:"Old lilong lanes turned into small shops and cafés. Better after dark than Wukang Road is. Xintiandi is the tidier, newer version a short walk north.", tags:["Free", "Evening", "Near Line 10, 一大会址·新天地"] },
+      { id:"xintiandi", name:"Xintiandi", zh:"新天地", th:"ซินเทียนตี้", at:[121.475235, 31.217389], photo:"c/c2/Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg", photoCredit:"Wikimedia Commons", note:"Restored shikumen houses, restaurants and shops. Cleaner and dearer than Tianzifang. Useful if Tianzifang is packed.", tags:["Free to walk", "Line 10, 一大会址·新天地"] },
+    ]},
+    { title:"Sunday, and if it rains", items:[
+      { id:"jingan", name:"Jing'an Temple", zh:"静安寺", th:"วัดจิ้งอัน", at:[121.445404, 31.223345], photo:"b/b8/Jing%27an_Temple_Shanghai_11.jpg", photoCredit:"Wikimedia Commons", note:"A gold-roofed temple on the square above the Line 2 station, with West Nanjing Road around it. Ticket at the gate. An hour is enough.", tags:["Ticket at the gate", "Line 2, 静安寺"] },
+      { id:"pearl", name:"Lujiazui riverside and the Oriental Pearl", zh:"东方明珠 · 陆家嘴滨江", th:"หอไข่มุก · ริมแม่น้ำลู่เจียจุ่ย", at:[121.49971, 31.239947], photo:"1/1f/Oriental_Pearl_Tower_in_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"Cross on Line 2 to 陆家嘴 and walk to the river. The sphere tower is the landmark. The free promenade looking back at the Bund is the reason to come. You do not need a ticket for the Pearl.", tags:["Riverside free", "Line 2, 陆家嘴", "Sunset 16:52"] },
+      { id:"tower", name:"Shanghai Tower", zh:"上海中心大厦", addr:"浦东新区银城中路501号", th:"เซี่ยงไฮ้ทาวเวอร์", at:[121.505682, 31.233629], photo:"e/e0/Shanghai_-_Shanghai_Tower_-_0001.jpg", photoCredit:"Wikimedia Commons", note:"China's tallest building. The public deck is on floors 118–119 at 546 m. Book a real-name ticket and bring that passport. Skip it without losing the day: the riverside is the view from below.", tags:["¥180", "08:30–22:00, last entry 21:30", "Passport", "Optional"] },
+      { id:"jade", name:"Jade Buddha Temple", zh:"玉佛禅寺", addr:"静安区安远路170号", th:"วัดหยกพุทธะ", at:[121.444399, 31.241827], photo:"0/0a/Shanghai_Jade_Buddha_Temple-20150517-RM-095254.jpg", photoCredit:"Wikimedia Commons", note:"A working temple with two jade Buddhas, north of Jing'an. Go only if you want a quieter temple after Jing'an. It is a detour, not on the timed plan.", tags:["Ticket at the gate", "Further north than Jing'an"] },
+      { id:"museum-east", name:"Shanghai Museum East", zh:"上海博物馆东馆", addr:"浦东新区世纪大道1952号", th:"พิพิธภัณฑ์เซี่ยงไฮ้ สาขาตะวันออก", at:null, photo:null, photoCredit:"", note:"The rain plan. Permanent galleries are here, not at People's Square. 10:00–18:00, last entry 17:00, closed Tuesdays, so Sunday is open. Ordinary visits do not need a booking. It is a long metro ride east and would replace the Lujiazui afternoon.", tags:["Free for the permanent galleries", "10:00–18:00, closed Tuesdays", "Rain only"] },
+    ]},
+  ]},
+  { id:"eat", title:"Food", th:"ของกิน", groups:[
+    { title:"What to eat this week", items:[
+      { id:"nanxiang", name:"Nanxiang soup dumplings", zh:"南翔馒头店", th:"เสี่ยวหลงเปาหนานเซียง", at:[121.491579, 31.226553], photo:"b/bd/Xiaolongbao.jpg", photoCredit:"Wikimedia Commons", note:"The xiaolongbao shop in the Yu Garden bazaar. Saturday late morning, when you come out of the garden. Lift the dumpling, bite a hole, let the soup cool, then eat it.", tags:["In the Yu Garden bazaar", "Queue", "Saturday"] },
+      { id:"shengjian", name:"Yang's Dumpling", zh:"小杨生煎", addr:"吴江路，静安（อีกสาขา 黄河路288号）", th:"เซิงเจียนเสี่ยวหยาง", at:[121.459307, 31.229237], photo:"b/ba/Shengjian_Mantou_on_a_Pan.jpg", photoCredit:"Wikimedia Commons", note:"The shengjian chain in the Thai reviews. Sunday, the Wujiang Road branch is a few minutes from Jing'an Temple. Crisp bottom, soup inside. The Huanghe Road branch, 黄河路288号, is the other queue, a walk from the hotel past People's Square.", tags:["吴江路, Sunday lunch", "黄河路288号, near the hotel"], ask:{ zh:"生煎包", th:"เซิงเจียนเปา" } },
+      { id:"laojishi", name:"Lao Ji Shi", zh:"老吉士", addr:"徐汇区天平路41号", th:"เหลาจี๋ซื่อ", at:[121.437942, 31.20282], photo:"a/a8/Red_braised_pork_belly.jpg", photoCredit:"Wikimedia Commons", note:"Old Shanghainese, a short walk south of Wukang Mansion. Order red-braised pork (红烧肉) and a green vegetable. Eat here on Saturday if you would rather sit down before Tianzifang.", tags:["天平路41号", "Beside Wukang Road"], ask:{ zh:"红烧肉", th:"หงสาวโร่ว" } },
+    ]},
+    { title:"Shops Thai reviews queue for", items:[
+      { id:"lailai", name:"Lai Lai", zh:"莱莱小笼", addr:"黄浦区天津路506号", th:"ไหลไหลเสี่ยวหลง", at:[121.478846, 31.236746], photo:"b/bd/Xiaolongbao.jpg", photoCredit:"Wikimedia Commons", note:"The xiaolongbao shop Thai reviews in 2025 queue for, a Bib Gourmand place on the street just south of Nanjing Road. Friday at 13:00, before the lunch sitting ends at 14:00. Order crab-and-pork dumplings and the fried pork chop, pay at the counter, and share a table.", tags:["天津路506号", "Friday 13:00", "About ¥70"], ask:{ zh:"蟹粉鲜肉小笼", th:"เสี่ยวหลงเปาไส้ปู" } },
+      { id:"xiandelai", name:"Xian De Lai", zh:"鲜得来", addr:"黄浦区云南南路36号", th:"เสียนเต๋อไหล", at:[121.4814, 31.22675], photo:"f/f1/Xiandelai_Pork_chop_with_Nian_gao-20240106.jpg", photoCredit:"Wikimedia Commons", note:"Fried pork chop on chewy rice cakes, the snack beside the old city. Saturday, a short walk west from Yu Garden before you get on the metro. One dish is the point: 排骨年糕.", tags:["云南南路36号", "Saturday, after the garden", "About ¥30"], ask:{ zh:"排骨年糕", th:"ซี่โครงกับเส้นข้าว" } },
+      { id:"shendacheng", name:"Shen Dacheng", zh:"沈大成", addr:"黄浦区南京东路636号", th:"เสิ่นต้าเฉิง", at:[121.4792, 31.2356], photo:"2/21/%E6%9D%A1%E5%A4%B4%E7%B3%95.jpg", photoCredit:"Wikimedia Commons", note:"The 1875 snack counter on the pedestrian street. Friday evening, on the walk back from the Bund. Buy 双酿团 and 条头糕 and eat them as you walk. It is a counter, not a table.", tags:["南京东路636号", "Friday walk back", "Takeaway"] },
+      { id:"haidilao", name:"Haidilao", zh:"海底捞", addr:"黄浦区南京东路830号第一百货5楼", th:"ไห่ตี่เหลา", at:[121.47924, 31.233637], photo:"6/6a/Hotpot_with_tomato_soup.jpg", photoCredit:"Wikimedia Commons", note:"The hotpot Thai trips default to, on the 5th floor of the No.1 Department Store at the west end of Nanjing Road. Friday dinner if you want a table instead of snacks on the street. There is usually a queue. Order 番茄锅 for a tomato broth.", tags:["南京东路830号", "Friday dinner", "Queue"], ask:{ zh:"番茄锅", th:"หม้อไฟซุปมะเขือเทศ" } },
+      { id:"dintaifung", name:"Din Tai Fung", zh:"鼎泰丰", addr:"黄浦区兴业路123弄新天地广场南里6号楼2楼", th:"ติงไท่เฟิง", at:[121.478711, 31.219152], photo:"b/bd/Xiaolongbao.jpg", photoCredit:"Wikimedia Commons", note:"The xiaolongbao house Thai people already know from Bangkok. The Xintiandi branch is on Saturday's evening walk, upstairs in the south block. Quieter and dearer than Nanxiang.", tags:["Xintiandi", "Saturday evening", "Upstairs"] },
+      { id:"dingtele", name:"Ding Te Le", zh:"鼎特乐粥面馆", addr:"黄浦区淮海中路494号", th:"ติงเท่อเล่อ", at:[121.474096, 31.219375], photo:null, photoCredit:"", note:"Prawn congee and noodles, the cheap Michelin shop on Huaihai Road that Thai reviews single out. Saturday, on Huaihai east of Wukang and west of Xintiandi. A bowl, not a long meal.", tags:["淮海中路494号", "Saturday", "Congee"] },
+    ]},
+  ]},
+  { id:"shop", title:"Shopping", th:"ช้อปปิ้ง", groups:[
+    { title:"Where", items:[
+      { id:"nanjing-shops", name:"Nanjing Road", zh:"南京路步行街", th:"ถนนหนานจิง", at:[121.47982, 31.235741], photo:"a/a5/20090705_Shanghai_Nanjing_Road_0602.jpg", photoCredit:"Wikimedia Commons", note:"The easy shops: malls, silk, tea, snacks. Prices are marked. Tax refund from ¥200 in one store on the same day, if you ask for the form.", tags:["Walk from the hotel", "Tax refund from ¥200"] },
+      { id:"tianzi-shops", name:"Tianzifang shops", zh:"田子坊", th:"เถียนจื่อฟาง", at:[121.468655, 31.208413], photo:"a/a4/Tianzifang_20140309_114717.jpg", photoCredit:"Wikimedia Commons", note:"Smaller things than Nanjing Road: prints, tea, clothes. The lanes just outside the marked area are cheaper than the shops on the main alley.", tags:["Saturday evening"] },
+      { id:"bazaar", name:"Yu Garden bazaar", zh:"豫园商城", th:"ตลาดหยูหยวน", at:[121.492449, 31.226944], photo:"5/51/Yuyuan_Tourist_Mart_gate%2C_Lishui_Road%2C_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"Tourist prices, and bargaining is normal in the small stalls. Fine for a snack and a look. Skip it for anything expensive.", tags:["Bargain", "Saturday"] },
+    ]},
+    { title:"What to bring home", items:[
+      { id:"silk", name:"Silk scarf", zh:"丝绸围巾", th:"ผ้าพันคอไหม", at:null, photo:null, photoCredit:"", note:"A Shanghai silk scarf, from a shop on Nanjing Road with a price tag. Avoid the unpriced stalls at the bazaar.", tags:["Nanjing Road"], ask:{ zh:"丝绸围巾", th:"ซือโฉวเว่ยจิน" } },
+      { id:"tea", name:"Tea", zh:"茶叶", th:"ชา", at:null, photo:"f/f5/Longjing_tea.jpg", photoCredit:"Wikimedia Commons", note:"Buy a sealed box or tin, and taste it first if they offer. Longjing and jasmine are the usual ones.", tags:["Taste first"], ask:{ zh:"龙井 · 茉莉花茶", th:"หลงจิ่ง · โม่ลี่ฮวาฉา" } },
+      { id:"pear", name:"Pear syrup candy", zh:"梨膏糖", th:"ลูกอมหลีเกาถัง", at:null, photo:"1/16/Pear-syrup_candy.jpg", photoCredit:"Wikimedia Commons", note:"The old-city candy, sold around the Yu Garden bazaar. Buy a sealed pack.", tags:["Yu Garden bazaar"], ask:{ zh:"梨膏糖", th:"หลีเกาถัง" } },
+    ]},
+  ]},
+  { id:"say", title:"Phrases", th:"ประโยคจีน", groups:[
+    { title:"The hotel and the taxi", phrases:[
+      { thai:"เครื่องถึง 00:15 ถึงโรงแรมประมาณตีหนึ่ง ช่วยเก็บห้องไว้", zh:"航班00:15到浦东T1，大约凌晨1:30到酒店，请保留房间", reading:"หังปานหลิงเตี่ยนอี๋เค่อเต่าผู่ตง ต้าเยว่หลิงเฉินอีเตี่ยนป้านเต่าจิ่วเตี้ยน ฉิงเป่าหลิ่วฝางเจียน" },
+      { thai:"ไปที่นี่ครับ/ค่ะ", zh:"师傅，麻烦去这里", reading:"ซือฟุ หมาฟานชวี่เจ้อหลี่" },
+      { thai:"ไปสนามบินผู่ตง อาคาร 2", zh:"去浦东机场2号航站楼", reading:"ชวี่ผู่ตงจีฉ่างเอ้อร์ห่าวหางจ่านโหลว" },
+      { thai:"ไปอาคาร 1", zh:"去浦东机场1号航站楼", reading:"ชวี่ผู่ตงจีฉ่างอีห่าวหางจ่านโหลว" },
+      { thai:"จอดตรงนี้", zh:"师傅，在这里停一下", reading:"ซือฟุ ไจ้เจ้อหลี่ถิงอีเซี่ย" },
+      { thai:"เปิดมิเตอร์ด้วย", zh:"请打表", reading:"ชิ่งต้าเปี่ยว" },
+    ]},
+    { title:"Food", phrases:[
+      { thai:"เสี่ยวหลงเปา", zh:"小笼包", reading:"เสี่ยวหลงเปา" },
+      { thai:"เสี่ยวหลงเปาไส้ปู", zh:"蟹粉鲜肉小笼", reading:"เสียฝิ่นเซียนโหร่วเสี่ยวหลง" },
+      { thai:"เซิงเจียน", zh:"生煎包", reading:"เซิงเจียนเปา" },
+      { thai:"ซี่โครงกับเส้นข้าว", zh:"排骨年糕", reading:"ผ่ายกู่เหนียนเกา" },
+      { thai:"หม้อไฟซุปมะเขือเทศ", zh:"番茄锅", reading:"ฟานเชียกัว" },
+      { thai:"หมูพะโล้แบบเซี่ยงไฮ้", zh:"红烧肉", reading:"หงสาวโร่ว" },
+      { thai:"ไม่เอาหวานมาก", zh:"不要太甜", reading:"ปู๋เย่าไท่เถียน" },
+      { thai:"เผ็ดน้อย", zh:"微辣", reading:"เวยล่า" },
+      { thai:"ไม่ใส่ผักชี", zh:"不要香菜", reading:"ปู๋เย่าเซียงไช่" },
+      { thai:"ไม่ใส่ถั่วลิสง", zh:"不要花生", reading:"ปู๋เย่าฮวาเซิง" },
+      { thai:"ฉันแพ้ถั่วลิสง", zh:"我对花生过敏", reading:"หว่อตุ้ยฮวาเซิงกั้วหมิ่น" },
+      { thai:"เอาอันนี้", zh:"要这个", reading:"เย่าเจ้อเกอ" },
+      { thai:"เช็กบิล", zh:"买单", reading:"หม่ายตาน" },
+      { thai:"จ่ายด้วย Alipay ได้ไหม", zh:"可以用支付宝吗？", reading:"เข่ออี่ย่งจือฟู่เป่าหม่า" },
+    ]},
+    { title:"Getting around", phrases:[
+      { thai:"ห้องน้ำอยู่ไหน", zh:"厕所在哪里？", reading:"เช่อโสว่ไจ้หนาหลี่" },
+      { thai:"สถานีรถไฟใต้ดินอยู่ไหน", zh:"地铁站在哪里？", reading:"ตี้เถี่ยจ้านไจ้หนาหลี่" },
+      { thai:"ไปสถานีหนานจิงตงลู่", zh:"去南京东路地铁站", reading:"ชวี่หนานจิงตงลู่ตี้เถี่ยจ้าน" },
+      { thai:"เท่าไร", zh:"多少钱？", reading:"ตัวเส่าเฉียน" },
+    ]},
+    { title:"Shopping", phrases:[
+      { thai:"อันนี้เท่าไร", zh:"这个多少钱？", reading:"เจ้อเกอตัวเส่าเฉียน" },
+      { thai:"แพงไป", zh:"太贵了", reading:"ไท่กุ้ยเล่อ" },
+      { thai:"ลดได้ไหม", zh:"能便宜一点吗？", reading:"เหนิงเผียนอีอีเตี่ยนหม่า" },
+      { thai:"ขอดูเฉยๆ", zh:"我随便看看", reading:"หว่อสุยเปี้ยนข่านข่าน" },
+    ]},
+    { title:"Basics", phrases:[
+      { thai:"สวัสดี", zh:"你好", reading:"หนีห่าว" },
+      { thai:"ขอบคุณ", zh:"谢谢", reading:"เซี่ยเซี่ย" },
+      { thai:"ขอโทษ", zh:"不好意思", reading:"ปู้ห่าวอี้ซือ" },
+      { thai:"ฉันฟังภาษาจีนไม่ออก", zh:"我听不懂中文", reading:"หว่อทิงปู้ต่งจงเหวิน" },
+      { thai:"ฉันเป็นคนไทย", zh:"我是泰国人", reading:"หว่อซื่อไท่กั๋วเหริน" },
+    ]},
+  ]},
+  { id:"tips", title:"Tips", th:"เคล็ดลับ", tips:[
+    { title:"Tell the hotel you land after midnight", text:"The booking starts 10 Dec, and you reach the desk around 01:30 on 11 Dec. Send 航班00:15到浦东T1，大约凌晨1:30到酒店，请保留房间。 Check-in is after 14:00, check-out before 12:00. Phone +86 21 2356 0678." },
+    { title:"Terminal 1 on the way in, Terminal 2 on the way home", text:"MU8612 arrives at Pudong Terminal 1. TG665 departs Terminal 2 at 17:15 on 14 Dec. Leave the hotel by taxi at 12:15 and show 浦东机场2号航站楼." },
+    { title:"The metro is two lines", text:"南京东路, about 800 m east of the hotel, is lines 2 and 10. Line 10 goes to Yu Garden and the French Concession. Line 2 goes to Jing'an, Lujiazui and, if you ever need it, Pudong Airport. Scan the metro QR in Alipay. Trains run roughly 05:30–23:00, which is why the arrival taxi is not optional." },
+    { title:"Pay with Alipay", text:"Link a Visa or Mastercard before you fly. Alipay is free up to ¥200 and charges 3% above that. In Alipay, Transport then Taxi books a metered car. At the airport at 01:30, the official taxi queue is the sure one. Carry some cash." },
+    { title:"December is a short, cold day", text:"About 3–12°C, and the Bund wind feels colder. Coat, a layer you can take off indoors, and shoes you can walk in. The sun sets at 16:52, so the pretty streets are an afternoon plan and the lights are the evening." },
+    { title:"Set the phone up before you fly", text:"Google, WhatsApp, Instagram and YouTube do not open on ordinary Chinese wifi. LINE needs a roaming plan or a travel eSIM. Install Alipay, WeChat, Amap and a translate app at home. Download this page for offline use before you land." },
+    { title:"Visa and the arrival card", text:"A Thai ordinary passport enters visa-free for up to 30 days for tourism. Fill in the arrival card before you land, and carry the passport you travel on." },
+    { title:"Emergency numbers", text:"Police 110, ambulance 120, fire 119, traffic accident 122. Royal Thai Consulate-General in Shanghai: +86 21 5260 9899; 24-hour line for Thai nationals +86 185 1626 8776." },
+  ]},
+];
+const guideItems = () => GUIDE.flatMap(s => s.groups ?? []).flatMap(g => g.items ?? []);
+const PHOTO_URLS = [...new Set([...Object.keys(IMAGES).map(imgUrl), ...guideItems().filter(i => i.photo).map(i => thumbUrl(i.photo))])];
+
+const MAX_ALT = 546;
+const WEEKDAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MONTH = "Dec";
+const STORE_KEY = "shanghai-trip-edits";
+let edits = {};
+try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)); if (saved && typeof saved === "object" && !Array.isArray(saved)) edits = saved; } catch (_) { /* ข้อมูลเสีย: เริ่มจากแผนเดิม */ }
+// the store keeps only what the reader chooses on this phone; edits to the plan from the old edit sheet are dropped
+for (const k of Object.keys(edits)) if (!["booked", "saved", "rate"].includes(k)) delete edits[k];
+const saveEdits = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(edits)); } catch (_) { /* โหมดส่วนตัว: บันทึกไม่ได้ */ } };
+// เวลาปัจจุบันมาจากที่เดียว เพื่อทดสอบด้วยการแทนที่ฟังก์ชันนี้ในคอนโซลได้
+function currentTime() { return new Date(); }
+const todayIso = () => currentTime().toLocaleDateString("en-CA");
+
+// small values that are not trip edits; a private window or full storage just forgets them
+const local = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* โหมดส่วนตัว: จำไม่ได้ */ } },
+};
+
+// baht per yuan: the user's own bank rate (an edit, so Reset clears it), else the last one fetched, else the one baked in
+// the fetch runs at most once a day, only online; every ≈ ฿ on the page is a .thb span repainted when the rate changes
+const Rate = (() => {
+  const BAKED = { thbPerCny: 5.0719, date: "2026-12-05", source: "open.er-api.com" };
+  const KEY = "shanghai-trip-rate", URL = "https://open.er-api.com/v6/latest/CNY", STALE_DAYS = 7, ALIPAY_FREE = 200, ALIPAY_FEE = .03;
+  const fetched = () => { const r = local.get(KEY, null); return r?.thbPerCny > 0 ? r : null; };
+  const own = () => edits.rate?.thbPerCny > 0 ? edits.rate : null;
+  const current = () => own() ?? fetched() ?? BAKED;
+  const stale = () => (dateOf(todayIso()) - dateOf(current().date)) / 864e5 > STALE_DAYS;
+  const shortDate = iso => dateOf(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const label = () => { const r = current(); return `${own() ? "your rate" : "rate"} ${r.thbPerCny.toFixed(2)} · ${shortDate(r.date)}`; };
+  // ≈ is a guide, so it rounds: to the baht under ฿100, to ฿10 under ฿1,000, then to ฿100
+  const round = v => { const step = v < 100 ? 1 : v < 1000 ? 10 : 100; return Math.round(v / step) * step; };
+  const baht = cny => round(cny * current().thbPerCny).toLocaleString("en");
+  const approx = range => `≈ ฿${range.map(baht).join("–")}`;
+  const num = s => Number(s.replace(/,/g, ""));
+  // every ¥ amount or range in already-escaped text gets its baht after it
+  const annotate = html => html.replace(/¥\s?(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s?[–-]\s?(\d+(?:,\d{3})*(?:\.\d+)?))?/g, (m, lo, hi) => {
+    const range = hi ? [num(lo), num(hi)] : [num(lo)];
+    return `${m} <span class="thb" data-cny="${range.join("-")}">${approx(range)}</span>`;
+  });
+  const paint = () => {
+    for (const s of document.querySelectorAll(".thb[data-cny]")) s.textContent = approx(s.dataset.cny.split("-").map(Number));
+    for (const s of document.querySelectorAll(".rate-label")) { s.textContent = label(); s.classList.toggle("stale", stale()); }
+  };
+  async function refresh() {
+    if (fetched()?.fetchedOn === todayIso() || !navigator.onLine) return;
+    try {
+      const j = await (await fetch(URL)).json();
+      const thb = j?.rates?.THB;
+      if (j?.result !== "success" || !(thb > 0)) return;
+      const date = new Date(j.time_last_update_unix * 1000).toLocaleDateString("en-CA");
+      local.set(KEY, { thbPerCny: thb, date, source: "open.er-api.com", fetchedOn: todayIso() });
+      paint();
+    } catch (_) { /* ออฟไลน์หรือเว็บอัตราแลกเปลี่ยนล่ม: ใช้อัตราเดิม */ }
+  }
+  function setOwn(thbPerCny) {
+    if (thbPerCny > 0) edits.rate = { thbPerCny, date: todayIso(), source: "your bank" }; else delete edits.rate;
+    saveEdits();
+    paint();
+  }
+  // Alipay adds its fee only on a payment above ¥200
+  const toThb = (cny, fee) => cny * current().thbPerCny * (fee && cny > ALIPAY_FREE ? 1 + ALIPAY_FEE : 1);
+  const toCny = (thb, fee) => { const c = thb / current().thbPerCny; return fee && c / (1 + ALIPAY_FEE) > ALIPAY_FREE ? c / (1 + ALIPAY_FEE) : c; };
+  return { current, label, stale, annotate, paint, refresh, setOwn, toThb, toCny, own };
+})();
+const isBooked = id => edits.booked?.[id] === true;
+function setBooked(id, on) {
+  const next = { ...edits.booked };
+  if (on) next[id] = true; else delete next[id];
+  if (Object.keys(next).length) edits.booked = next; else delete edits.booked;
+  saveEdits();
+}
+// saved guide items and phrases, oldest first; kept in edits so the edit sheet's Reset clears them too
+// a key is "<section>:<item id>" (Taikoo Li sits in two sections) or "say:<Chinese>" for a phrase
+const Saved = {
+  keys: () => Array.isArray(edits.saved) ? edits.saved : [],
+  has: key => Saved.keys().includes(key),
+  toggle(key) {
+    const next = Saved.has(key) ? Saved.keys().filter(k => k !== key) : [...Saved.keys(), key];
+    if (next.length) edits.saved = next; else delete edits.saved;
+    saveEdits();
+    document.dispatchEvent(new Event("saved-change"));
+  },
+};
+const flightAt = i => FLIGHTS[i];
+const flightSummary = f => ({ time:f.depart, text:`${f.no} ${f.from.code} → ${f.to.code}`, detail:`Arrives ${f.arrive} · ${f.dur}${f.note ? ` · ${f.note}` : ""}` });
+const resolveEvent = base => base.flight === undefined ? base : { ...base, ...flightSummary(flightAt(base.flight)) };
+const eventsOf = i => DAYS[i].events.map(resolveEvent);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const withReadings = s => esc(s).replace(/\(([฀-๿][^)]*)\)/g, '<span class="th">($1)</span>');
+// a known point ({ at, th }) opens as a pin with its Thai name; anything else falls back to Amap's search, which may ask for a login
+const amapUrl = (q, place) => place
+  ? `https://uri.amap.com/marker?position=${place.at.join(",")}&name=${encodeURIComponent(place.th)}&src=shanghai-trip&coordinate=gaode&callnative=1`
+  : `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}`;
+const IS_PHONE = /iPhone|iPod|Android/.test(navigator.userAgent);
+// an Amap driving route through pins ({ at, th }) in order, skipping a pin that repeats the one before it
+// phones get m.amap.com with viaaddr (its "open in app" button passes every via); Amap's own redirect from
+// ditu.amap.com to phones keeps only the first via, and m.amap.com on a desktop drops them all
+const routeUrl = stops => {
+  const pins = stops.filter((p, i, all) => String(p.at) !== String(all[i - 1]?.at));
+  if (pins.length < 2) return null;
+  const vias = pins.slice(1, -1);
+  if (IS_PHONE) {
+    const pt = p => `${p.at.join(",")},${encodeURIComponent(p.th)}`;
+    const viaaddr = vias.length ? `&viaaddr=${[vias.map(p => p.at[0]), vias.map(p => p.at[1]), vias.map(p => encodeURIComponent(p.th))].map(a => a.join("|")).join(",")}` : "";
+    return `https://m.amap.com/navigation/carmap/saddr=${pt(pins[0])}&daddr=${pt(pins.at(-1))}${viaaddr}`;
+  }
+  const q = new URLSearchParams({ type:"car", policy:"1" });
+  const put = (key, p) => { q.set(`${key}[lnglat]`, p.at.join(",")); q.set(`${key}[name]`, p.th); };
+  put("from", pins[0]);
+  put("to", pins.at(-1));
+  vias.forEach((p, i) => put(`via[${i}]`, p));
+  return `https://ditu.amap.com/dir?${q}`;
+};
+// morning hotel → every stop → that night's hotel
+const dayRouteUrl = (date, events) => routeUrl([morningHotel(date)?.zh, ...events.map(ev => ev.map), nightHotel(date)?.zh].map(q => PLACES[q]).filter(Boolean));
+// from the hotel, then always the nearest saved place not yet visited
+const ROUTE_MAX = 17;
+function savedRouteUrl(items) {
+  const h = nightHotel(todayIso()) ?? morningHotel(todayIso()) ?? HOTELS.lusso;
+  const pins = [PLACES[h.zh]];
+  const left = items.filter(i => i.at).map(i => ({ at: i.at, th: i.th }));
+  const dist = (a, b) => Math.hypot((a[0] - b[0]) * Math.cos(a[1] * Math.PI / 180), a[1] - b[1]);
+  while (left.length && pins.length < ROUTE_MAX) {
+    const from = pins.at(-1).at;
+    const i = left.reduce((best, p, j) => dist(from, p.at) < dist(from, left[best].at) ? j : best, 0);
+    pins.push(...left.splice(i, 1));
+  }
+  return routeUrl(pins);
+}
+const dateOf = iso => new Date(iso + "T00:00:00");
+const dateLabel = iso => { const d = dateOf(iso); return `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTH}`; };
+const photo = (src, cls) => { const i = el("img", cls); i.src = src; i.alt = ""; i.loading = "lazy"; i.crossOrigin = "anonymous";
+  i.onerror = () => i.remove(); return i; };
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) { /* ตกไปใช้วิธีสำรอง */ }
+  const ta = Object.assign(document.createElement("textarea"), { value: text });
+  ta.style.cssText = "position:fixed;opacity:0";
+  document.body.append(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (_) { /* ไม่รองรับ */ }
+  ta.remove();
+  return ok;
+}
+
+// a show card is a stack of entries { zh, thai?, reading?, addr? } held up to someone who reads Chinese
+// driver: a place, under 师傅，麻烦去这里 · addable: phrases, with + to stack another one from the phrase sheet
+const placeCard = ({ zh, thai, addr }) => ({ driver: true, entries: [{ zh, thai, addr }] });
+let shown = null;
+function showCard(card) {
+  const opener = shown ? shown.opener : document.activeElement;
+  shown?.close(false);
+  const o = el("div", "overlay");
+  o.setAttribute("role", "dialog");
+  o.setAttribute("aria-modal", "true");
+  o.setAttribute("aria-label", card.entries.map(e => e.zh).join(", "));
+  const body = el("div", "show-body");
+  if (card.driver) body.append(el("div", "show-driver", `<span lang="zh-CN">师傅，麻烦去这里</span><small>คุณคนขับ ช่วยพาไปที่นี่</small>`));
+  card.entries.forEach((e, i) => {
+    const box = el("div", "show-entry", `<div class="big" lang="zh-CN">${esc(e.zh)}</div>`);
+    if (e.addr) box.append(el("div", "show-addr", esc(e.addr)));
+    if (e.thai) box.append(el("div", card.driver ? "show-place" : "show-th", esc(e.thai)));
+    if (e.reading) box.append(el("div", "show-rd", esc(e.reading)));
+    if (card.entries.length > 1) {
+      const drop = iconButton("button", ICONS.fail, `Remove ${e.zh}`);
+      drop.classList.add("drop");
+      drop.onclick = () => showCard({ ...card, entries: card.entries.filter((_, j) => j !== i) });
+      box.append(drop);
+    }
+    body.append(box);
+  });
+  if (card.caption) body.append(el("small", "show-cap", esc(card.caption)));
+  const bar = el("div", "show-bar");
+  if (card.addable) {
+    const add = el("button", "add", "+ Add phrase");
+    add.onclick = () => { close(false); PhraseSheet.open({ adding: card.entries }); };
+    bar.append(add);
+  }
+  const done = el("button", "", "Close");
+  bar.append(done);
+  for (const b of bar.children) b.type = "button";
+  o.append(body, bar);
+  const fit = () => fitShowCard(o);
+  const close = (refocus = true) => {
+    o.remove(); shown = null;
+    removeEventListener("keydown", onKey); removeEventListener("resize", fit);
+    if (refocus) opener?.focus();
+  };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  // a tap anywhere but a button puts the card away, as before
+  o.onclick = e => { if (!e.target.closest("button") || e.target === done) close(); };
+  addEventListener("keydown", onKey);
+  addEventListener("resize", fit);
+  document.body.append(o);
+  shown = { close, opener };
+  fit();
+  done.focus();
+}
+
+// each Chinese line grows until it fills the width on its own number of lines (7 characters a line at most),
+// then the whole stack shrinks together if it is taller than the screen
+function fitShowCard(o) {
+  const bigs = [...o.querySelectorAll(".big")], body = o.querySelector(".show-body");
+  const cap = Math.min(260, innerHeight * .6);
+  const sizes = bigs.map(b => {
+    const lines = Math.ceil([...b.textContent].length / 7);
+    let lo = 16, hi = cap;
+    for (let k = 0; k < 12; k++) {
+      const s = (lo + hi) / 2;
+      b.style.fontSize = `${s}px`;
+      if (b.scrollWidth <= b.clientWidth + 1 && b.offsetHeight <= lines * s * 1.2 + 2) lo = s; else hi = s;
+    }
+    return lo;
+  });
+  let k = 1;
+  const apply = () => bigs.forEach((b, i) => { b.style.fontSize = `${Math.floor(sizes[i] * k)}px`; });
+  apply();
+  while (body.scrollHeight > body.clientHeight + 1 && k > .3) { k *= .92; apply(); }
+}
+
+// full screen picture: fits the screen width, a tap zooms to at least its own pixel width around the tapped point, pinch zoom still works
+function showViewer(media, label, width, tools = []) {
+  const v = el("div", "viewer");
+  const bar = el("div", "viewer-bar");
+  const close = el("button", "", "Close");
+  close.type = "button";
+  bar.append(...tools, close);
+  media.classList.add("viewer-media");
+  v.append(media, bar);
+  v.setAttribute("role", "dialog");
+  v.setAttribute("aria-modal", "true");
+  v.setAttribute("aria-label", label);
+  let zoomed = false;
+  const size = () => {
+    const fit = Math.min(width, v.clientWidth);
+    media.style.width = `${zoomed ? Math.max(width, fit * 2) : fit}px`;
+    v.classList.toggle("zoomed", zoomed);
+  };
+  media.onclick = e => {
+    const r = media.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    zoomed = !zoomed;
+    size();
+    const z = media.getBoundingClientRect();
+    v.scrollBy(z.left + fx * z.width - e.clientX, z.top + fy * z.height - e.clientY);
+  };
+  const opener = document.activeElement;
+  const hide = () => { v.remove(); document.body.style.overflow = ""; removeEventListener("keydown", onKey); removeEventListener("resize", size); opener?.focus(); };
+  const onKey = e => { if (e.key === "Escape") hide(); };
+  close.onclick = hide;
+  addEventListener("keydown", onKey);
+  addEventListener("resize", size);
+  document.body.style.overflow = "hidden";
+  document.body.append(v);
+  size();
+  close.focus();
+}
+
+
+function showPoster() {
+  const save = el("button", "", "Preparing image…");
+  save.type = "button";
+  save.disabled = true;
+  // made as soon as the viewer opens, because iPhone only lets share() run right after a tap
+  const png = posterPng();
+  png.then(() => { save.textContent = "Save as image"; save.disabled = false; },
+    () => { save.textContent = "Can't make the image"; });
+  save.onclick = async () => sharePng(await png);
+  showViewer(posterNode(), "Infographic", PW, [save]);
+}
+
+async function sharePng(file) {
+  if (IS_PHONE && navigator.canShare?.({ files:[file] })) {
+    try { await navigator.share({ files:[file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = Object.assign(document.createElement("a"), { href:URL.createObjectURL(file), download:file.name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+}
+
+// 24×24 stroke drawings, shared by the page's buttons and the infographic
+const ICON_PATHS = {
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  fail: '<path d="M6 6l12 12M18 6L6 18"/>',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  hotel: '<path d="M3 20V5M3 17h18v3M21 17v-4a3 3 0 0 0-3-3h-7v7"/><circle cx="7" cy="12" r="1.8"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  car: '<path d="M5 17H3v-4l2.2-5.5h13.6L21 13v4h-2M9 17h6M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  bus: '<rect x="5" y="3" width="14" height="15" rx="2.5"/><path d="M5 11h14M8 21v-3M16 21v-3M9 14.5h.01M15 14.5h.01"/>',
+  train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 21l1.5-4M15 21l-1.5-4M9 13.5h.01M15 13.5h.01"/>',
+  metro: '<circle cx="12" cy="12" r="9"/><path d="M8 16V8.5l4 5 4-5V16"/>',
+  mountain: '<path d="M2 20 9.5 7l4 7 2.5-4L22 20z"/><path d="m7.4 10.6 2.1 1.6 2.1-1.6"/>',
+  panda: '<circle cx="5.5" cy="6.5" r="2.6" fill="currentColor"/><circle cx="18.5" cy="6.5" r="2.6" fill="currentColor"/><circle cx="12" cy="13" r="8" fill="#fff"/><ellipse cx="8.8" cy="12.5" rx="1.7" ry="2.3" fill="currentColor"/><ellipse cx="15.2" cy="12.5" rx="1.7" ry="2.3" fill="currentColor"/><path d="M11 17h2"/>',
+  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7.5c0-1.4 1-1.8 1-3.2M12 7.5c0-1.4 1-1.8 1-3.2M16 7.5c0-1.4 1-1.8 1-3.2"/>',
+  bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  walk: '<circle cx="13.5" cy="4" r="1.8"/><path d="M10 21l2.5-6 2.5 2.5V21M8 12l2-4.5h3.5l2.5 3.5 2.5 1M12.5 14.5l1-6"/>',
+  oxygen: '<rect x="7.5" y="7" width="9" height="14" rx="2"/><path d="M10 7V4.5h4V7M12 4.5V2.5h3M10 13h4"/>',
+  down: '<path d="M12 4v15M6 13l6 6 6-6"/>',
+  drop: '<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',
+  passport: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M9 16.5h6"/>',
+  layers: '<path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/>',
+  battery: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>',
+  apps: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+  list: '<path d="M10 6h11M10 12h11M10 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+  route: '<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+};
+const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONS = Object.fromEntries(Object.entries(ICON_PATHS).map(([k, d]) => [k, svg(d)]));
+const iconButton = (tag, icon, label, text = "") => {
+  const b = el(tag, "icon-btn", icon + (text ? `<span>${text}</span>` : ""));
+  b.title = label; b.setAttribute("aria-label", label);
+  return b;
+};
+
+function copyButton(label, text, caption) {
+  const b = iconButton("button", ICONS.copy, label, caption);
+  b.setAttribute("aria-live", "polite");
+  let resetTimer;
+  b.onclick = async () => {
+    const ok = await copyText(text);
+    clearTimeout(resetTimer);
+    b.firstElementChild.outerHTML = ok ? ICONS.check : ICONS.fail;
+    b.classList.toggle("done", ok);
+    b.setAttribute("aria-label", ok ? "Copied" : "Copy failed. Select and copy the text manually");
+    resetTimer = setTimeout(() => { b.firstElementChild.outerHTML = ICONS.copy; b.classList.remove("done"); b.setAttribute("aria-label", label); }, 1800);
+  };
+  return b;
+}
+
+function mapLink(query, place) {
+  const a = iconButton("a", ICONS.pin, "Open in map");
+  Object.assign(a, { href: amapUrl(query, place), target: "_blank", rel: "noopener" });
+  return a;
+}
+
+function copyRow(content, label, text) {
+  const row = el("div", "zh-row");
+  row.append(content, copyButton(label, text));
+  return row;
+}
+
+function zhRow(zh, card) {
+  const b = el("button", "zh", esc(zh));
+  b.type = "button";
+  b.lang = "zh-CN";
+  b.setAttribute("aria-label", `Show ${zh} large`);
+  b.onclick = () => showCard(card);
+  return copyRow(b, "Copy Chinese name", zh);
+}
+
+function eventBody(ev) {
+  const head = el("div", "ev-head", `<span class="time">${esc(ev.time)}</span>`);
+  if (ev.map) {
+    const tools = el("div", "ev-tools");
+    tools.append(mapLink(ev.map, PLACES[ev.map]));
+    head.append(tools);
+  }
+  const txt = el("div", "txt");
+  txt.append(head, el("div", "t", `${ev.hotel ? ICONS.hotel : ""}${withReadings(ev.text)}`));
+  if (ev.photo && IMAGES[ev.photo]) txt.append(photo(imgUrl(ev.photo), "ev-photo"));
+  if (ev.detail) txt.append(el("div", "detail", Rate.annotate(esc(ev.detail))));
+  if (ev.ref) txt.append(copyRow(el("span", "ref", `Booking no. <b>${esc(ev.ref)}</b>`), "Copy booking number", ev.ref));
+  if (ev.zh) txt.append(zhRow(ev.zh, placeCard({ zh: ev.zh, thai: PLACES[ev.map]?.th, addr: HOTELS[ev.hotel]?.addr })));
+  return txt;
+}
+
+function renderEvent(ev) {
+  const li = el("li", "ev");
+  li.dataset.time = ev.time;
+  li.append(el("div", "line", "<i></i>"), eventBody(ev));
+  return li;
+}
+
+// words used instead of a clock time; anything else without HH:MM takes the time of the next timed event
+const CLOCK_WORDS = { Evening:18 * 60, Night:20 * 60 };
+function startMinutes(time) {
+  const m = /(\d{1,2}):(\d{2})/.exec(time);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : CLOCK_WORDS[time];
+}
+
+function updateNext() {
+  const now = currentTime(), nowMin = now.getHours() * 60 + now.getMinutes();
+  const items = [...document.querySelectorAll(".day.today .ev")];
+  const starts = items.map(li => startMinutes(li.dataset.time));
+  for (let i = starts.length - 1, later = 24 * 60; i >= 0; i--) later = starts[i] ??= later;
+  const next = items[starts.findIndex(t => t >= nowMin)];
+  document.querySelectorAll(".ev.next").forEach(li => li !== next && li.classList.remove("next"));
+  next?.classList.add("next");
+}
+
+function dayNote(d) {
+  const item = d.needs && !isBooked(d.needs) ? OPEN_ITEMS.find(o => o.id === d.needs) : null;
+  return esc(d.sub) + (item ? ` · <span class="not-booked">${esc(item.label)}</span>` : "");
+}
+
+// a free day has no timetable: its picks are GUIDE items, grouped by guide section, each one tap from a driver card or the map
+function freeDayPicks(ids) {
+  const box = el("div", "picks"), shown = new Set();
+  for (const sec of GUIDE) {
+    // an id can sit in two sections (Taikoo Li is a sight and a mall); it shows once, under the first
+    const items = ids.filter(id => !shown.has(id)).map(id => (sec.groups ?? []).flatMap(g => g.items ?? []).find(it => it.id === id)).filter(Boolean);
+    items.forEach(it => shown.add(it.id));
+    if (!items.length) continue;
+    box.append(el("h3", "sub", `${esc(sec.title)} <span class="th">(${esc(sec.th)})</span>`));
+    for (const it of items) {
+      const row = el("div", "pick");
+      if (it.photo) row.append(photo(thumbUrl(it.photo), "pick-photo"));
+      const txt = el("div", "pick-txt", `<b>${withReadings(`${it.name} (${it.th})`)}</b>${it.tags.length ? `<small>${Rate.annotate(esc(it.tags.slice(0, 2).join(" · ")))}</small>` : ""}`);
+      const zh = el("button", "pick-zh", esc(it.zh));
+      zh.type = "button";
+      zh.setAttribute("aria-label", `Show ${it.zh} large`);
+      zh.onclick = () => showBig(it.zh);
+      txt.append(zh);
+      row.append(txt, mapLink(it.zh, it.at ? { at: it.at, th: it.th } : null));
+      box.append(row);
+    }
+  }
+  const more = iconButton("a", ICONS.book, "Open the Shanghai guide", "More in the guide");
+  more.href = "#guide";
+  more.classList.add("picks-more");
+  box.append(more);
+  return box;
+}
+
+function renderDays() {
+  const today = todayIso();
+  const nav = document.getElementById("nav"), root = document.getElementById("days");
+  nav.replaceChildren(); root.replaceChildren();
+  nav.style.gridTemplateColumns = `repeat(${DAYS.length}, 1fr)`;
+  DAYS.forEach((d, i) => {
+    const id = `day${i + 1}`;
+    const sec = el("article", `day${d.date === today ? " today" : ""}`);
+    sec.id = id;
+    const cover = el("div", "cover");
+    cover.append(photo(imgUrl(d.cover), ""));
+    cover.append(el("div", "", `<span class="dlabel">Day ${i + 1} · ${dateLabel(d.date)}</span><h2>${esc(d.title)}</h2><p class="th-line">${esc(d.th)}</p>`));
+    const events = eventsOf(i);
+    const sub = el("div", "dsub");
+    const tools = el("div", "dsub-tools");
+    if (d.guide) {
+      const g = iconButton("a", ICONS.book, "Open the Shanghai guide", "Guide");
+      g.href = "#guide";
+      tools.append(g);
+    }
+    const url = dayRouteUrl(d.date, events);
+    if (url) {
+      const a = iconButton("a", ICONS.pin, "Open this day's route in Amap", "Route");
+      Object.assign(a, { href: url, target: "_blank", rel: "noopener" });
+      tools.append(a);
+    }
+    sub.append(el("span", "", dayNote(d)), tools);
+    const ul = el("ul", "tl");
+    ul.append(...events.map(renderEvent));
+    sec.append(cover, sub, ul);
+    if (d.picks) sec.append(freeDayPicks(d.picks));
+    root.append(sec);
+    const dt = dateOf(d.date);
+    const a = el("a", "", `<span class="peak" style="top:${ridgeY(d.alt)}px; --at:${(i + .5) / DAYS.length}"></span><small>${WEEKDAYS[dt.getDay()]}</small><b>${dt.getDate()}</b>`);
+    a.title = d.altAt;
+    if (d.date === today) a.classList.add("today");
+    a.style.gridColumn = i + 1;
+    a.href = `#${id}`; a.dataset.id = id; a.setAttribute("aria-label", `Day ${i + 1} · ${dateLabel(d.date)} · ${d.altAt}`);
+    nav.append(a);
+  });
+  nav.prepend(ridge());
+}
+
+// ridge height in px; Sunday's tower deck is the high point, the walking days sit near the floor
+const RIDGE_H = 34;
+const ridgeY = alt => +(RIDGE_H - 5 - alt / MAX_ALT * (RIDGE_H - 9)).toFixed(1);
+function ridge() {
+  const pts = DAYS.map((d, i) => `${i + .5},${ridgeY(d.alt)}`);
+  const first = ridgeY(DAYS[0].alt), last = ridgeY(DAYS[DAYS.length - 1].alt);
+  const wrap = el("div", "", `<svg class="ridge" viewBox="0 0 ${DAYS.length} ${RIDGE_H}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ridge-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d99a8" stop-opacity=".38"/><stop offset="1" stop-color="#8d99a8" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0,${RIDGE_H} L0,${first} L${pts.join(" L")} L${DAYS.length},${last} L${DAYS.length},${RIDGE_H} Z"/>
+    <polyline points="0,${first} ${pts.join(" ")} ${DAYS.length},${last}"/></svg>`);
+  return wrap.firstElementChild;
+}
+
+// plays on the first open of each day only, so daily use during the trip is not slowed down
+const INTRO_KEY = "shanghai-trip-intro", INTRO_MS = 600;
+function playRidgeIntro() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const today = todayIso();
+  try { if (localStorage.getItem(INTRO_KEY) === today) return; localStorage.setItem(INTRO_KEY, today); } catch (_) { /* โหมดส่วนตัว: เล่นทุกครั้ง */ }
+  const nav = document.getElementById("nav");
+  nav.style.setProperty("--intro-ms", `${INTRO_MS}ms`);
+  nav.classList.add("intro");
+  setTimeout(() => nav.classList.remove("intro"), INTRO_MS + 300);
+
+  const links = [...nav.querySelectorAll("a")];
+  const end = links.findIndex(a => a.classList.contains("today"));
+  if (end < 1) return;
+  const box = nav.getBoundingClientRect(), ridgeBox = nav.querySelector(".ridge").getBoundingClientRect();
+  const pts = links.slice(0, end + 1).map(a => {
+    const r = a.querySelector(".peak").getBoundingClientRect();
+    return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+  });
+  // the ridge is revealed linearly left to right, so timing by x keeps the dot on the line's leading edge
+  const reveal = x => (x - (ridgeBox.left - box.left)) / ridgeBox.width;
+  const from = reveal(pts[0].x), to = reveal(pts[end].x);
+  const climber = el("span", "climber");
+  nav.append(climber);
+  climber.animate(
+    pts.map(p => ({ transform: `translate(${p.x}px, ${p.y}px)`, offset: (reveal(p.x) - from) / (to - from) })),
+    { duration: INTRO_MS * (to - from), delay: INTRO_MS * from, easing: "linear", fill: "backwards" }
+  ).finished.then(() => climber.remove());
+}
+
+function renderFlights() {
+  const end = (time, e, cls) => `<div class="f-end ${cls}"><b>${esc(time)}</b><span>${e.code}</span><small>${esc(e.city)}</small></div>`;
+  document.getElementById("flights").replaceChildren(...FLIGHTS.map((_, i) => {
+    const f = flightAt(i);
+    return el("article", "flight",
+      `<div class="f-head"><span>${esc(f.no)} · ${esc(f.airline)}</span><span class="chip">${dateLabel(f.date)}</span></div>
+       <div class="f-route">${end(f.depart, f.from, "from")}<div class="f-mid">${esc(f.dur)}<div class="f-line">${ICONS.plane}</div></div>${end(f.arrive, f.to, "to")}</div>`);
+  }));
+}
+
+// one card per stop, in trip order: when you are there, a temperature bar on one shared scale, sun times, and park hours and altitude
+const WX_STOPS = [
+  { en:"Shanghai", when:"10–14 Dec" },
+  { en:"Yu Garden", when:"Sat 12" },
+  { en:"The Bund", when:"Fri 11" },
+  { en:"Jing'an Temple", when:"Sun 13" },
+  { en:"Shanghai Tower", when:"Sun 13" },
+];
+const degrees = t => (t.match(/[−-]?\d+/g) ?? []).map(n => Number(n.replace("−", "-")));
+const deg = t => `${t < 0 ? "−" : ""}${Math.abs(t)}°`;
+// what to wear, from the coldest it gets
+const dressFor = low => low <= 0 ? "หนาวจัด ติดลบ: เสื้อดาวน์ ถุงมือ หมวก" : low <= 5 ? "หนาว: เสื้อกันหนาวหนา" : "เย็น: เสื้อแจ็กเก็ตบาง";
+function renderTables() {
+  const row = (label, value, cls = "") => `<div class="wx-row ${cls}"><dt>${label}</dt><dd>${value}</dd></div>`;
+  document.getElementById("places-wx").innerHTML = WX_STOPS.map(stop => {
+    const w = WEATHER.find(x => x.en === stop.en), park = PARKS.find(x => x.en === stop.en), info = w ?? park;
+    const [lo, hi] = w ? degrees(w.temp) : [];
+    const high = park?.alt && park.alt[1] > SICK;
+    const rows = [
+      w ? row("Night / Day", `<b>${deg(lo)}</b> / <b>${deg(hi)}</b>`) : "",
+      w && w.rise !== "–" ? row("Sunrise · Sunset", `<b>${w.rise}</b> · <b>${w.set}</b>`) : "",
+      park ? row("Park open", `<b>${park.open}</b>`) : "",
+      park?.last ? row("Last entry", `<b>${park.last}</b>`) : "",
+      park?.note ? row("Note", esc(park.note)) : "",
+      park?.alt ? row("Altitude", `<b>${park.alt.map(num).join("–")} m</b>`, high ? "wx-high" : "") : "",
+    ].join("");
+    const notes = [w ? dressFor(lo) : "", high ? "สูงเกิน 3,000 ม. เดินช้าๆ ระวังแพ้ความสูง" : ""].filter(Boolean);
+    return `<article class="card wx"><header><div><h3>${esc(stop.en)}</h3><span class="th">${esc(info.th)}</span></div><span class="chip">${esc(stop.when)}</span></header>
+      <dl>${rows}</dl>${notes.map(n => `<p class="wx-note">${esc(n)}</p>`).join("")}</article>`;
+  }).join("");
+}
+
+// the infographic: one portrait SVG, rebuilt from the trip data on every render so edits and bookings show
+const PW = 1080, PM = 24, P_GAP = 16, SIDE_W = 248, SIDE_X = PW - PM - SIDE_W, MAIN_W = SIDE_X - P_GAP - PM;
+const SICK = 3000;
+const TH_MONTH = "ธ.ค.";
+const TH_WEEKDAYS = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+const TH_TIME_WORDS = { "After landing":"หลังลงเครื่อง", Evening:"ช่วงเย็น", Night:"ค่ำ", "Before flight":"ก่อนบิน" };
+const TH_CITY = { BKK:"กรุงเทพฯ", PVG:"เซี่ยงไฮ้" };
+const num = n => n.toLocaleString("en");
+const thDate = iso => `${dateOf(iso).getDate()} ${TH_MONTH}`;
+const thHours = min => { const h = Math.floor(min / 60), m = min % 60; return [h && `${h} ชม.`, m && `${m} นาที`].filter(Boolean).join(" "); };
+const thAlt = alt => `${alt.map(num).join("–")} ม.`;
+const nightsAt = h => Math.round((dateOf(h.checkOut) - dateOf(h.checkIn)) / 864e5);
+const hotelFor = date => Object.values(HOTELS).find(h => h.checkIn <= date && date < h.checkOut);
+
+// the route map's stops in travel order: km = road distance of the leg into the stop, as in that day's details
+// label = [dx, dy, anchor] from the point; kmAt = [dx, dy, anchor, how far along the leg, set along the line]
+// nudge moves a point off a neighbour it would cover; via = a stop on the way, drawn without a name
+const ROUTE = [
+  { q:"静安寺", th:"จิ้งอัน", en:"Jing'an", label:[-6, -8, "end"] },
+  { q:"武康大楼", th:"อู่คัง", en:"Wukang", label:[14, 18, "start"] },
+  { q:HOTELS.lusso.zh, th:"ที่พัก", en:"Hotel", label:[-14, -18, "end"] },
+  { q:"外滩", th:"เดอะบันด์", en:"The Bund", label:[12, 26, "start"] },
+  { q:"豫园", th:"หยูหยวน", en:"Yu Garden", label:[-14, 16, "end"] },
+  { q:"上海中心大厦", th:"ทาวเวอร์", en:"Tower", label:[-8, -30, "end"] },
+];
+
+const POSTER_TIPS = [
+  ["chat", "บอกโรงแรมว่าถึงประมาณตีหนึ่ง ห้องคือคืนวันที่ 10"],
+  ["card", "ผูกบัตรใน Alipay ก่อนบิน และพกเงินสดไว้ขึ้นแท็กซี่ตีหนึ่ง"],
+  ["apps", "ลง Alipay, WeChat, Amap ก่อนบิน Google ใช้ไม่ได้ในจีน"],
+  ["passport", "พาสปอร์ตไทยเข้าได้ 30 วัน กรอกบัตรขาเข้าก่อนลงเครื่อง"],
+  ["layers", "ธันวาคมประมาณ 3–12°C ลมที่เดอะบันด์หนาวกว่าตัวเลข"],
+  ["sun", "พระอาทิตย์ตก 16:52 เดินถนนสวยช่วงบ่าย"],
+  ["car", "ไปถึงที่ T1 ตี 00:15 ขากลับบินที่ T2"],
+  ["bag", "ขอคืนภาษีได้ เมื่อซื้อร้านละ ¥200 ขึ้นไปในวันเดียวกัน"],
+];
+const ALTITUDE_TIPS = [
+  ["layers", "เสื้อโค้ท และชั้นที่ถอดได้เวลาเข้าห้าง"],
+  ["walk", "รองเท้าที่เดินได้ ทั้งทริปคือเดินกับรถไฟใต้ดิน"],
+  ["sun", "ตกดิน 16:52 ไปถึงจุดชมก่อนนั้น"],
+  ["drop", "ลมริมแม่น้ำแรงกว่าในซอย"],
+];
+
+let measureCtx;
+function posterSvg() {
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const C = { ink:css("--ink"), lake:css("--lake"), deep:css("--lake-deep"), mute:css("--mute"), line:css("--line"), soft:css("--line-soft"),
+    snow:css("--snow"), paper:css("--paper"), larch:css("--larch"), chili:css("--chili"), warn:css("--warn"),
+    warnbg:css("--warnbg"), warnline:css("--warnline"), gold:css("--led") };
+  const SERIF = `"City","Thai",ui-sans-serif,sans-serif`, SANS = css("--sans");
+  const WHITE = a => `rgba(255,255,255,${a})`;
+  // name → [family, weight, size, fill]
+  const ST = {
+    title1:[SANS, 600, 58, "#fff"], title1n:[SERIF, 500, 74, "#fff"], title2:[SANS, 600, 38, "#fff"], hsub:[SANS, 400, 19, WHITE(.9)], hen:[SERIF, 500, 15, WHITE(.72)],
+    card:[SANS, 600, 17, C.ink], note:[SANS, 400, 11.5, C.mute], noteb:[SANS, 600, 11.5, C.larch], body:[SANS, 400, 12.5, C.ink], bold:[SANS, 600, 13, C.ink],
+    fltime:[SERIF, 500, 27, C.ink], code:[SANS, 700, 11.5, C.larch], idx:[SERIF, 600, 11.5, "#fff"], tnum:[SERIF, 600, 13, C.ink],
+    dnum:[SERIF, 500, 46, "#fff"], dsmall:[SANS, 500, 12, WHITE(.82)], ddate:[SANS, 600, 14, "#fff"],
+    dtitle:[SANS, 600, 21, C.ink], dten:[SERIF, 500, 13, C.mute], move:[SANS, 600, 12.5, C.lake], high:[SANS, 600, 12.5, C.larch], flag:[SANS, 600, 12.5, C.chili],
+    time:[SERIF, 600, 15.5, C.ink], timesm:[SERIF, 600, 13, C.ink], timew:[SANS, 600, 12, C.ink], ev:[SANS, 400, 12.5, C.ink],
+    nightk:[SANS, 400, 11, WHITE(.82)], night:[SANS, 600, 12.5, "#fff"], pick:[SANS, 600, 12.5, C.ink], picken:[SERIF, 500, 10.5, C.mute], zh:[css("--zh"), 400, 12, C.chili],
+    map:[SANS, 600, 13, C.ink], mapen:[SERIF, 500, 10.5, C.mute], alt:[SANS, 600, 11, C.larch], leg:[SANS, 600, 11, C.lake], legt:[SANS, 600, 11, C.larch],
+    statn:[SERIF, 500, 38, "#fff"], statl:[SANS, 600, 13, "#fff"], stats:[SANS, 400, 11.5, WHITE(.68)],
+    barv:[SERIF, 600, 9.5, C.warn], sos:[SERIF, 600, 26, C.chili], sosl:[SANS, 400, 12, C.ink], sosn:[SERIF, 600, 15, C.chili], warnt:[SANS, 600, 17, C.warn], foot:[SANS, 400, 11.5, C.mute],
+  };
+  const r1 = n => Math.round(n * 10) / 10;
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  const tw = (s, st) => { const [f, w, z] = ST[st]; measureCtx.font = `${w} ${z}px ${f}`; return measureCtx.measureText(s).width; };
+  const T = (x, y, s, st, anchor, attrs = "") => `<text x="${r1(x)}" y="${r1(y)}" class="p-${st}"${anchor && anchor !== "start" ? ` text-anchor="${anchor}"` : ""}${attrs}>${esc(s)}</text>`;
+  const fit = (s, st, w) => { if (tw(s, st) <= w) return s; let t = s; while (t && tw(`${t}…`, st) > w) t = t.slice(0, -1); return `${t.trimEnd()}…`; };
+  const segmenter = new Intl.Segmenter("th", { granularity:"word" });
+  // Thai labels break at their spaces first: the word segmenter splits transliterated names mid-syllable
+  const wrap = (s, st, w, max = 3) => {
+    const lines = [""];
+    const put = piece => {
+      if (!lines.at(-1).trim() || tw((lines.at(-1) + piece).trim(), st) <= w) lines[lines.length - 1] += piece;
+      else lines.push(piece.trimStart());
+    };
+    // a number keeps its unit on the same line
+    for (const word of s.replace(/ (?=(?:ชม|กม|ม)\.|นาที)/g, "\u00a0").split(/(?<= )/)) {
+      if (tw((lines.at(-1) + word).trim(), st) <= w || tw(word.trim(), st) <= w) put(word);
+      else for (const { segment } of segmenter.segment(word)) put(segment);
+    }
+    if (lines.length > max) lines.splice(max - 1, Infinity, lines.slice(max - 1).join(""));
+    return lines.map(l => fit(l.trim(), st, w));
+  };
+  const TL = (x, y, lines, st, lh, anchor) => lines.map((l, k) => T(x, y + k * lh, l, st, anchor)).join("");
+  const icon = (name, cx, cy, size, color, rot = 0) => `<g transform="translate(${r1(cx)} ${r1(cy)})${rot ? ` rotate(${rot})` : ""} scale(${r1(size / 24 * 100) / 100}) translate(-12 -12)" color="${color}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]}</g>`;
+  const box = (x, y, w, h, fill = C.paper, stroke = C.line) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="14" fill="${fill}" stroke="${stroke}"/>`;
+  const head = (x, y, w, name, title, note, st = "card", color = C.lake) => icon(name, x + 26, y + 25, 20, color) + T(x + 44, y + 31, title, st) + (note ? T(x + w - 16, y + 31, note, "note", "end") : "");
+  const out = [], defs = [];
+
+  const hotels = Object.values(HOTELS);
+  const totalNights = hotels.reduce((a, h) => a + nightsAt(h), 0);
+  const top = DAYS.reduce((a, d) => d.alt > a.alt ? d : a);
+  const allEvents = DAYS.flatMap((d, i) => eventsOf(i).map(e => ({ ...e, day:i })));
+  const train = allEvents.find(e => e.by === "train");
+  const clock = (t, add) => { const m = startMinutes(t) + add; return `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
+  const round5 = m => Math.round(m / 5) * 5;
+
+  // header: hero photo with the lake colour behind it for when the photo is not there
+  const HH = 250, first = dateOf(DAYS[0].date), last = dateOf(DAYS.at(-1).date);
+  defs.push(`<linearGradient id="p-shade" x2="1"><stop offset="0" stop-color="${C.deep}" stop-opacity=".94"/><stop offset=".5" stop-color="${C.deep}" stop-opacity=".62"/><stop offset="1" stop-color="${C.deep}" stop-opacity=".08"/></linearGradient>`,
+    `<linearGradient id="p-fade" x2="0" y2="1"><stop offset=".35" stop-color="${C.deep}" stop-opacity="0"/><stop offset="1" stop-color="${C.deep}" stop-opacity=".92"/></linearGradient>`);
+  out.push(`<rect width="${PW}" height="${HH}" fill="${C.deep}"/>`,
+    `<image href="${imgUrl(HERO)}" width="${PW}" height="${HH}" preserveAspectRatio="xMidYMid slice" crossorigin="anonymous"/>`,
+    `<rect width="${PW}" height="${HH}" fill="url(#p-shade)"/>`,
+    `<text x="40" y="96" class="p-title1"><tspan class="p-title1n">${DAYS.length}</tspan> วัน <tspan class="p-title1n">${totalNights}</tspan> คืน</text>`,
+    T(40, 150, "เซี่ยงไฮ้ · เดอะบันด์ · หนานจิงหลู่", "title2"),
+    T(40, 190, `${first.getDate()}–${last.getDate()} ธันวาคม ${first.getFullYear()} · ถึงตีหนึ่ง วันจันทร์บินกลับ`, "hsub"),
+    T(40, 222, "Shanghai · the Bund · Nanjing Road", "hen"));
+
+  // top cards: flights, hotels, getting around; each is a list of rows spread out to the tallest card's height
+  const CY = HH + 20, FW = 204, HW = 300;
+  const flightRows = FLIGHTS.map((_, i) => ({ h:82, draw:(x, w, y) => {
+    const f = flightAt(i), d = dateOf(f.date), dur = /^(\d+)h\s*(\d+)m$/.exec(f.dur);
+    const a = x + 16 + tw(f.depart, "fltime") + 8, b = x + w - 16 - tw(f.arrive, "fltime") - 8;
+    return [T(x + 16, y + 12, `${f.no} · ${TH_WEEKDAYS[d.getDay()]} ${thDate(f.date)}`, "bold"),
+      T(x + 16, y + 46, f.depart, "fltime"), T(x + w - 16, y + 46, f.arrive, "fltime", "end"),
+      `<path d="M${r1(a)},${y + 37}H${r1(b)}" stroke="${C.line}"/>`, `<rect x="${r1((a + b) / 2 - 10)}" y="${y + 27}" width="20" height="20" fill="${C.paper}"/>`, icon("plane", (a + b) / 2, y + 37, 15, C.larch, 45),
+      T(x + 16, y + 64, f.from.code, "code"), T(x + w - 16, y + 64, f.to.code, "code", "end"),
+      T(x + w / 2, y + 64, dur ? thHours(+dur[1] * 60 + +dur[2]) : f.dur, "note", "middle"),
+      T(x + 16, y + 80, f.from.city, "note"), T(x + w - 16, y + 80, f.to.city, "note", "end")];
+  } }));
+  flightRows.push({ h:14, foot:true, draw:(x, w, y) => [T(x + 16, y + 6, `${[...new Set(FLIGHTS.map((_, i) => flightAt(i).airline))].join(", ")} · เวลาท้องถิ่น`, "note")] });
+  const hotelRows = hotels.map((h, i) => ({ h:64, draw:(x, w, y) => {
+    const a = dateOf(h.checkIn), b = dateOf(h.checkOut);
+    return [`<circle cx="${x + 26}" cy="${y + 8}" r="10" fill="${C.lake}"/>`, T(x + 26, y + 12, i + 1, "idx", "middle"),
+      T(x + 44, y + 13, fit(PLACES[h.zh]?.th ?? h.short, "bold", w - 44 - 58), "bold"), T(x + w - 16, y + 13, `${nightsAt(h)} คืน`, "noteb", "end"),
+      T(x + 44, y + 31, fit(`${a.getDate()}–${b.getDate()} ${TH_MONTH} · ${h.short}`, "note", w - 60), "note"), T(x + 44, y + 49, fit(h.zh, "zh", w - 60), "zh")];
+  } }));
+  const TW = MAIN_W - FW - HW - P_GAP * 2;
+  const moveRows = [
+    ["car", "11 ธ.ค. หลังเที่ยงคืน แท็กซี่จาก T1", "รถไฟใต้ดินปิดแล้ว คิวแท็กซี่หน้าอาคาร ~45–70 นาที"],
+    ["metro", "ในเมือง: สาย 2 และสาย 10", "สถานี南京东路 เดินจากโรงแรมประมาณ 800 ม."],
+    ["car", "14 ธ.ค. แท็กซี่ไป T2", "ออก 12:15 ให้ถึงอาคารก่อน 14:15"],
+  ].map(([name, a, b, need]) => {
+    const la = wrap(a, "bold", TW - 58, 2), lb = wrap(b, "note", TW - 58, 2);
+    const item = need && !isBooked(need) && OPEN_ITEMS.find(o => o.id === need);
+    const yb = 12 + la.length * 16;
+    return { h:yb + lb.length * 14 - 2 + (item ? 16 : 0), draw:(x, w, y) => [icon(name, x + 26, y + 7, 18, C.lake), TL(x + 44, y + 12, la, "bold", 16), TL(x + 44, y + yb, lb, "note", 14),
+      item ? T(x + 44, y + yb + lb.length * 14 + 2, item.thLabel, "flag") : ""] };
+  });
+  const cards = [
+    { x:PM, w:FW, icon:"plane", title:"เที่ยวบิน", rows:flightRows },
+    { x:PM + FW + P_GAP, w:HW, icon:"hotel", title:"ที่พัก", note:`${totalNights} คืน`, rows:hotelRows },
+    { x:PM + FW + HW + P_GAP * 2, w:TW, icon:"route", title:"การเดินทาง", rows:moveRows },
+  ];
+  const ROW_GAP = 12, natural = c => 54 + c.rows.reduce((a, r) => a + r.h, 0) + (c.rows.length - 1) * ROW_GAP + 18;
+  const cardH = Math.max(...cards.map(natural));
+  for (const c of cards) {
+    const body = c.rows.filter(r => !r.foot), gap = ROW_GAP + Math.min(20, (cardH - natural(c)) / Math.max(1, body.length - 1));
+    out.push(box(c.x, CY, c.w, cardH), head(c.x, CY, c.w, c.icon, c.title, c.note));
+    let ry = CY + 54;
+    for (const r of body) { out.push(...r.draw(c.x, c.w, ry)); ry += r.h + gap; }
+    for (const r of c.rows.filter(r => r.foot)) out.push(...r.draw(c.x, c.w, CY + cardH - 18 - r.h));
+  }
+
+  // a row per day: badge, Thai title, how far, a timeline (or guide picks on a free day), and the day's photo with that night's bed
+  const DY = CY + cardH + 20, photoW = 150;
+  let y = DY;
+  DAYS.forEach((d, i) => {
+    const x = PM, w = MAIN_W, x0 = x + 98, px = x + w - 10 - photoW, cw = px - 18 - x0, high = d.alt > SICK, dt = dateOf(d.date);
+    const evs = eventsOf(i), p = [];
+    p.push(T(x0, y + 34, d.th, "dtitle"));
+    const thW = tw(d.th, "dtitle");
+    if (thW + 12 + tw(d.title, "dten") <= cw) p.push(T(x0 + thW + 12, y + 34, d.title, "dten"));
+    let mx = x0;
+    const move = (name, text, st = "move") => {
+      p.push(icon(name, mx + 9, y + 54, 17, { move:C.lake, high:C.larch, flag:C.chili }[st]), T(mx + 23, y + 58.5, text, st));
+      mx += 23 + tw(text, st) + 16;
+    };
+    if (d.road) move(d.road.by === "bus" ? "bus" : "car", `${num(d.road.km)} กม. · ~${thHours(d.road.min)}`);
+    const tr = evs.find(e => e.by === "train");
+    if (tr) move("train", `รถไฟ ~${thHours(round5(tr.min))}`);
+    const fl = evs.find(e => e.flight !== undefined);
+    if (fl) { const f = flightAt(fl.flight); move("plane", `${f.no} ${f.from.code} → ${f.to.code}`); }
+    if (high) move("mountain", `สูงสุด ${num(d.alt)} ม.`, "high");
+    if (d.picks) move("panda", "วันอิสระ · ไฮไลต์จากไกด์ในแอป");
+    const need = d.needs && !isBooked(d.needs) && OPEN_ITEMS.find(o => o.id === d.needs);
+    if (need) move("alert", need.thLabel, "flag");
+
+    let bottom;
+    if (d.picks) {
+      const items = d.picks.map(id => guideItems().find(it => it.id === id)).filter(Boolean);
+      const rows = GUIDE.filter(s => s.groups).map(s => ({ s, items:items.filter(it => s.groups.some(g => g.items?.includes(it))) })).filter(r => r.items.length);
+      const colX = x0 + 76, colW = (cw - 76) / Math.max(...rows.map(r => r.items.length));
+      let ry = y + 90;
+      for (const { s, items: its } of rows) {
+        const names = its.map(it => wrap(it.th, "pick", colW - 12, 2)), lines = Math.max(...names.map(n => n.length));
+        p.push(icon({ see:"pin", eat:"bowl", shop:"bag" }[s.id] ?? "pin", x0 + 9, ry - 4.5, 17, C.larch), T(x0 + 23, ry, s.th, "noteb"));
+        its.forEach((it, k) => p.push(TL(colX + colW * k, ry, names[k], "pick", 15.5), T(colX + colW * k, ry + names[k].length * 15.5 - 1, fit(it.name.split(/ & | \(|, /)[0], "picken", colW - 12), "picken")));
+        ry += lines * 15.5 + 30;
+      }
+      bottom = ry - 14;
+    } else {
+      const n = evs.length, slot = cw / n, railY = y + 96;
+      const labels = evs.map((e, j) => {
+        const f = e.flight !== undefined && flightAt(e.flight);
+        const text = f ? `บิน ${f.no} ถึง${TH_CITY[f.to.code] ?? f.to.code} ${f.arrive}` : e.th ?? PLACES[e.map]?.th ?? e.text;
+        return wrap(text, "ev", slot - 8, 3);
+      });
+      p.push(`<path d="M${r1(x0 + slot / 2)},${railY}H${r1(x0 + cw - slot / 2)}" stroke="${C.line}" stroke-width="2"/>`);
+      evs.forEach((e, j) => {
+        const cx = x0 + slot * (j + .5), t = TH_TIME_WORDS[e.time] ?? e.time, st = !/\d/.test(t) ? "timew" : tw(t, "time") <= slot - 6 ? "time" : "timesm";
+        p.push(T(cx, railY - 12, fit(t, st, slot - 4), st, "middle"),
+          `<circle cx="${r1(cx)}" cy="${railY}" r="5" fill="${e.hotel ? C.lake : C.paper}" stroke="${C.lake}" stroke-width="2"/>`,
+          TL(cx, railY + 23, labels[j], "ev", 15.5, "middle"));
+      });
+      bottom = railY + 23 + (Math.max(...labels.map(l => l.length)) - 1) * 15.5 + 16;
+    }
+    const h = Math.max(150, bottom - y);
+    const night = hotelFor(d.date), nightLines = night ? wrap(PLACES[night.zh]?.th ?? night.short, "night", photoW - 24, 2) : ["บินกลับบ้าน"];
+    defs.push(`<clipPath id="p-ph${i}"><rect x="${px}" y="${y + 8}" width="${photoW}" height="${h - 16}" rx="10"/></clipPath>`);
+    out.push(box(x, y, w, h), `<rect x="${x + 8}" y="${y + 8}" width="74" height="${h - 16}" rx="10" fill="${high ? C.larch : C.deep}"/>`,
+      T(x + 45, y + 34, "วันที่", "dsmall", "middle"), T(x + 45, y + 78, i + 1, "dnum", "middle"), T(x + 45, y + 102, thDate(d.date), "ddate", "middle"), T(x + 45, y + 120, TH_WEEKDAYS[dt.getDay()], "dsmall", "middle"),
+      `<g clip-path="url(#p-ph${i})"><rect x="${px}" y="${y + 8}" width="${photoW}" height="${h - 16}" fill="${C.lake}"/><image href="${imgUrl(d.cover)}" x="${px}" y="${y + 8}" width="${photoW}" height="${h - 16}" preserveAspectRatio="xMidYMid slice" crossorigin="anonymous"/><rect x="${px}" y="${y + 8}" width="${photoW}" height="${h - 16}" fill="url(#p-fade)"/></g>`,
+      T(px + 12, y + h - 20 - nightLines.length * 15.5, night ? "คืนนี้พักที่" : "", "nightk"), TL(px + 12, y + h - 18 - (nightLines.length - 1) * 15.5, nightLines, "night", 15.5),
+      ...p);
+    y += h + 12;
+  });
+  const daysEnd = y - 12;
+
+  // side column beside the cards and days: weather, route map, parks, altitude
+  const weatherFoot = wrap("ลมที่เดอะบันด์หนาวกว่าตัวเลข พระอาทิตย์ตกประมาณ 16:52", "note", SIDE_W - 32, 2);
+  const weatherH = 84 + WEATHER.length * 28 - 8 + weatherFoot.length * 14 + 8;
+  {
+    const x = SIDE_X, w = SIDE_W, cols = [[x + 16, "เมือง", "start"], [x + 146, "°C", "end"], [x + 190, "ขึ้น", "end"], [x + w - 16, "ตก", "end"]];
+    out.push(box(x, CY, w, weatherH), head(x, CY, w, "sun", `อากาศ ${TH_MONTH}`), ...cols.map(([cx, t, a]) => T(cx, CY + 58, t, "note", a)));
+    let wy = CY + 84;
+    for (const c of WEATHER) {
+      out.push(`<path d="M${x + 16},${wy - 18}H${x + w - 16}" stroke="${C.soft}"/>`, T(x + 16, wy, c.th, "bold"), T(cols[1][0], wy, c.temp.replace("°C", "°"), "body", "end"), T(cols[2][0], wy, c.rise, "tnum", "end"), T(cols[3][0], wy, c.set, "tnum", "end"));
+      wy += 28;
+    }
+    out.push(TL(x + 16, wy - 4, weatherFoot, "note", 14));
+  }
+  const MY = CY + weatherH + 12;
+  const parkRows = PARKS.map(pk => [pk, wrap(pk.note || (pk.alt ? `${thAlt(pk.alt)}${pk.last ? ` · เข้าได้ถึง ${pk.last}` : ""}` : ""), "alt", SIDE_W - 32, 2)]);
+  const parksH = 52 + parkRows.reduce((a, [, l]) => a + 22 + l.length * 14 + 10, 0) + 4;
+  const altTips = ALTITUDE_TIPS.map(([name, text]) => [name, wrap(text, "body", SIDE_W - 60, 2)]);
+  const altNote = wrap("แท่งสีทอง = วันที่ขึ้นหอเซี่ยงไฮ้ทาวเวอร์ 546 ม.", "note", SIDE_W - 32, 2);
+  const mapPts = ROUTE.map(st => PLACES[st.q].at), lngs = mapPts.map(a => a[0]), lats = mapPts.map(a => a[1]);
+  const [lng0, lng1, lat0, lat1] = [Math.min(...lngs), Math.max(...lngs), Math.min(...lats), Math.max(...lats)];
+  const kx = Math.cos((lat0 + lat1) / 2 * Math.PI / 180);
+  // true shape: one scale both ways, as wide as the labels allow
+  const ms = (SIDE_W - 48) / ((lng1 - lng0) * kx), mapNeed = Math.round(60 + 44 + (lat1 - lat0) * ms + 110);
+  const altBase = 52 + 42 + altTips.reduce((a, [, l]) => a + l.length * 16 + 10, 0) + altNote.length * 14 + 12;
+  const slack = Math.max(0, daysEnd - MY - parksH - altBase - 104 - mapNeed - 24);
+  const barsH = 104 + Math.min(slack, 200), altH = altBase + barsH, mapH = mapNeed + slack - (barsH - 104);
+  {
+    const x = SIDE_X, w = SIDE_W, y0 = MY;
+    out.push(box(x, y0, w, mapH), head(x, y0, w, "route", "เส้นทาง"));
+    const leg = { road:`stroke="${C.lake}"`, bus:`stroke="${C.lake}" stroke-dasharray=".5 5"`, train:`stroke="${C.larch}" stroke-dasharray="7 5"` };
+    const s = ms, top = y0 + 60 + 44 + (mapH - mapNeed) / 2, left = x + 24;
+    const P = ROUTE.map((st, k) => [left + (mapPts[k][0] - lng0) * kx * s + (st.nudge?.[0] ?? 0), top + (lat1 - mapPts[k][1]) * s + (st.nudge?.[1] ?? 0)]);
+    const along = (path, t) => {
+      const segs = path.slice(1).map((q, k) => Math.hypot(q[0] - path[k][0], q[1] - path[k][1]));
+      let rest = segs.reduce((a, b) => a + b, 0) * t;
+      for (let k = 0; k < segs.length; k++) {
+        if (rest <= segs[k]) return [path[k][0] + (path[k + 1][0] - path[k][0]) * rest / segs[k], path[k][1] + (path[k + 1][1] - path[k][1]) * rest / segs[k]];
+        rest -= segs[k];
+      }
+      return path.at(-1);
+    };
+    ROUTE.forEach((st, k) => {
+      if (!k) return;
+      out.push(`<path d="M${P[k - 1].map(r1)}L${P[k].map(r1)}" fill="none" stroke-width="2.6" stroke-linecap="round" ${leg[st.by ?? "road"]}/>`);
+      if (!st.kmAt) return;
+      let from = k - 1;
+      while (ROUTE[from].via) from--;
+      const [dx, dy, anchor, t = .5, onLine] = st.kmAt, [mx, my] = along(P.slice(from, k + 1), t);
+      const text = st.by === "train" ? `รถไฟ ~${thHours(round5(train.min))}` : `${st.by === "bus" ? "รถบัส " : ""}${num(st.km)} กม.`;
+      const cls = st.by === "train" ? "legt" : "leg";
+      if (!onLine) { out.push(T(mx + dx, my + dy, text, cls, anchor)); return; }
+      // turned to run beside the line, dx px off it on the right
+      const [a, b] = [P[k - 1], P[k]], deg = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, up = deg > 90 || deg < -90 ? deg - 180 : deg;
+      out.push(`<g transform="translate(${r1(mx)} ${r1(my)}) rotate(${r1(up)})">${T(0, -dx, text, cls, anchor)}</g>`);
+    });
+    ROUTE.forEach((st, k) => {
+      const [px, py] = P[k];
+      if (st.label || st.via) out.push(`<circle cx="${r1(px)}" cy="${r1(py)}" r="${st.via ? 3.5 : 5.5}" fill="${hotels.some(h => h.zh === st.q) ? C.lake : C.paper}" stroke="${C.lake}" stroke-width="2.4"/>`);
+      if (!st.label) return;
+      const [dx, dy, anchor] = st.label, lx = px + dx, ly = py + dy;
+      const alt = st.alt ?? PARKS.find(pk => pk.en === st.park)?.alt;
+      const names = wrap(st.th, "map", 96, 2);
+      out.push(TL(lx, ly, names, "map", 15, anchor), T(lx, ly + names.length * 15 - 2, st.en, "mapen", anchor));
+      if (alt) out.push(T(lx, ly + names.length * 15 + 12, thAlt(alt), "alt", anchor));
+    });
+    const ky = y0 + mapH - 24, pxPerKm = s / 111.32;
+    const kmBar = [0.5, 1, 2, 5, 10, 20, 50].find(km => km * pxPerKm >= 36 && km * pxPerKm <= 110) ?? 2;
+    const barPx = kmBar * pxPerKm, barLabel = kmBar < 1 ? `${kmBar * 1000} ม.` : `${kmBar} กม.`;
+    out.push(`<path d="M${x + 16},${ky - 48}v4h${r1(barPx)}v-4" fill="none" stroke="${C.mute}"/>`, T(x + 22 + barPx, ky - 44, barLabel, "note"));
+    [["road", "ในเมือง"]].forEach(([k, t], j) => {
+      const kx2 = x + 16 + j * 74;
+      out.push(`<path d="M${kx2},${ky - 4}h24" stroke-width="2.6" stroke-linecap="round" ${leg[k]}/>`, T(kx2 + 30, ky, t, "note"));
+    });
+    out.push(T(x + 16, ky - 22, "ตำแหน่งตามแผนที่จริง · จุดทึบ = คืนที่พัก", "note"));
+  }
+  {
+    const x = SIDE_X, w = SIDE_W, y0 = MY + mapH + 12;
+    out.push(box(x, y0, w, parksH), head(x, y0, w, "pin", "เวลาเปิด"));
+    let yy = y0 + 66;
+    for (const [pk, lines] of parkRows) {
+      out.push(T(x + 16, yy, pk.th, "bold"), T(x + w - 16, yy, pk.open, "tnum", "end"), TL(x + 16, yy + 18, lines, "alt", 14));
+      yy += 22 + lines.length * 14 + 10;
+    }
+  }
+  {
+    const x = SIDE_X, w = SIDE_W, y0 = MY + mapH + parksH + 24;
+    out.push(box(x, y0, w, altH), head(x, y0, w, "sun", "ธันวาคม"));
+    const bx = x + 16, bw = w - 32, base = y0 + 52 + barsH, scale = (barsH - 18) / MAX_ALT, slot = bw / DAYS.length;
+    DAYS.forEach((d, k) => {
+      const hgt = Math.max(6, d.alt * scale), cx = bx + slot * (k + .5), tall = d.alt > 50;
+      out.push(`<rect x="${r1(cx - 8)}" y="${r1(base - hgt)}" width="16" height="${r1(hgt)}" rx="3" fill="${tall ? C.larch : C.deep}"/>`, T(cx, base + 14, k + 1, "tnum", "middle"));
+      if (tall) out.push(T(cx, base - hgt - 5, num(d.alt), "barv", "middle"));
+    });
+    let yy = base + 42;
+    for (const [name, lines] of altTips) {
+      out.push(icon(name, x + 27, yy - 4, 18, C.warn), TL(x + 44, yy, lines, "body", 16));
+      yy += lines.length * 16 + 10;
+    }
+    out.push(TL(x + 16, yy + 4, altNote, "note", 14));
+  }
+
+  // bottom: the trip in numbers, tips, what is still to book, emergency numbers
+  y = Math.max(daysEnd, MY + mapH + parksH + altH + 24) + 20;
+  const roadKm = DAYS.reduce((a, d) => a + (d.road?.km ?? 0), 0), roadMin = DAYS.reduce((a, d) => a + (d.road?.min ?? 0), 0);
+  const stats = [
+    ["hotel", String(totalNights), "คืน", "ที่พักเดียว ใกล้หนานจิงหลู่"],
+    ["metro", "2", "สายหลัก", "สาย 2 และ 10 ที่南京东路"],
+    ["sun", "16:52", "พระอาทิตย์ตก", "วันที่ 11–14 ธ.ค."],
+    ["car", "2", "เที่ยวแท็กซี่", "ตีหนึ่งจาก T1 · วันสุดท้ายไป T2"],
+    ["plane", String(FLIGHTS.length), "เที่ยวบิน", FLIGHTS.map((_, i) => flightAt(i).no).join(" · ")],
+  ];
+  out.push(`<rect x="${PM}" y="${y}" width="${PW - PM * 2}" height="112" rx="16" fill="${C.deep}"/>`);
+  const sw = (PW - PM * 2) / stats.length;
+  stats.forEach(([name, n, label, sub], k) => {
+    const sx = PM + sw * k;
+    if (k) out.push(`<path d="M${r1(sx)},${y + 22}V${y + 90}" stroke="${WHITE(.14)}"/>`);
+    out.push(icon(name, sx + 38, y + 56, 28, C.gold), T(sx + 66, y + 50, n, "statn"), T(sx + 66, y + 74, label, "statl"), T(sx + 66, y + 92, fit(sub, "stats", sw - 78), "stats"));
+  });
+  y += 112 + 16;
+
+  const tipsW = 504, todoW = 252, sosX = PM + tipsW + todoW + P_GAP * 2, sosW = PW - PM - sosX;
+  const tipCols = 2, tipW = (tipsW - 32) / tipCols, tipLines = POSTER_TIPS.map(([, t]) => wrap(t, "body", tipW - 44, 3));
+  const tipRowH = [];
+  for (let k = 0; k < POSTER_TIPS.length; k += tipCols) tipRowH.push(Math.max(...tipLines.slice(k, k + tipCols).map(l => l.length)) * 16 + 14);
+  const todo = OPEN_ITEMS.map(o => [o, wrap(o.th, "body", todoW - 60, 3)]);
+  const sosNums = /\+86[\d ]+\d.*?(\+86[\d ]+\d)/.exec(GUIDE.find(s => s.id === "tips")?.tips.find(t => /emergency/i.test(t.title))?.text ?? "");
+  const consulate = sosNums && [/\+86[\d ]+\d/.exec(sosNums[0])[0], sosNums[1]];
+  const rowH = Math.max(56 + tipRowH.reduce((a, b) => a + b, 0), 56 + todo.reduce((a, [, l]) => a + l.length * 16 + 12, 0), consulate ? 262 : 186);
+  {
+    const x = PM;
+    out.push(box(x, y, tipsW, rowH), head(x, y, tipsW, "bulb", "เคล็ดลับ"));
+    let ty = y + 66;
+    POSTER_TIPS.forEach(([name], k) => {
+      const col = k % tipCols, tx = x + 16 + col * tipW;
+      out.push(icon(name, tx + 11, ty - 4, 18, C.larch), TL(tx + 30, ty, tipLines[k], "body", 16));
+      if (col === tipCols - 1) ty += tipRowH[Math.floor(k / tipCols)];
+    });
+  }
+  {
+    const x = PM + tipsW + P_GAP, left = OPEN_ITEMS.filter(o => !isBooked(o.id)).length;
+    out.push(box(x, y, todoW, rowH), head(x, y, todoW, "list", "ยังต้องทำ", left ? `เหลือ ${left}` : "ครบแล้ว"));
+    let ty = y + 66;
+    for (const [o, lines] of todo) {
+      const done = isBooked(o.id);
+      out.push(`<rect x="${x + 18}" y="${ty - 12}" width="16" height="16" rx="4" fill="${done ? C.lake : C.paper}" stroke="${done ? C.lake : C.chili}" stroke-width="1.6"/>`,
+        done ? icon("check", x + 26, ty - 4, 13, "#fff") : "",
+        TL(x + 44, ty, lines, "body", 16).replaceAll('class="p-body"', `class="p-body"${done ? ` style="fill:${C.mute}" text-decoration="line-through"` : ""}`));
+      ty += lines.length * 16 + 12;
+    }
+  }
+  {
+    const x = sosX, w = sosW;
+    out.push(box(x, y, w, rowH), head(x, y, w, "phone", "เบอร์ฉุกเฉินในจีน", "", "card", C.chili));
+    [["110", "ตำรวจ"], ["120", "รถพยาบาล"], ["119", "ดับเพลิง"], ["122", "อุบัติเหตุจราจร"]].forEach(([n, t], k) => {
+      const cx = x + 16 + (k % 2) * (w - 32) / 2, cy = y + 76 + Math.floor(k / 2) * 52;
+      out.push(T(cx, cy, n, "sos"), T(cx, cy + 18, t, "sosl"));
+    });
+    if (consulate) {
+      out.push(`<path d="M${x + 16},${y + 166}H${x + w - 16}" stroke="${C.soft}"/>`, T(x + 16, y + 188, "สถานกงสุลใหญ่ไทย เซี่ยงไฮ้", "bold"),
+        T(x + 16, y + 210, consulate[0], "sosn"), T(x + 16, y + 232, "สายด่วนคนไทย", "note"), T(x + w - 16, y + 232, consulate[1], "sosn", "end"));
+    }
+  }
+  y += rowH + 22;
+  out.push(T(PM, y, "ภาพจาก Wikimedia Commons · ข้อมูลจากแผนในแอป อาจเปลี่ยนได้ ตรวจสอบอีกครั้งก่อนเดินทาง", "foot"),
+    T(PW - PM, y, `อัปเดต ${currentTime().toLocaleDateString("th-TH-u-ca-gregory", { day:"numeric", month:"short", year:"numeric" })}`, "foot", "end"));
+  const PH = Math.round(y + 24);
+
+  const style = Object.entries(ST).map(([k, [f, w, z, fill]]) => `.p-${k}{font:${w} ${z}px ${f};fill:${fill};font-variant-numeric:lining-nums}`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}" role="img" aria-label="Infographic of the whole trip in Thai: flights, hotels, getting around, weather, a row for each day, route map with altitudes, park hours, altitude tips, totals and emergency numbers."><style>${style}</style><defs>${defs.join("")}</defs><rect width="${PW}" height="${PH}" fill="${C.snow}"/>${out.join("")}</svg>`;
+}
+
+// a photo that cannot load (offline, not saved yet) is removed so the lake colour behind it shows instead of a broken-image mark
+const posterNode = () => {
+  const box = el("div", "", posterSvg());
+  box.querySelectorAll("image").forEach(i => i.addEventListener("error", () => i.remove()));
+  return box.firstElementChild;
+};
+
+function renderPoster() {
+  document.getElementById("poster-btn").replaceChildren(posterNode());
+}
+
+// an SVG drawn as an image loads nothing from outside it, so photos and fonts go in as data URLs first
+async function posterPng(scale = 2) {
+  const dataUrl = async url => {
+    const res = await fetch(url, { mode:"cors" });
+    if (!res.ok) throw new Error(`${res.status} ${url}`);
+    const blob = await res.blob();
+    return new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+  };
+  const doc = new DOMParser().parseFromString(posterSvg(), "image/svg+xml");
+  for (const image of doc.querySelectorAll("image")) {
+    try { image.setAttribute("href", await dataUrl(image.getAttribute("href"))); } catch (_) { image.remove(); /* ออฟไลน์และยังไม่ได้เก็บรูปนี้: เหลือพื้นสีทะเลสาบ */ }
+  }
+  const faces = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r instanceof CSSFontFaceRule);
+  const fontCss = await Promise.all(faces.map(async r => {
+    const m = /url\("?([^")]+)"?\)/.exec(r.cssText);
+    return r.cssText.replace(m[0], `url(${await dataUrl(new URL(m[1], location.href))})`);
+  }));
+  doc.querySelector("style").prepend(fontCss.join(""));
+  const src = new XMLSerializer().serializeToString(doc);
+  const img = new Image();
+  img.src = URL.createObjectURL(new Blob([src], { type:"image/svg+xml" }));
+  const canvas = document.createElement("canvas");
+  try {
+    await img.decode();
+    Object.assign(canvas, { width:img.naturalWidth * scale, height:img.naturalHeight * scale });
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  } finally { URL.revokeObjectURL(img.src); }
+  const blob = await new Promise((ok, fail) => canvas.toBlob(b => b ? ok(b) : fail(new Error("toBlob failed")), "image/png"));
+  return new File([blob], "shanghai-trip-infographic.png", { type:"image/png" });
+}
+
+function renderTonight() {
+  const today = todayIso(), root = document.getElementById("tonight");
+  const night = nightHotel(today);
+  root.replaceChildren();
+  if (!night) return;
+  DAYS.forEach((d, i) => d.events.forEach((base, j) => {
+    if (HOTELS[base.hotel] !== night) return;
+    const card = el("section", "card tonight", `<h2 class="tonight-h">Tonight · ${dateLabel(today)}</h2>`);
+    card.setAttribute("aria-label", "Tonight's hotel");
+    card.append(eventBody(resolveEvent(base)));
+    root.append(card);
+  }));
+}
+
+function renderOpenItems() {
+  const box = document.getElementById("open-items");
+  const left = OPEN_ITEMS.filter(o => !isBooked(o.id)).length;
+  box.querySelector("summary").textContent = left ? `${left} ${left === 1 ? "item" : "items"} not booked yet · tap to view` : "Everything is booked ✓";
+  box.classList.toggle("all-done", left === 0);
+}
+
+function buildOpenItems() {
+  document.querySelector("#open-items ul").replaceChildren(...OPEN_ITEMS.map(o => {
+    const li = el("li", "", `<label><input type="checkbox"><span>${Rate.annotate(esc(o.text))}</span></label>`);
+    const box = li.querySelector("input");
+    box.checked = isBooked(o.id);
+    box.onchange = () => { setBooked(o.id, box.checked); renderOpenItems(); renderDays(); renderPoster(); refreshActiveDay(); refreshClock(); };
+    return li;
+  }));
+  renderOpenItems();
+}
+
+const itemCard = item => placeCard({ zh: item.zh, thai: item.th, addr: item.addr });
+
+function heartButton(key, name) {
+  const b = iconButton("button", ICONS.heart, `Save ${name}`);
+  b.classList.add("heart");
+  b.dataset.saved = key;
+  b.setAttribute("aria-pressed", Saved.has(key));
+  b.onclick = () => Saved.toggle(key);
+  return b;
+}
+
+// the one-line summary of an item: thumbnail, name, Thai and its first tags; a button, because tapping it opens the item
+function itemToggle(item, tags) {
+  const b = el("button", "gd-toggle");
+  b.type = "button";
+  const chips = item.tags.slice(0, tags).map(t => `<span class="chip">${Rate.annotate(esc(t))}</span>`).join("");
+  b.append(item.photo ? photo(thumbUrl(item.photo), "gd-thumb") : el("span", "gd-thumb"),
+    el("span", "gd-name", `<b>${esc(item.name)}</b><span class="gd-th">${esc(item.th)}</span>${chips ? `<span class="gd-mini">${chips}</span>` : ""}`));
+  return b;
+}
+
+// a guide item starts as one row; opening it adds the photo, every tag, the note and the Chinese rows (built on first open)
+function guideItem(item, secId) {
+  const card = el("article", "card gd-item");
+  card.dataset.key = `${secId}:${item.id}`;
+  const row = el("div", "gd-row");
+  const toggle = itemToggle(item, 2);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.onclick = () => toggleItem(card);
+  const tools = el("div", "gd-tools");
+  tools.append(heartButton(card.dataset.key, item.name), mapLink(item.zh, item.at ? { at: item.at, th: item.th } : null));
+  row.append(toggle, tools);
+  card.append(row);
+  return card;
+}
+
+function itemDetails(card, item) {
+  if (item.photo) card.prepend(photo(thumbUrl(item.photo), "gd-photo"), el("p", "gd-credit", esc(item.photoCredit)));
+  const more = el("div", "gd-more");
+  if (item.tags.length) more.append(el("div", "gd-tags", item.tags.map(t => `<span class="chip">${Rate.annotate(esc(t))}</span>`).join("")));
+  more.append(el("p", "gd-note", Rate.annotate(esc(item.note))), zhRow(item.zh, itemCard(item)));
+  // a souvenir names its shop in zh and the product to ask for in ask
+  if (item.ask) more.append(el("p", "gd-ask", `Ask for <span class="th">${esc(item.ask.th)}</span>`), zhRow(item.ask.zh, { entries: [{ zh: item.ask.zh, reading: item.ask.th }], caption: "Show this in the shop" }));
+  const close = el("button", "gd-close", `${ICONS.back}Close`);
+  close.type = "button";
+  close.onclick = () => toggleItem(card, false);
+  more.append(close);
+  card.append(more);
+}
+
+function setItemOpen(card, open) {
+  if (open && !card.querySelector(".gd-more")) itemDetails(card, SAVABLE.get(card.dataset.key).item);
+  card.classList.toggle("open", open);
+  card.querySelector(".gd-toggle").setAttribute("aria-expanded", open);
+}
+
+// one item open at a time, so the guide stays a short list to scan; the tapped card keeps its place on screen
+function toggleItem(card, open = !card.classList.contains("open")) {
+  const top = card.getBoundingClientRect().top;
+  for (const c of guide.sheet.querySelectorAll(".gd-item.open")) if (c !== card) setItemOpen(c, false);
+  setItemOpen(card, open);
+  guide.sheet.scrollTop += card.getBoundingClientRect().top - top;
+  guide.save();
+}
+
+
+function guideSection(sec) {
+  const box = el("section", "gd-sec", `<h2>${esc(sec.title)} <span class="th">(${esc(sec.th)})</span></h2>`);
+  box.id = `g-${sec.id}`;
+  for (const g of sec.groups ?? []) {
+    box.append(el("h3", "sub", esc(g.title)), ...(g.items ?? []).map(item => guideItem(item, sec.id)));
+    if (g.phrases) box.append(phraseGrid(g.phrases, ph => showPhrases([ph]), { hearts: true }));
+  }
+  box.append(...(sec.tips ?? []).map(t => el("details", "card gd-tip", `<summary><h3>${esc(t.title)}</h3></summary><p>${Rate.annotate(esc(t.text))}</p>`)));
+  return box;
+}
+
+const PHRASE_GROUPS = GUIDE.find(s => s.id === "say").groups;
+const PHRASES = new Map(PHRASE_GROUPS.flatMap(g => g.phrases).map(ph => [ph.zh, ph]));
+// everything a heart can save, by its Saved key
+const SAVABLE = new Map([
+  ...GUIDE.flatMap(sec => (sec.groups ?? []).flatMap(g => (g.items ?? []).map(item => [`${sec.id}:${item.id}`, { sec: sec.id, item }]))),
+  ...[...PHRASES.values()].map(phrase => [`say:${phrase.zh}`, { sec: "say", phrase }]),
+]);
+// the last phrases shown, newest first, by their Chinese
+const RECENT_KEY = "shanghai-trip-recent", RECENT_MAX = 6;
+const recentPhrases = () => local.get(RECENT_KEY, []).map(zh => PHRASES.get(zh)).filter(Boolean);
+function showPhrases(entries) {
+  local.set(RECENT_KEY, [...new Set([...entries.map(e => e.zh).reverse(), ...local.get(RECENT_KEY, [])])].slice(0, RECENT_MAX));
+  showCard({ entries, addable: true });
+}
+
+function phraseTile(ph, onPick) {
+  const b = el("button", "ph-tile", `<b>${esc(ph.thai)}</b><span class="ph-zh" lang="zh-CN">${esc(ph.zh)}</span><span class="ph-rd">${esc(ph.reading)}</span>`);
+  b.type = "button";
+  b.onclick = () => onPick(ph);
+  return b;
+}
+
+function phraseGrid(phrases, onPick, { hearts = false } = {}) {
+  const grid = el("div", "ph-grid");
+  grid.append(...phrases.map(ph => {
+    const cell = el("div", "ph-cell");
+    cell.append(phraseTile(ph, onPick));
+    if (hearts) cell.append(heartButton(`say:${ph.zh}`, ph.thai));
+    return cell;
+  }));
+  return grid;
+}
+
+// the bottom sheet behind 说: back to the hotel, recent phrases, then every phrase group as tiles
+// adding: the entries of an open show card waiting for one more phrase
+const PhraseSheet = (() => {
+  let node = null, tab = "say", adding = null, opener = null, overflow0 = "";
+  const money = { from: "cny", input: "", fee: false };
+  const TABS = { say: "Phrases", money: "¥ ⇄ ฿" };
+  const pick = ph => { const entries = [...(adding ?? []), ph]; adding = null; showPhrases(entries); render(); };
+  function phrasesTab() {
+    const box = el("div");
+    if (adding) {
+      const bar = el("div", "ps-adding", `<div>Add to <span lang="zh-CN">${esc(adding.map(e => e.zh).join(" · "))}</span></div>`);
+      const cancel = iconButton("button", ICONS.fail, "Stop adding");
+      cancel.onclick = () => { adding = null; render(); };
+      bar.append(cancel);
+      box.append(bar);
+    }
+    const hotel = hotelToReturnTo(todayIso());
+    if (hotel && !adding) {
+      const t = el("button", "hotel-tile", `${ICONS.hotel}<b>Back to hotel</b><small>กลับโรงแรม · ${esc(hotel.short)}</small><span lang="zh-CN">${esc(hotel.zh)}</span>`);
+      t.type = "button";
+      t.onclick = () => showCard(placeCard({ zh: hotel.zh, thai: PLACES[hotel.zh]?.th, addr: hotel.addr }));
+      box.append(t);
+    }
+    const recent = recentPhrases();
+    if (recent.length) {
+      const row = el("div", "ph-recent");
+      row.append(...recent.map(ph => phraseTile(ph, pick)));
+      box.append(el("h3", "ps-h", "Recent"), row);
+    }
+    for (const g of PHRASE_GROUPS) box.append(el("h3", "ps-h", esc(g.title)), phraseGrid(g.phrases, pick));
+    return box;
+  }
+
+  // ¥ ⇄ ฿: one side is typed on the pad, the other follows; tapping the other side types there instead
+  const CUR = { cny: { sym: "¥", name: "yuan · หยวน", digits: 2 }, thb: { sym: "฿", name: "baht · บาท", digits: 0 } };
+  const other = cur => cur === "cny" ? "thb" : "cny";
+  const converted = () => { const v = Number(money.input || 0); return money.from === "cny" ? Rate.toThb(v, money.fee) : Rate.toCny(v, money.fee); };
+  const fmt = (v, cur) => v.toLocaleString("en", { maximumFractionDigits: CUR[cur].digits });
+  function press(key) {
+    if (key === "back") money.input = money.input.slice(0, -1);
+    else if (key === "." ? !money.input.includes(".") : !/\.\d\d$/.test(money.input)) money.input = (money.input + key).replace(/^0(?=\d)/, "").slice(0, 9);
+  }
+  function moneyTab() {
+    const box = el("div", "cv");
+    const line = cls => { const b = el("button", `cv-line ${cls}`); b.type = "button"; return b; };
+    const from = line("from"), to = line("to");
+    to.onclick = () => { const v = converted(); money.from = other(money.from); money.input = v ? String(+v.toFixed(CUR[money.from].digits)) : ""; update(); };
+    const fee = el("label", "cv-fee", `<input type="checkbox"><span>+3% Alipay fee on payments above ¥200</span>`);
+    const feeBox = fee.querySelector("input");
+    feeBox.checked = money.fee;
+    feeBox.onchange = () => { money.fee = feeBox.checked; update(); };
+    const pad = el("div", "cv-pad");
+    for (const k of ["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "back"]) {
+      const b = el("button", "", k === "back" ? "⌫" : k);
+      b.type = "button";
+      if (k === "back") b.setAttribute("aria-label", "Delete");
+      b.onclick = () => { press(k); update(); };
+      pad.append(b);
+    }
+    const rateRow = el("div", "cv-rate", `<span class="rate-label"></span>`);
+    const change = el("button", "cv-link");
+    change.type = "button";
+    const form = el("form", "cv-own", `<label><span>Baht for ¥1 at your bank</span><input inputmode="decimal" autocomplete="off"></label><button type="submit">Save</button>`);
+    form.hidden = true;
+    const input = form.querySelector("input");
+    change.onclick = () => { form.hidden = !form.hidden; if (!form.hidden) { input.value = Rate.current().thbPerCny.toFixed(2); input.select(); } };
+    const live = el("button", "cv-link", "Use the live rate");
+    live.type = "button";
+    live.onclick = () => { Rate.setOwn(0); form.hidden = true; update(); };
+    form.onsubmit = e => { e.preventDefault(); const v = Number(input.value.replace(",", ".")); if (v > 0) { Rate.setOwn(v); form.hidden = true; update(); } };
+    rateRow.append(change);
+    form.append(live);
+    box.append(from, to, fee, pad, rateRow, form);
+    function update() {
+      const f = money.from, t = other(f);
+      from.innerHTML = `<span class="cv-sym">${CUR[f].sym}</span><b>${money.input ? fmt(Number(money.input), f) + (money.input.endsWith(".") ? "." : "") : "0"}</b><small>${CUR[f].name}</small>`;
+      to.innerHTML = `<span class="cv-sym">${CUR[t].sym}</span><b>≈ ${fmt(converted(), t)}</b><small>${CUR[t].name}</small>`;
+      to.setAttribute("aria-label", `${fmt(converted(), t)} ${CUR[t].name}. Tap to type ${CUR[t].sym} instead`);
+      from.setAttribute("aria-live", "polite");
+      change.textContent = Rate.own() ? "Change" : "Use my bank rate";
+      live.hidden = !Rate.own();
+      Rate.paint();
+    }
+    box.update = update;
+    update();
+    return box;
+  }
+
+  function render() {
+    if (!node) return;
+    for (const b of node.querySelectorAll(".ps-tabs button")) b.setAttribute("aria-selected", b.dataset.tab === tab);
+    node.querySelector(".ps-body").replaceChildren(tab === "money" ? moneyTab() : phrasesTab());
+  }
+  function open(opts = {}) {
+    adding = opts.adding ?? null;
+    tab = adding ? "say" : opts.tab ?? tab;
+    if (node) return render();
+    opener = document.activeElement;
+    const scrim = el("div", "ps-scrim");
+    const sheet = el("div", "ps");
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-label", "Chinese phrases and money");
+    const tabs = el("div", "ps-tabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.append(...Object.entries(TABS).map(([id, label]) => {
+      const b = el("button", "", esc(label));
+      Object.assign(b, { type: "button", onclick: () => { tab = id; render(); } });
+      b.dataset.tab = id;
+      b.setAttribute("role", "tab");
+      return b;
+    }));
+    const head = el("div", "ps-head");
+    const x = iconButton("button", ICONS.fail, "Close");
+    x.onclick = close;
+    head.append(tabs, x);
+    sheet.append(head, el("div", "ps-body"));
+    scrim.onclick = close;
+    node = sheet;
+    node.scrim = scrim;
+    overflow0 = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.body.append(scrim, sheet);
+    addEventListener("keydown", onKey);
+    render();
+    x.focus();
+  }
+  function close() {
+    if (!node) return;
+    node.scrim.remove(); node.remove(); node = null; adding = null;
+    document.body.style.overflow = overflow0;
+    removeEventListener("keydown", onKey);
+    opener?.focus();
+  }
+  const onKey = e => {
+    if (document.querySelector(".overlay")) return;
+    if (e.key === "Escape") return close();
+    const cv = tab === "money" && !e.target.closest("input") && node.querySelector(".cv");
+    if (cv && /^[\d.]$|^Backspace$/.test(e.key)) { e.preventDefault(); press(e.key === "Backspace" ? "back" : e.key); cv.update(); }
+  };
+  return { open, close };
+})();
+
+const SAVED_GROUPS = [["see", "Places"], ["eat", "Food"], ["shop", "Shop"], ["say", "Phrases"]];
+function savedRow(key, item) {
+  const row = el("div", "gd-row");
+  const open = itemToggle(item, 1);
+  open.onclick = () => revealItem(key);
+  const show = iconButton("button", "", `Show ${item.zh} to the driver`, "Show");
+  show.classList.add("zh-show");
+  show.onclick = () => showCard(itemCard(item));
+  row.append(open, show);
+  return row;
+}
+
+function fillSaved(box) {
+  const entries = Saved.keys().map(key => ({ key, ...SAVABLE.get(key) })).filter(e => e.sec);
+  const head = el("div", "gd-saved-head", `<h2>Saved <span class="th">(ที่บันทึกไว้)</span></h2>`);
+  const url = savedRouteUrl(entries.filter(e => e.item).map(e => e.item));
+  if (url) {
+    const a = iconButton("a", ICONS.pin, "Open a route through the saved places in Amap", "Route");
+    Object.assign(a, { href: url, target: "_blank", rel: "noopener" });
+    head.append(a);
+  }
+  box.replaceChildren(head);
+  if (!entries.length) return box.append(el("p", "gd-empty", "Tap ♡ on a place, a dish, a shop or a phrase to keep it here."));
+  for (const [id, title] of SAVED_GROUPS) {
+    const group = entries.filter(e => e.sec === id);
+    if (!group.length) continue;
+    box.append(el("h3", "sub", title));
+    if (id === "say") { box.append(phraseGrid(group.map(e => e.phrase), ph => showPhrases([ph]), { hearts: true })); continue; }
+    const list = el("div", "card gd-list");
+    list.append(...group.map(e => savedRow(e.key, e.item)));
+    box.append(list);
+  }
+}
+
+function revealItem(key) {
+  const card = guide?.sheet.querySelector(`.gd-sec:not(#g-saved) [data-key="${CSS.escape(key)}"]`);
+  if (!card) return;
+  toggleItem(card, true);
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// the guide lives at #guide so the phone's back gesture closes it; section pills replace the entry instead of stacking more
+let guide = null;
+function openGuide() {
+  const sheet = el("div", "sheet guide");
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-label", "Shanghai guide");
+  const back = iconButton("button", ICONS.back, "Back to the plan", "Plan");
+  back.type = "button";
+  back.onclick = () => history.back();
+  const bar = el("div", "sheet-bar guide-bar");
+  const pills = el("div", "gd-pills");
+  pills.setAttribute("role", "navigation");
+  pills.setAttribute("aria-label", "Guide sections");
+  // short tab words so all six fit one phone-width row; the section headings keep the full titles
+  const TAB = { saved:"Saved", see:"See", eat:"Eat", shop:"Shop", say:"Say", tips:"Tips" };
+  const TAB_ICON = { saved:"heart", see:"pin", eat:"bowl", shop:"bag", say:"chat", tips:"bulb" };
+  pills.append(...[{ id: "saved", title: "Saved" }, ...GUIDE].map(sec => {
+    const a = el("a", "", `${ICONS[TAB_ICON[sec.id]]}<span>${esc(TAB[sec.id] ?? sec.title)}</span>`);
+    a.setAttribute("aria-label", sec.title);
+    a.href = `#guide-${sec.id}`;
+    a.dataset.id = sec.id;
+    a.onclick = e => { e.preventDefault(); history.replaceState(null, "", a.href); guide.picked = sec.id; showGuideSection(sec.id, "smooth"); };
+    return a;
+  }));
+  bar.append(back, el("h2", "", "Shanghai guide"));
+  const saved = el("section", "gd-sec gd-saved");
+  saved.id = "g-saved";
+  sheet.append(bar, saved, ...GUIDE.map(guideSection), pills);
+  const syncSaved = () => {
+    fillSaved(saved);
+    pills.querySelector('[data-id="saved"] span').textContent = Saved.keys().length ? `Saved ${Saved.keys().length}` : "Saved";
+    for (const b of sheet.querySelectorAll("[data-saved]")) b.setAttribute("aria-pressed", Saved.has(b.dataset.saved));
+  };
+  syncSaved();
+  document.addEventListener("saved-change", syncSaved);
+  const markPill = () => {
+    // a tapped pill stays lit while its smooth scroll passes the sections before it; the reader's own scroll takes over again
+    if (guide?.picked) return setPill(guide.picked);
+    // a section counts once its heading is just under the bar, where a pill tap lands it (scroll-margin-top)
+    const top = bar.getBoundingClientRect().bottom + 40, secs = [...sheet.querySelectorAll(".gd-sec")];
+    // the last section is too short to reach the bar, so the bottom of the page counts as reaching it
+    const atEnd = sheet.scrollTop + sheet.clientHeight >= sheet.scrollHeight - 2;
+    const current = atEnd ? secs.at(-1) : secs.filter(s => s.getBoundingClientRect().top <= top).pop() ?? secs[0];
+    setPill(current.id.slice(2));
+  };
+  const setPill = id => {
+    for (const a of pills.querySelectorAll("a")) {
+      const on = a.dataset.id === id;
+      a.toggleAttribute("aria-current", on);
+    }
+  };
+  // where the reader was and which item was open, so reopening the guide in this tab lands back there
+  let saveTimer;
+  const save = () => {
+    clearTimeout(saveTimer);
+    try { sessionStorage.setItem(GUIDE_POS_KEY, JSON.stringify({ top: sheet.scrollTop, open: sheet.querySelector(".gd-item.open")?.dataset.key ?? null })); } catch (_) { /* จำตำแหน่งไม่ได้ */ }
+  };
+  sheet.addEventListener("scroll", () => { markPill(); clearTimeout(saveTimer); saveTimer = setTimeout(save, 200); }, { passive: true });
+  for (const type of ["touchstart", "wheel", "keydown"]) sheet.addEventListener(type, () => { if (guide) guide.picked = null; }, { passive: true });
+  // the show card and the phrase sheet handle their own Escape
+  const onKey = e => { if (e.key === "Escape" && !document.querySelector(".overlay, .ps")) history.back(); };
+  addEventListener("keydown", onKey);
+  guide = { sheet, scrollY0: scrollY, opener: document.activeElement, onKey, markPill, syncSaved, save };
+  document.body.style.overflow = "hidden";
+  document.body.append(sheet);
+  markPill();
+  back.focus();
+}
+
+function showGuideSection(id, behavior = "instant") {
+  const sec = guide.sheet.querySelector(`#g-${CSS.escape(id)}`);
+  if (!sec) return;
+  sec.scrollIntoView({ behavior, block: "start" });
+  guide.markPill();
+}
+
+function closeGuide() {
+  const { sheet, scrollY0, opener, onKey, syncSaved, save } = guide;
+  save();
+  guide = null;
+  document.removeEventListener("saved-change", syncSaved);
+  sheet.remove();
+  document.body.style.overflow = "";
+  removeEventListener("keydown", onKey);
+  scrollTo({ top: scrollY0, behavior: "instant" });
+  opener?.focus();
+}
+
+const GUIDE_POS_KEY = "shanghai-guide-pos";
+function restoreGuide() {
+  let pos = null;
+  try { pos = JSON.parse(sessionStorage.getItem(GUIDE_POS_KEY)); } catch (_) { /* ไม่มีตำแหน่งเดิม */ }
+  if (typeof pos?.top !== "number") return false;
+  const card = pos.open && guide.sheet.querySelector(`.gd-sec:not(#g-saved) [data-key="${CSS.escape(pos.open)}"]`);
+  if (card) setItemOpen(card, true);
+  guide.sheet.scrollTop = pos.top;
+  guide.markPill();
+  return true;
+}
+
+function route() {
+  const m = /^#guide(?:-([\w-]+))?$/.exec(location.hash);
+  if (!m) { if (guide) closeGuide(); return; }
+  if (guide) { if (m[1]) showGuideSection(m[1]); return; }
+  openGuide();
+  if (!restoreGuide() && m[1]) showGuideSection(m[1]);
+}
+
+// before the trip: days, hours, minutes and seconds to the first flight's take-off in Bangkok (UTC+7)
+const takeOff = () => { const f = flightAt(0); return Date.parse(`${f.date}T${f.depart}:00+07:00`); };
+function renderCountdown() {
+  const box = document.getElementById("countdown");
+  const left = takeOff() - currentTime();
+  if (left > 0) {
+    const f = flightAt(0), parts = [["Days", 864e5], ["Hours", 36e5], ["Min", 6e4], ["Sec", 1e3]];
+    let rest = left;
+    const cells = parts.map(([name, ms]) => { const v = Math.floor(rest / ms); rest -= v * ms; return [name, v]; });
+    if (!box.querySelector(".cd-units")) {
+      box.innerHTML = `<p class="cd-cap"></p><div class="cd-units">${cells.map(([name], i) =>
+        `${i ? '<i class="cd-sep"></i>' : ""}<span class="cd-unit${name === "Sec" ? " sec" : ""}"><b data-u="${name}"></b><small>${name}</small></span>`).join("")}</div>`;
+    }
+    box.querySelector(".cd-cap").textContent = `${f.no} · take-off ${dateLabel(f.date)} ${f.depart}`;
+    for (const [name, v] of cells) box.querySelector(`[data-u="${name}"]`).textContent = name === "Days" ? v : String(v).padStart(2, "0");
+    box.setAttribute("aria-label", `${cells[0][1]} days ${cells[1][1]} hours ${cells[2][1]} minutes to take-off`);
+    return;
+  }
+  const start = dateOf(DAYS[0].date), end = dateOf(DAYS[DAYS.length - 1].date);
+  const today = currentTime(); today.setHours(0, 0, 0, 0);
+  const n = Math.round((today - start) / 864e5) + 1, next = document.querySelector(".ev.next")?.dataset.time;
+  box.innerHTML = today > end
+    ? `<div class="cd-trip"><p class="cd-cap">Trip over</p><b>Home</b></div>`
+    : `<div class="cd-trip"><p class="cd-cap">${dateLabel(DAYS[n - 1].date)}</p><b>Day ${n}<small> / ${DAYS.length}</small></b>${next ? `<p>Next ${esc(next)}</p>` : ""}</div>`;
+}
+// the seconds tick before take-off while the page is visible
+setInterval(() => { if (takeOff() > currentTime() && document.hidden === false) renderCountdown(); }, 1000);
+
+function refreshClock() {
+  updateNext();
+  renderCountdown();
+}
+
+function trackActiveDay() {
+  const nav = document.getElementById("nav");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    // วันปัจจุบัน = วันสุดท้ายที่ขอบบนเลื่อนผ่านใต้แถบวันที่ไปแล้ว
+    const day = [...document.querySelectorAll(".day")].filter(d => d.getBoundingClientRect().top <= 120).pop();
+    const next = day?.id ?? null;
+    nav.querySelectorAll("a").forEach(l => l.classList.toggle("active", l.dataset.id === next));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  return update;
+}
+
+// ดึงรูปทั้งหมดมาเก็บในแคชตอนมีเน็ต เพื่อให้เปิดออฟไลน์ได้ (service worker ดักคำขอเหล่านี้)
+function precacheImages() {
+  const status = document.getElementById("offline-status");
+  const total = PHOTO_URLS.length;
+  const wanted = new Set(PHOTO_URLS);
+  const cachedCount = async () => (await (await caches.open("shanghai-trip-images")).keys()).filter(r => wanted.has(r.url)).length;
+  const show = async () => {
+    const n = await cachedCount();
+    status.textContent = n >= total ? `Ready offline ✓ (${n}/${total} photos)` : `Saving photos for offline ${n}/${total}…`;
+    return n >= total;
+  };
+  // ทีละรูป: เพื่อให้ service worker เขียนแคชทีละรายการ
+  const warm = async () => {
+    await navigator.serviceWorker.ready;
+    for (const url of PHOTO_URLS) { await fetch(url, { mode: "cors" }).catch(() => {}); await show(); }
+    if (!(await show())) status.textContent = `Saved ${await cachedCount()}/${total} photos · reopen this page while online`;
+  };
+  show();
+  setTimeout(warm, 1500);
+}
+
+const heroImg = document.getElementById("hero-img");
+heroImg.src = imgUrl(HERO);
+heroImg.onerror = () => heroImg.remove();
+const refreshActiveDay = trackActiveDay();
+let renderedFor;
+function renderTrip() {
+  renderedFor = todayIso();
+  renderTonight();
+  renderFlights();
+  renderPoster();
+  buildOpenItems();
+  renderDays();
+  refreshActiveDay();
+  refreshClock();
+}
+renderTrip();
+setInterval(() => { if (todayIso() !== renderedFor) renderTrip(); else refreshClock(); }, 60_000);
+document.getElementById("poster-btn").onclick = showPoster;
+renderTables();
+// the infographic measures its text to wrap it, so it is drawn again once its fonts have loaded
+Promise.all(["400 1em Thai", "500 1em Thai", "600 1em Thai", '400 1em City', '500 1em City', '600 1em City'].map(f => document.fonts.load(f, "กA1"))).then(renderPoster, () => {});
+document.getElementById("say-fab").onclick = () => PhraseSheet.open();
+playRidgeIntro();
+(document.querySelector(".ev.next") ?? document.querySelector(".day.today"))?.scrollIntoView();
+// opened straight at #guide: put the plan underneath in history so Back lands on it instead of leaving the page
+if (location.hash.startsWith("#guide")) {
+  const target = location.hash;
+  history.replaceState(null, "", location.pathname + location.search);
+  history.pushState(null, "", target);
+}
+addEventListener("hashchange", route);
+route();
+Rate.paint();
+Rate.refresh();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(precacheImages).catch(() => {
+    document.getElementById("offline-status").textContent = "Offline mode is not available here";
+  });
+} else {
+  document.getElementById("offline-status").textContent = "Offline mode is not available here";
+}
+</script>
+</body>
+</html>

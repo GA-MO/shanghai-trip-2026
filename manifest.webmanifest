@@ -1,0 +1,12 @@
+{
+  "name": "Shanghai trip, 10–14 Dec 2026",
+  "short_name": "Shanghai trip",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6e9ee",
+  "theme_color": "#e6e9ee",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

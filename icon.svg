@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#081018"/>
+  <path d="M48 340h28V250h22v90h18V210h26v130h16V150h22v190h18V230h34v110h20V180h30v160h22V260h36v80h16V340" fill="#f0c56b"/>
+  <circle cx="400" cy="118" r="26" fill="#f5f6f8"/>
+  <text x="256" y="440" font-size="72" text-anchor="middle" fill="#fff" font-family="sans-serif">上海</text>
+</svg>
