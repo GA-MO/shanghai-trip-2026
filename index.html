@@ -427,8 +427,6 @@
   .sp-zh { grid-column:1; min-height:36px; padding:0; border:0; background:none; font:inherit; font-family:var(--zh); font-size:1.02rem; line-height:1.3; color:var(--chili); text-align:left; cursor:pointer; }
   .sp-dish-th { grid-column:1 / -1; grid-row:2; color:var(--mute); line-height:1.4; }
   .sp-dish-p { grid-column:2; grid-row:1; color:var(--ink); white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
-  .sp-liver { margin:10px 0 0; padding:8px 10px; border-radius:var(--r-field); background:var(--lake-tint); color:var(--lake); font-size:.85rem; }
-  .sp-liver span { font-family:var(--zh); color:var(--chili); }
   .sp-src { margin:10px 0 0; color:var(--mute); font-size:.72rem; overflow-wrap:anywhere; }
   .sp-src a { color:inherit; }
   .sp-tools { display:flex; justify-content:flex-end; padding:4px 0 8px; }
@@ -606,7 +604,6 @@ const PLACES = {
   "天安千树":             { th:"หนึ่งพันต้นไม้", at:[121.44503, 31.24995] },
   "屋有鲜":              { th:"เสี่ยวหลงเปาอู๋โหย่วเซียน", at:[121.461886, 31.215822] },
   "味香斋":              { th:"บะหมี่เว่ยเซียงไจ่", at:[121.469959, 31.220349] },
-  "很久以前羊肉串":        { th:"เนื้อแกะเสียบไม้", at:[121.459781, 31.215735] },
   "鲍师傅糕点":           { th:"เปาซือฟู่", at:[121.468, 31.2208] },
   "Matcha Wang":        { th:"มัทฉะวัง", at:[121.468415, 31.220928] },
   [HOTELS.lusso.zh]:    { th:"โรงแรมเอสเค ลุสโซ", at:[121.478124, 31.240067] },
@@ -642,11 +639,11 @@ const SPOTS = {
     src:["https://zh.wikipedia.org/zh-cn/豫园站"] },
 
   longtime: { kind:"eat", en:"Long Time Ago Lamb Skewers", th:"เนื้อแกะเสียบไม้ เหิ่นจิ่วอี่เฉียน", zh:"很久以前羊肉串",
-    addr:{ zh:"上海市黄浦区云南南路180号", en:"180 South Yunnan Road, Huangpu" }, at:null,
+    addr:{ zh:"上海市黄浦区南京东路830号 第一百货商业中心B馆6楼", en:"6F, Building B, No.1 Department Store, 830 East Nanjing Road, Huangpu" }, at:[121.474803, 31.235117], approx:true,
     photos:[{ f:"longtime-dish1", cap:"羊肉串 บนเตาหมุน", by:"East China Trip" }, { f:"longtime-dish2", cap:"烤酸菜", by:"East China Trip" }, { f:"longtime-menu", cap:"ใบเมนูพร้อมราคา", by:"East China Trip" }],
-    hours:null, price:"¥99–125 ต่อคน (ค่าเฉลี่ยใน Ctrip และ city8)",
-    queue:"รับคิวล่วงหน้าในบัญชี WeChat 很久以前羊肉串 เลือกสาขาแล้วกดรับคิว พลาดคิวได้คิวใหม่หลังเรียกอีก 3 โต๊ะ · รับคิวหน้าร้านรอราว 40 นาที",
-    metro:"大世界站 สาย 8 เดินราว 4 นาที",
+    hours:"11:00–03:00 (ตีสามของวันถัดไป)", price:"ราว ¥99 ต่อคน (ค่าเฉลี่ยสาขานี้ใน Ctrip)",
+    queue:"รับคิวล่วงหน้าในบัญชี WeChat 很久以前羊肉串 เลือกสาขา 南京路第一百货店 แล้วกดรับคิว พลาดคิวได้คิวใหม่หลังเรียกอีก 3 โต๊ะ · รับคิวหน้าร้านรอราว 40 นาที · สาขานี้คนเยอะที่สุด กดคิวตอนออกจากหยูหยวน",
+    metro:"人民广场站 สาย 1/2/8 · ป้ายรถเมล์ 西藏中路北京东路 ห่าง 237 ม. (Ctrip)",
     menu:[
       { zh:"呼伦贝尔羊肉串", th:"เนื้อแกะเสียบไม้", price:"¥34.9 / 6 ไม้" },
       { zh:"蒜香鸡翅", th:"ปีกไก่ย่างกระเทียม", price:"¥13 / ไม้" },
@@ -656,10 +653,10 @@ const SPOTS = {
       { zh:"烤香菇", th:"เห็ดหอมย่าง", price:"¥3 / ไม้" },
       { zh:"烤酸菜", th:"ผักดองย่าง ตัดเลี่ยน", price:"¥15 / จาน" },
     ],
-    alert:"สาขานี้อาจปิดแล้ว Ctrip ขึ้นว่า 该商户已下线 และทุกแหล่งให้เวลาเปิดตอนเย็น 16:30/17:00–03:30 ไม่มีมื้อกลางวัน 11:00 · สาขาที่ Ctrip ขึ้นว่าเปิดอยู่และเปิด 11:00 คือ 南京东路830号 第一百货商业中心B馆 (¥99 ต่อคน คิวยาวที่สุด) ซึ่งอยู่ใกล้โรงแรม ไม่ใช่ทางไปตลาดหยูหยวน",
-    check:{ hours:"ไม่ยืนยันว่าเปิด 11:00 · city8: จ.–พฤ. 17:00–03:30, ศ.–อา. 16:30–03:30", at:"ไม่พบพิกัดที่เชื่อถือได้ ปุ่มแผนที่จะค้นชื่อร้านใน Amap แทน",
-      menu:"ราคาอ่านจากรูปเมนูในบทความ ม.ค. 2026 ไม่ระบุสาขา", photo:"ไม่พบรูปหน้าร้านสาขานี้" },
-    src:["https://gs.ctrip.com/html5/you/foods/2/5041060.html", "https://gs.ctrip.com/html5/you/foods/fooddetail/2/84139887.html", "https://www.eastchinatrip.com/long-time-ago-mutton-chuan/"] },
+    note:"ใช้สาขาห้างตี้อีไป่ฮั่ว (第一百货) แทน 云南南路180号 ซึ่ง Ctrip ขึ้นว่าออฟไลน์แล้วและเปิดแค่ตอนเย็น สาขานี้ใกล้โรงแรมที่สุดในบรรดาที่ยืนยันว่าเปิดอยู่ และเปิดทันมื้อ 11:00 (Ctrip ขึ้น 营业中)",
+    check:{ addr:"Ctrip เขียน B馆6楼 แต่โพสต์ Dianping ปี 2022 เขียน B馆B1 ดูป้ายในห้าง", at:"หมุดที่ตัวห้าง 上海市第一百货商店 จาก OpenStreetMap", metro:"Ctrip ระบุแค่ป้ายรถเมล์ ไม่ระบุสถานีรถไฟใต้ดินและทางออก",
+      menu:"ราคาอ่านจากรูปเมนูในบทความ ม.ค. 2026 ไม่ระบุสาขา", photo:"ไม่พบรูปหน้าร้านสาขานี้ รูปเป็นของร้านในเครือ" },
+    src:["https://gs.ctrip.com/html5/you/foods/fooddetail/2/84139887.html", "https://gs.ctrip.com/html5/you/foods/2/5041060.html", "https://www.eastchinatrip.com/long-time-ago-mutton-chuan/"] },
 
   bazaar: { kind:"see", en:"Yuyuan Bazaar", th:"ตลาดหยูหยวน", zh:"豫园商城",
     addr:{ zh:"上海市黄浦区豫园商城", en:"Yuyuan Bazaar, Huangpu" }, at:[121.492449, 31.226944],
@@ -748,20 +745,14 @@ const SPOTS = {
     addr:{ zh:"上海市黄浦区雁荡路14号", en:"14 Yandang Road, Huangpu" }, at:[121.469959, 31.220349],
     michelin:{ award:"selected", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wei-xiang-zhai" },
     photos:[{ f:"weixiangzhai-front", cap:"หน้าร้าน ป้ายเวลา 06:15–21:00", by:"Ctrip" }, { f:"weixiangzhai-dish1", cap:"麻酱拌面", by:"Ctrip" }, { f:"weixiangzhai-dish2", cap:"炸猪排", by:"Ctrip" }, { f:"weixiangzhai-menu", cap:"ป้ายราคาในร้าน มิ.ย. 2026", by:"Ctrip" }],
-    hours:"06:15–21:00 ทุกวัน", price:"¥14–24 ต่อชาม · เซ็ต ¥41–44",
+    hours:"06:15–21:00 ทุกวัน", price:"麻酱拌面 ¥14 · 炸猪排 ¥16",
     queue:"สั่งและจ่ายที่เคาน์เตอร์ แล้วนั่งรวมโต๊ะ ได้อาหารใน 2–3 นาที · Michelin ระบุว่าไม่รับบัตรเครดิต โทร +86 21 5383 9032 · รีวิวว่าจ่าย Alipay ได้ พกเงินสดสำรอง",
     metro:null,
     menu:[
-      { zh:"麻酱拌面", th:"บะหมี่คลุกซอสงา (เมนูหลัก)", price:"¥14" },
+      { zh:"麻酱拌面", th:"บะหมี่คลุกซอสงา (麻酱面 เมนูหลัก)", price:"¥14" },
       { zh:"炸猪排", th:"หมูชุบแป้งทอด (ท็อปปิ้ง)", price:"¥16" },
-      { zh:"小牛汤", th:"ซุปเนื้อถ้วยเล็ก", price:"¥11" },
-      { zh:"辣肉面", th:"บะหมี่หมูสับเผ็ด", price:"¥21" },
-      { zh:"牛肉汤面", th:"บะหมี่น้ำเนื้อ", price:"¥24" },
-      { zh:"麻酱拌面+炸猪排+小牛汤", th:"เซ็ต บะหมี่งา หมูทอด ซุปเนื้อ", price:"¥41" },
     ],
-    liver:{ zh:"酱爆猪肝面", th:"บะหมี่ตับหมูผัดซอส", where:"味香斋·麻酱面 (豫园店) 河南南路489号香港名都1楼" },
-    alert:"ป้ายราคาในร้านสาขานี้ (มิ.ย. 2026) ไม่มีบะหมี่ตับ ไม่มี 猪肝 หรือ 腰花 เลย · บะหมี่ตับที่เจอในเครือเดียวกันคือ 酱爆猪肝面 ที่สาขาหน้าหยูหยวน 河南南路489号 (ผู้ใช้ Ctrip แท็กไว้ ไม่มีราคา) ซึ่งเดินจากหยูหยวนได้ในวันที่ 1 · ร้านตัวเลือกวันที่ 3 (沪西老弄堂) มี 蛤蜊猪肝 บนกระดานเมนู",
-    check:{ metro:"ไม่พบสถานีและทางออกจากแหล่ง ร้านอยู่ห่างถนนหวยไห่จงไม่กี่ก้าว", liver:"酱爆猪肝面 มาจากแท็กผู้ใช้ Ctrip ของสาขาหยูหยวนเท่านั้น ไม่พบรูปเมนูหรือราคา" },
+    check:{ metro:"ไม่พบสถานีและทางออกจากแหล่ง ร้านอยู่ห่างถนนหวยไห่จงไม่กี่ก้าว" },
     src:["https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wei-xiang-zhai", "https://you.ctrip.com/food/shanghai2/6977327.html"] },
 
   matchawang: { kind:"eat", en:"Matcha Wang", th:"มัทฉะหวัง", zh:"抹茶旺",
@@ -941,7 +932,7 @@ const OPEN_ITEMS = [
   { id:"alipay", label:"Alipay not set up", th:"ผูกบัตรใน Alipay และลง Amap ก่อนบิน", text:"Link a Visa or Mastercard in Alipay, and install Amap, before you fly. WeChat Pay is the backup. Bring some cash yuan for the airport taxi in case the card fails. Google, WhatsApp, Instagram and YouTube do not open in China." },
   { id:"arrival-card", label:"arrival card not filled in", th:"กรอกบัตรขาเข้าจีนก่อนลงเครื่อง", text:"Fill in China's arrival card before landing. A Thai ordinary passport enters visa-free for up to 30 days on a tourist stay." },
   { id:"tower", label:"tower ticket not booked", thLabel:"ตั๋วเซี่ยงไฮ้ทาวเวอร์", th:"ซื้อตั๋วเซี่ยงไฮ้ทาวเวอร์ วันอาทิตย์ 15:30", text:"Shanghai Tower is on Sunday's plan at 15:30. The deck on floors 118–119 is ¥180, real-name, so book with the passport you travel on: Trip.com, Klook, the WeChat account 上海之巅观光厅, or the counter on the day. Open 08:30–22:00, last entry 21:30." },
-  { id:"shops-check", label:"some shops not confirmed", thLabel:"เช็กร้านที่ยังไม่ยืนยัน", th:"เช็กใน Amap: เนื้อแกะ 云南南路, เปาซือฟู่, ข้าวแฮมเบิร์ก, ร้านเย็นลู่เจียจุ่ย", text:"Before you go, search Amap or Dianping for the shops the plan marks ยังไม่ยืนยัน: Long Time Ago at 云南南路180号 (may have closed, and no source shows an 11:00 lunch), a Bao Master and a ROU ROU RICE near Nanjing Road, and whether Xiao Nan Guo and Din Tai Fung in Lujiazui are still open." },
+  { id:"shops-check", label:"some shops not confirmed", thLabel:"เช็กร้านที่ยังไม่ยืนยัน", th:"เช็กใน Amap: เปาซือฟู่ ข้าวแฮมเบิร์ก ร้านเย็นลู่เจียจุ่ย", text:"Before you go, search Amap or Dianping for the shops the plan marks ยังไม่ยืนยัน: a Bao Master and a ROU ROU RICE near Nanjing Road, and whether Xiao Nan Guo and Din Tai Fung in Lujiazui are still open. Long Time Ago is the No.1 Department Store branch: Ctrip says building B, 6th floor." },
 ];
 
 const PARKS = [
@@ -966,8 +957,8 @@ const DAYS = [
       detail:"ลงเครื่องที่ T1 ผ่าน ตม. รับกระเป๋า รถไฟใต้ดินปิดแล้ว ต่อคิวแท็กซี่ทางการ 出租车 ไม่รับรถที่มาเรียกในอาคาร แท็กซี่ราว 45–50 นาที ราว ¥215–225 ทั้งคัน (ประมาณจากอัตราทางการ กลางคืน 23:00–05:00 บวก 30%) ยื่นการ์ดโรงแรมให้คนขับ" },
     { time:"08:30–09:15", spot:"lailai", how:"เดินจากโรงแรมไปถนนเทียนจิน ร้านอยู่ใต้ถนนหนานจิงตงลู่" },
     { time:"09:45–10:45", spot:"yuyuan", how:"รถไฟใต้ดินสาย 10 南京东路 → 豫园 1 สถานี ราว ¥3 ออกทางออก 1 หรือ 4 · หรือเดินราว 20–25 นาที (ประมาณการ)" },
-    { time:"11:00–12:30", spot:"longtime", how:"เดินจากหยูหยวนไปทางตะวันตกที่ 云南南路 (ยังไม่ได้วัดเวลาใน Amap)" },
-    { time:"12:30–15:15", spot:"bazaar", how:"เดินกลับมาทางหยูหยวน ราว 15–20 นาที (ประมาณการ)" },
+    { time:"11:00–12:30", spot:"longtime", how:"ห้างอยู่ห่างหยูหยวนราว 1.9 กม. เส้นตรง · แท็กซี่ราว 10 นาที ราว ¥14–18 ทั้งคัน · หรือสาย 10 豫园 → 南京东路 1 สถานี ¥3 แล้วเดินไปทางตะวันตกตามถนนคนเดินหนานจิงราว 1 กม. 13 นาที รวมราว 25 นาที (ประมาณจากระยะบนแผนที่ ยังไม่ได้วัดใน Amap)" },
+    { time:"12:30–15:15", spot:"bazaar", how:"กลับลงใต้ราว 2 กม. · แท็กซี่ราว 10 นาที ราว ¥14–18 · หรือเดินกลับ 南京东路站 ราว 13 นาที แล้วสาย 10 ไป 豫园 1 สถานี ¥3 ออกทางออก 1 หรือ 4 รวมราว 25 นาที (ประมาณการ)" },
     { time:"15:30–17:00", spot:"bund", how:"เดินขึ้นเหนือริมแม่น้ำราว 20–25 นาที หรือสาย 10 豫园 → 南京东路 1 สถานี ¥3 ออกทางออก 7 (ประมาณการ)" },
     { time:"17:00–18:00", spot:"baomaster", offMap:true, how:"ขนมหลังเดินเดอะบันด์ ไม่ต้องกินทั้งสองร้านเป็นมื้อใหญ่ · สาขาบนทางกลับยังไม่ยืนยัน ปุ่ม Amap ด้านล่างค้น 鲍师傅 ใกล้ตัว" },
     { time:"17:00–18:00", spot:"rourou", optional:true, how:"มื้อเย็นตัวเลือก ถ้ายังหิว" },
@@ -1007,11 +998,11 @@ const DAYS = [
 
 const COSTS = [
   { cat:"food", day:1, label:"เสี่ยวหลงเปาไหลไหล 2 เข่งแบ่งกัน", cny:[40, 46], check:"ราคาร้านยังไม่ยืนยัน ใช้ ¥40–46 ต่อ 8 ลูกจากบทความ" },
-  { cat:"food", day:1, label:"เนื้อแกะเสียบไม้", cny:[99, 125], check:"สาขาอาจปิด ใช้ค่าเฉลี่ยต่อคนจาก Ctrip/city8" },
+  { cat:"food", day:1, label:"เนื้อแกะเสียบไม้ สาขาตี้อีไป่ฮั่ว", cny:[99, 99], check:"ค่าเฉลี่ยต่อคนสาขานี้ใน Ctrip" },
   { cat:"food", day:1, label:"เปาซือฟู่ 海苔小贝 แบ่งกัน", cny:[15, 15], check:"ราคาปี 2019" },
   { cat:"food", day:1, label:"ข้าวแฮมเบิร์ก (ตัวเลือก)", cny:[68, 98], optional:true },
   { cat:"food", day:2, label:"อู๋โหย่วเซียน 感蟹贵客 + 蟹粉(肉)汤包 แบ่งกัน", cny:[92, 92] },
-  { cat:"food", day:2, label:"เว่ยเซียงไจ เซ็ต + บะหมี่งา แบ่งกัน", cny:[28, 41] },
+  { cat:"food", day:2, label:"เว่ยเซียงไจ บะหมี่งา + หมูทอด", cny:[22, 30] },
   { cat:"food", day:2, label:"Matcha Wang 小羊莉莉", cny:[34, 34] },
   { cat:"food", day:2, label:"Butterful ขนมแบ่งกัน", cny:[26, 51] },
   { cat:"food", day:2, label:"New Sukiyaki บุฟเฟต์", cny:[149, 167], check:"ยืนยันได้เฉพาะชุด ¥149" },
@@ -1596,7 +1587,6 @@ function spotCard(s, prev, ev) {
   more.append(el("summary", "", s.kind === "eat" ? `เมนู ${s.menu.length} อย่าง · ที่อยู่ · แหล่งข้อมูล` : "ที่อยู่ · แหล่งข้อมูล"));
   if (s.kind === "eat") more.append(menuList(s));
   if (c.menu) more.append(el("p", "sp-why", esc(c.menu)));
-  if (s.liver) more.append(el("p", "sp-liver", `บะหมี่ตับที่มีในเมนูจริงของเครือนี้ <span lang="zh-CN">${esc(s.liver.zh)}</span> ${esc(s.liver.th)} · ${esc(s.liver.where)}`), el("p", "sp-why", esc(c.liver)));
   const addr = el("dl", "sp-facts");
   addr.append(factRow("Address", s.addr.en, c.addr));
   if (s.approx || c.at) addr.append(factRow("พิกัด", s.at ? "หมุดโดยประมาณ" : null, c.at));
