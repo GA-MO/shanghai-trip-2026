@@ -619,7 +619,7 @@ const SPOTS = {
     michelin:{ award:"bib", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/qiao-ai-lai-lai-xiao-long-huangpu" },
     photos:[{ f:"lailai-front", cap:"หน้าร้าน", by:"SmartShanghai" }, { f:"lailai-dish1", cap:"เสี่ยวหลงเปา", by:"SmartShanghai" }],
     hours:null, price:null,
-    queue:"Michelin: ติดต่อร้านเพื่อจอง โทร +86 21 6352 0230 รับเงินสดเท่านั้น · รีวิว: เดินเข้าไปสั่งและจ่ายที่เคาน์เตอร์หน้าร้าน รับใบเสร็จแล้วหาที่นั่ง คนเยอะต้องนั่งรวมโต๊ะ",
+    queue:"Michelin: ติดต่อร้านเพื่อจอง โทร +86 21 6352 0230 · รับเงินสดเท่านั้น · รีวิว: เดินเข้าไปสั่งและจ่ายที่เคาน์เตอร์หน้าร้าน รับใบเสร็จแล้วหาที่นั่ง คนเยอะต้องนั่งรวมโต๊ะ",
     metro:"人民广场站 สาย 1/2/8 เดินราว 10 นาที · จากโรงแรมเดินได้",
     menu:[
       { zh:"纯蟹膏小笼", th:"เสี่ยวหลงเปามันปูล้วน (จานเด่นตาม Michelin)" },
@@ -730,7 +730,7 @@ const SPOTS = {
     michelin:{ award:"star", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wu-you-xian" },
     photos:[{ f:"wuyouxian-front", cap:"หน้าร้าน 茂名南路7号", by:"NetEase" }, { f:"wuyouxian-dish1", cap:"เสี่ยวหลงเปาปู", by:"NetEase" }, { f:"wuyouxian-dish2", cap:"纯蟹黄汤包", by:"NetEase" }, { f:"wuyouxian-menu", cap:"ใบเมนู ธ.ค. 2024", by:"NetEase" }],
     hours:"09:00–18:00 ทุกวัน ขายหมดแล้วปิด", price:"¥58–138 ต่อเข่ง 6 ลูก",
-    queue:"Michelin: ติดต่อร้านเพื่อจอง โทร +86 158 0072 2498 รับบัตรเครดิต · รีวิว: ต่อแถวหน้าร้าน ขายหมดแล้วปิด ไปให้ถึงก่อนเที่ยง",
+    queue:"Michelin: ติดต่อร้านเพื่อจอง โทร +86 158 0072 2498 · รับบัตรเครดิต · รีวิว: ต่อแถวหน้าร้าน ขายหมดแล้วปิด ไปให้ถึงก่อนเที่ยง",
     metro:"淮海中路站 สาย 13 ทางออก 3 เดินราว 690 ม.",
     menu:[
       { zh:"感蟹贵客", th:"เข่งรวมปู: ไข่ปู มันปู เนื้อปู อย่างละ 2 (Michelin แนะนำสำหรับครั้งแรก)", price:"¥125 / 6 ลูก" },
@@ -2339,7 +2339,7 @@ function renderTonight() {
   const key = Object.keys(HOTELS).find(k => HOTELS[k] === night);
   const card = el("section", "card tonight", `<h2 class="tonight-h">Tonight · ${dateLabel(today)}</h2>`);
   card.setAttribute("aria-label", "Tonight's hotel");
-  card.append(eventBody({ ...hotelEv("", key), text: night.name, th: night.short }));
+  card.append(eventBody({ ...hotelEv("", key), text: night.name }));
   root.append(card);
 }
 
