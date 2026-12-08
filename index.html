@@ -389,6 +389,84 @@
   .gd-tip[open] summary::after { transform:rotate(-135deg); margin-top:4px; }
   .gd-tip h3 { margin:0; font-size:1.1rem; line-height:1.3; }
   .gd-tip p { margin:0; padding:0 20px 18px; font-size:.92rem; }
+  .ev.optional .line i { border-style:dashed; background:transparent; }
+  .chip.opt { background:var(--warnbg); color:var(--warn); border:1px dashed var(--warnline); vertical-align:2px; }
+  .detail.how b { font-weight:600; color:var(--ink); margin-right:4px; }
+  .sp { grid-column:1 / -1; margin-top:12px; padding:14px 14px 4px; background:var(--paper); border-radius:var(--r-field); box-shadow:var(--shadow); }
+  .sp + .sp { margin-top:10px; }
+  .sp.optional { box-shadow:none; border:1px dashed var(--line); }
+  .sp-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; }
+  .sp-name b { font-size:1.05rem; font-weight:600; line-height:1.3; }
+  .sp-name .th { color:var(--mute); font-size:.85rem; white-space:normal; }
+  .sp-badges { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .sp-name + .sp-badges { margin-top:6px; }
+  .mich { display:inline-flex; align-items:center; min-height:28px; padding:0 10px; border-radius:var(--r-pill); font-size:.75rem; font-weight:600; text-decoration:none; color:#fff; background:var(--chili); }
+  .mich-bib { background:var(--lake); }
+  .mich-selected { background:transparent; color:var(--ink); border:1px solid var(--ink); letter-spacing:.06em; }
+  .sp-photos { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 -14px; padding:0 14px; }
+  .sp-name + .sp-photos { margin-top:10px; }
+  .sp-photos::-webkit-scrollbar { display:none; }
+  .sp-ph { flex:0 0 min(64%, 320px); position:relative; padding:0; border:0; border-radius:var(--r-field); overflow:hidden; background:var(--lake-tint); scroll-snap-align:start; cursor:zoom-in; }
+  .sp-ph:only-child { flex-basis:100%; }
+  .sp-ph img { display:block; width:100%; aspect-ratio:3 / 2; object-fit:cover; }
+  .sp-ph span { position:absolute; left:0; right:0; bottom:0; padding:14px 10px 6px; color:#fff; font-size:.7rem; text-align:left; background:linear-gradient(transparent,rgb(8 16 24 / 72%)); }
+  .sp .wx-note { margin-top:10px; }
+  .sp-facts { margin:8px 0 0; }
+  .sp-row { flex-wrap:wrap; }
+  .sp-row dt { flex:none; }
+  .sp-row dd { flex:1; min-width:0; text-align:right; overflow-wrap:anywhere; }
+  .sp-row.unknown dd { color:var(--warn); font-weight:600; }
+  .sp-why { flex-basis:100%; margin:2px 0 0; color:var(--warn); font-size:.75rem; line-height:1.45; }
+  .sp-more { margin-top:4px; border-top:1px solid var(--line-soft); }
+  .sp-more summary { display:flex; align-items:center; min-height:44px; color:var(--lake); font-size:.82rem; font-weight:600; cursor:pointer; list-style:none; }
+  .sp-more summary::-webkit-details-marker { display:none; }
+  .sp-more summary::after { content:""; width:7px; height:7px; margin:-3px 0 0 8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:transform .2s; }
+  .sp-more[open] summary::after { transform:rotate(-135deg); margin-top:3px; }
+  .sp-menu { display:flex; flex-direction:column; }
+  .sp-dish { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:0 12px; padding:6px 0 8px; border-top:1px solid var(--line-soft); font-size:.85rem; }
+  .sp-zh { grid-column:1; min-height:36px; padding:0; border:0; background:none; font:inherit; font-family:var(--zh); font-size:1.02rem; line-height:1.3; color:var(--chili); text-align:left; cursor:pointer; }
+  .sp-dish-th { grid-column:1 / -1; grid-row:2; color:var(--mute); line-height:1.4; }
+  .sp-dish-p { grid-column:2; grid-row:1; color:var(--ink); white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
+  .sp-liver { margin:10px 0 0; padding:8px 10px; border-radius:var(--r-field); background:var(--lake-tint); color:var(--lake); font-size:.85rem; }
+  .sp-liver span { font-family:var(--zh); color:var(--chili); }
+  .sp-src { margin:10px 0 0; color:var(--mute); font-size:.72rem; overflow-wrap:anywhere; }
+  .sp-src a { color:inherit; }
+  .sp-tools { display:flex; justify-content:flex-end; padding:4px 0 8px; }
+  .sp-tools .icon-btn { border-color:var(--lake); }
+  .dmap { margin:18px 0 0; padding:14px; background:var(--paper); border-radius:var(--r-card); box-shadow:var(--shadow); }
+  .dmap svg { display:block; width:100%; height:auto; background:var(--lake-tint); border-radius:var(--r-field); }
+  .dm-river { fill:none; stroke:#9cc1e0; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+  .dm-riverl { font:500 8px var(--sans); fill:var(--mute); }
+  .dm-route { fill:none; stroke:var(--lake); stroke-width:2; stroke-linejoin:round; stroke-dasharray:5 4; }
+  .dm-pin { fill:var(--lake); stroke:#fff; stroke-width:2; }
+  .dm-num { font:600 10px var(--sans); fill:#fff; text-anchor:middle; }
+  .dm-opt { fill:var(--paper); stroke:var(--warn); stroke-width:1.5; stroke-dasharray:3 2; }
+  .dm-optl { font:600 9px var(--sans); fill:var(--warn); text-anchor:middle; }
+  .dm-hotel { fill:var(--larch); stroke:#fff; stroke-width:2; }
+  .dm-hotell { font:700 10px var(--sans); fill:#fff; text-anchor:middle; }
+  .dm-plane { fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .dm-note { margin:8px 0 0; color:var(--mute); font-size:.75rem; }
+  .dm-air { fill:none; stroke:var(--ink); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .dm-airl { font:600 9px var(--sans); fill:var(--ink); text-anchor:end; }
+  .dm-key { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 12px; margin:12px 0 0; padding:0; list-style:none; font-size:.8rem; }
+  .dm-key li { display:flex; align-items:center; gap:8px; min-width:0; line-height:1.3; }
+  .dm-key i { flex:none; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--lake); color:#fff; font-style:normal; font-size:.7rem; font-weight:600; }
+  .dm-key .dm-k-h i { border-radius:5px; background:var(--larch); }
+  .dm-key .dm-k-opt i { background:var(--paper); color:var(--warn); border:1px dashed var(--warn); }
+  .dm-key small { color:var(--warn); }
+  .dmap .sp-why { margin-top:10px; }
+  .cost-total { background:var(--lake-deep); color:#fff; }
+  .cost-total .cost-k { margin:0; font-size:.82rem; color:rgb(255 255 255 / 72%); }
+  .cost-total b { display:block; margin-top:6px; font-size:2rem; font-weight:500; line-height:1.15; letter-spacing:-.02em; font-variant-numeric:lining-nums; }
+  .cost-total .thb { display:block; color:var(--led); font-size:1.2rem; opacity:1; }
+  .cost-total .cost-rate { margin:8px 0 0; font-size:.75rem; color:rgb(255 255 255 / 62%); }
+  .cost-cat header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .cost-cat h3 { margin:0; font-size:1.15rem; }
+  .cost-cat header b { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+  .cost-cat dl { margin:10px 0 0; }
+  .cost-cat .wx-row { flex-wrap:wrap; }
+  .cost-cat .wx-row dt { flex:1; min-width:0; }
+  .cost-optional { opacity:.7; }
 </style>
 </head>
 <body>
@@ -419,6 +497,9 @@
   <div id="days"></div>
 
 
+  <h2 class="block">Costs <span class="th">(ค่าใช้จ่ายต่อคน)</span></h2>
+  <div id="costs"></div>
+
   <h2 class="block">Infographic <span class="th">(แผนเที่ยวในภาพเดียว)</span></h2>
   <figure class="plan poster">
     <button type="button" id="poster-btn" aria-label="Open the infographic full screen"></button>
@@ -444,7 +525,7 @@
 </main>
 <footer>
   <p id="offline-status" role="status">Preparing offline…</p>
-  Photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (licensed by each photographer)
+  Photos from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (licensed by each photographer), and shop and dish photos from the site named under each one
 </footer>
 <button class="say-fab" id="say-fab" type="button" lang="zh-CN" aria-label="Chinese phrases and the hotel address">说</button>
 
@@ -460,7 +541,6 @@ const IMAGES = {
   lujiazui:"8/8c/Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu.jpg",
   pudong:"3/32/Pudong_Shanghai_November_2017_HDR_panorama.jpg",
   jingan:"b/b8/Jing%27an_Temple_Shanghai_11.jpg",
-  tianzi:"a/a4/Tianzifang_20140309_114717.jpg",
   bridge:"1/14/Waibaidu_Bridge_Shanghai.jpg",
   bao:"b/bd/Xiaolongbao.jpg",
   t1:"d/dd/201908_Pudong_International_Airport_Terminal_1.jpg",
@@ -516,7 +596,6 @@ const PLACES = {
   "城隍庙":              { th:"ศาลเจ้าเมือง", at:[121.492665, 31.225894] },
   "南翔馒头店":           { th:"เสี่ยวหลงเปาหนานเซียง", at:[121.49235, 31.22601] },
   "武康大楼":             { th:"ตึกอู่คัง", at:[121.43784, 31.20486] },
-  "田子坊":              { th:"เถียนจื่อฟาง", at:[121.468655, 31.208413] },
   "新天地":              { th:"ซินเทียนตี้", at:[121.475235, 31.217389] },
   "静安寺":              { th:"วัดจิ้งอัน", at:[121.445404, 31.223345] },
   "人民广场":             { th:"จัตุรัสประชาชน", at:[121.473515, 31.23327] },
@@ -537,20 +616,347 @@ const PLACES = {
   [HOTELS.lusso.zh]:    { th:"โรงแรมเอสเค ลุสโซ", at:[121.478124, 31.240067] },
 };
 
+// at is GCJ-02 [lng, lat] for Amap.
+const SPOTS = {
+  lailai: { kind:"eat", en:"Qiao Ai Lai Lai Xiao Long", th:"เสี่ยวหลงเปาไหลไหล", zh:"莱莱小笼",
+    addr:{ zh:"上海市黄浦区天津路506号", en:"506 Tianjin Road, Huangpu" }, at:[121.476204, 31.235657],
+    michelin:{ award:"bib", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/qiao-ai-lai-lai-xiao-long-huangpu" },
+    photos:[{ f:"lailai-front", cap:"หน้าร้าน", by:"SmartShanghai" }, { f:"lailai-dish1", cap:"เสี่ยวหลงเปา", by:"SmartShanghai" }],
+    hours:null, price:null,
+    queue:"ไม่รับจอง เดินเข้าไปสั่งและจ่ายที่เคาน์เตอร์หน้าร้าน รับใบเสร็จแล้วหาที่นั่ง คนเยอะต้องนั่งรวมโต๊ะ รับเงินสดเท่านั้น (Michelin)",
+    metro:"人民广场站 สาย 1/2/8 เดินราว 10 นาที · จากโรงแรมเดินได้",
+    menu:[
+      { zh:"纯蟹膏小笼", th:"เสี่ยวหลงเปามันปูล้วน (จานเด่นตาม Michelin)" },
+      { zh:"蟹粉鲜肉小笼", th:"เสี่ยวหลงเปาเนื้อปูผสมหมู" },
+      { zh:"猪肉小笼包", th:"เสี่ยวหลงเปาหมู" },
+      { zh:"蟹粉馄饨", th:"เกี๊ยวไส้ปู" },
+    ],
+    note:"Michelin บอกว่าร้านพักกลางวัน 1 ชั่วโมง มาตอนเช้าตามแผนจึงไม่ติด",
+    check:{ hours:"ไม่พบเวลาเปิดจากแหล่งปี 2025–2026 · SmartShanghai (แก้ล่าสุด 2020) เขียน 08:00–20:00 จึงน่าจะเปิดทัน 08:30",
+      price:"ไม่พบราคาจากแหล่งที่เชื่อถือได้ · บทความไม่ระบุวันที่ให้ ¥40 หรือ ¥46 ต่อ 8 ลูก (ปูผสมหมู) ขัดกันเอง",
+      metro:"ไม่พบเลขทางออก" },
+    src:["https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/qiao-ai-lai-lai-xiao-long-huangpu", "https://www.smartshanghai.com/venue/15672/lai_lai_xiaolong_tianjin_lu"] },
+
+  yuyuan: { kind:"see", en:"Yu Garden", th:"สวนหยูหยวน", zh:"豫园",
+    addr:{ zh:"上海市黄浦区福佑路168号", en:"168 Fuyou Road, Huangpu" }, at:[121.49296, 31.22858],
+    photos:[{ f:"yuyuan-front", cap:"ศาลาและสระในสวน", by:"Wikimedia Commons" }],
+    hours:"09:00–16:30 · เข้าได้ถึง 16:00 · ปิดทุกวันจันทร์ (ศุกร์ 11 ธ.ค. เปิด)",
+    fee:"¥30 ผู้ใหญ่ (ธ.ค.–มี.ค.) · ซื้อในบัญชี WeChat 上海豫园 หรือที่ช่องขายตั๋วประตูใต้ 豫园老街279号",
+    metro:"豫园站 สาย 10 ทางออก 1 หรือ 4",
+    check:{ fee:"ราคามาจากแหล่งปี 2025 สองแหล่งที่ตรงกัน ยังไม่พบประกาศราคาปี 2026 จากเว็บทางการ" },
+    src:["https://zh.wikipedia.org/zh-cn/豫园站"] },
+
+  longtime: { kind:"eat", en:"Long Time Ago Lamb Skewers", th:"เนื้อแกะเสียบไม้ เหิ่นจิ่วอี่เฉียน", zh:"很久以前羊肉串",
+    addr:{ zh:"上海市黄浦区云南南路180号", en:"180 South Yunnan Road, Huangpu" }, at:null,
+    photos:[{ f:"longtime-dish1", cap:"羊肉串 บนเตาหมุน", by:"East China Trip" }, { f:"longtime-dish2", cap:"烤酸菜", by:"East China Trip" }, { f:"longtime-menu", cap:"ใบเมนูพร้อมราคา", by:"East China Trip" }],
+    hours:null, price:"¥99–125 ต่อคน (ค่าเฉลี่ยใน Ctrip และ city8)",
+    queue:"รับคิวล่วงหน้าในบัญชี WeChat 很久以前羊肉串 เลือกสาขาแล้วกดรับคิว พลาดคิวได้คิวใหม่หลังเรียกอีก 3 โต๊ะ · รับคิวหน้าร้านรอราว 40 นาที",
+    metro:"大世界站 สาย 8 เดินราว 4 นาที",
+    menu:[
+      { zh:"呼伦贝尔羊肉串", th:"เนื้อแกะเสียบไม้", price:"¥34.9 / 6 ไม้" },
+      { zh:"蒜香鸡翅", th:"ปีกไก่ย่างกระเทียม", price:"¥13 / ไม้" },
+      { zh:"馒头片", th:"หมั่นโถวปิ้ง", price:"¥2 / ไม้" },
+      { zh:"锡纸烤茄子", th:"มะเขือยาวย่างฟอยล์", price:"¥19 / จาน" },
+      { zh:"烤韭菜", th:"กุยช่ายย่าง", price:"¥9.9 / จาน" },
+      { zh:"烤香菇", th:"เห็ดหอมย่าง", price:"¥3 / ไม้" },
+      { zh:"烤酸菜", th:"ผักดองย่าง ตัดเลี่ยน", price:"¥15 / จาน" },
+    ],
+    alert:"สาขานี้อาจปิดแล้ว Ctrip ขึ้นว่า 该商户已下线 และทุกแหล่งให้เวลาเปิดตอนเย็น 16:30/17:00–03:30 ไม่มีมื้อกลางวัน 11:00 · สาขาที่ Ctrip ขึ้นว่าเปิดอยู่และเปิด 11:00 คือ 南京东路830号 第一百货商业中心B馆 (¥99 ต่อคน คิวยาวที่สุด) ซึ่งอยู่ใกล้โรงแรม ไม่ใช่ทางไปตลาดหยูหยวน",
+    check:{ hours:"ไม่ยืนยันว่าเปิด 11:00 · city8: จ.–พฤ. 17:00–03:30, ศ.–อา. 16:30–03:30", at:"ไม่พบพิกัดที่เชื่อถือได้ ปุ่มแผนที่จะค้นชื่อร้านใน Amap แทน",
+      menu:"ราคาอ่านจากรูปเมนูในบทความ ม.ค. 2026 ไม่ระบุสาขา", photo:"ไม่พบรูปหน้าร้านสาขานี้" },
+    src:["https://gs.ctrip.com/html5/you/foods/2/5041060.html", "https://gs.ctrip.com/html5/you/foods/fooddetail/2/84139887.html", "https://www.eastchinatrip.com/long-time-ago-mutton-chuan/"] },
+
+  bazaar: { kind:"see", en:"Yuyuan Bazaar", th:"ตลาดหยูหยวน", zh:"豫园商城",
+    addr:{ zh:"上海市黄浦区豫园商城", en:"Yuyuan Bazaar, Huangpu" }, at:[121.492449, 31.226944],
+    photos:[{ f:"yuyuan-bazaar-front", cap:"อาคารแบบจีนในตลาด", by:"Wikimedia Commons" }],
+    hours:null, fee:"ฟรี จ่ายเฉพาะที่ซื้อ",
+    metro:"豫园站 สาย 10 ทางออก 1 หรือ 4",
+    note:"ของฝากราคานักท่องเที่ยว ต่อราคาได้ในร้านเล็ก ชิมขนมได้ แต่ไม่ล็อกร้านแพงเป็นมื้อหลัก",
+    check:{ hours:"แต่ละร้านเปิดปิดไม่เท่ากัน ไม่พบเวลารวม", fee:"เป็นถนนสาธารณะไม่มีประตูเก็บเงิน ไม่พบแหล่งที่เขียนตรงๆ" },
+    src:["https://commons.wikimedia.org/wiki/File:Shanghai_Traditional_Buildings_at_Yuyuan_Bazaar.jpg"] },
+
+  bund: { kind:"see", en:"The Bund", th:"เดอะบันด์", zh:"外滩",
+    addr:{ zh:"上海市黄浦区中山东一路外滩", en:"Zhongshan East 1st Road, Huangpu" }, at:[121.492108, 31.233356],
+    photos:[{ f:"bund-front", cap:"ตึกริมเดอะบันด์ตอนกลางคืน", by:"Wikimedia Commons" }],
+    hours:"ทางเดินริมน้ำเปิดตลอด · ไฟตึกฝั่งเดอะบันด์เปิด 19:00–23:00", fee:"ฟรี",
+    metro:"南京东路站 สาย 2/10 ทางออก 2 หรือ 7",
+    note:"ตกดิน 16:52 ฟ้าเริ่มมืดช่วงท้ายของช่วงนี้ ไฟตึกเปิด 19:00 ถ้าอยากเห็นไฟเต็มๆ เดินกลับมาจากโรงแรมได้ราว 15 นาที",
+    check:{ fee:"เป็นทางเดินสาธารณะ ไม่พบแหล่งที่เขียนค่าเข้าตรงๆ" },
+    src:["https://zh.wikipedia.org/zh-cn/南京东路站"] },
+
+  baomaster: { kind:"eat", en:"Bao Master", th:"เปาซือฟู่", zh:"鲍师傅糕点",
+    addr:{ zh:"上海市黄浦区淮海中路576号", en:"576 Middle Huaihai Road, Huangpu" }, at:[121.46784, 31.22064],
+    photos:[{ f:"baomaster-dish1", cap:"海苔小贝 (ภาพจากสาขาสิงคโปร์)", by:"Eatbook.sg" }],
+    hours:null, price:"海苔小贝 ราว ¥29 ต่อครึ่งกิโล (ราว 7–8 ชิ้น)",
+    queue:"ต่อแถวหน้าเคาน์เตอร์ เลือกขนมแล้วชั่งขายตามน้ำหนัก จ่ายที่เคาน์เตอร์",
+    metro:null,
+    menu:[
+      { zh:"海苔小贝", th:"เสี่ยวเป้ยสาหร่ายหมูหยอง ไส้ครีม (ตัวดัง)", price:"¥29 / 500 g" },
+      { zh:"肉松小贝", th:"เค้กหมูหยองรสดั้งเดิม", price:"¥18.5–19 / 500 g" },
+    ],
+    alert:"ยังไม่พบสาขาใกล้ถนนหนานจิงตงลู่ที่ยืนยันได้ สาขาที่ยืนยันได้คือ 淮海中路576号 ซึ่งอยู่ติด Matcha Wang ในแผนวันที่ 2 · SmartShanghai (2019) เคยลงสาขา 西藏中路211号 ใกล้จัตุรัสประชาชน ให้ค้น 鲍师傅 ใน Amap ก่อนเดิน และระวังร้านเลียนแบบ ดูชื่อ 鲍师傅糕点",
+    check:{ hours:"ไม่พบเวลาเปิดจากแหล่งที่อ่านได้โดยตรง", price:"ราคาเป็นข้อมูลปี 2019 อาจขึ้นแล้ว", metro:"ไม่พบสถานีและทางออก", photo:"ไม่พบรูปหน้าร้านสาขาเซี่ยงไฮ้" },
+    src:["https://www.smartshanghai.com/", "https://eatbook.sg/baos-pastry-singapore/"] },
+
+  rourou: { kind:"eat", en:"ROU ROU RICE", th:"ข้าวแฮมเบิร์ก โร่วโร่วต้าหมี่", zh:"肉肉大米",
+    addr:{ zh:"上海市徐汇区肇嘉浜路1111号美罗城B区地下1层B1-28", en:"B1-28, Metro City, 1111 Zhaojiabang Road, Xuhui" }, at:null,
+    photos:[{ f:"rourou-front", cap:"เคาน์เตอร์กับเตาส่วนตัว (สาขาเมโทรซิตี้)", by:"Nomfluence" }, { f:"rourou-dish1", cap:"ข้าวแฮมเบิร์ก 3 ชิ้นโรยชีส", by:"Nomfluence" }, { f:"rourou-dish2", cap:"แฮมเบิร์กบนเตาเหล็ก", by:"Nomfluence" }],
+    hours:"จ.–พฤ. 11:00–14:00, 17:00–21:30 · ศ. ถึง 22:30 · ส. 10:30–15:00, 17:00–22:30 · อา. 10:30–15:00, 17:00–21:30",
+    price:"ชุดเริ่ม ¥68 ต่อคน (แฮมเบิร์ก 2 ชิ้น) เพิ่มชิ้นละ ¥10 ข้าวและซุปเติมฟรี",
+    queue:"ต่อคิวหน้าร้าน ต้องมาครบก่อนจึงได้นั่ง สั่งที่เคาน์เตอร์",
+    metro:"徐家汇站 สาย 1/9/11 อยู่ในห้าง",
+    menu:[
+      { zh:"汉堡肉饭", th:"ข้าวแฮมเบิร์กเนื้อบด 2 ชิ้น", price:"¥68" },
+      { zh:"芝士汉堡肉饭", th:"ข้าวแฮมเบิร์กเนื้อบดชีส 3 ชิ้น", price:"¥98" },
+    ],
+    alert:"ยังไม่พบสาขาบนทางกลับโรงแรม ที่ยืนยันได้คือสาขาสวีเจียฮุ่ย (ด้านบน) และ 九光百货 南京西路1618号 ซึ่งไกลจากเส้นทาง ค้น 肉肉大米 ใน Amap ดูสาขาใกล้ ถ้ายังหิว",
+    check:{ hours:"เวลาเปิดเป็นข้อมูล ส.ค. 2023", price:"ราคาเป็นข้อมูล ส.ค. 2023", at:"ไม่พบพิกัดที่เชื่อถือได้" },
+    src:["https://rachelgouk.com/wanghong-worthy-queuing-up-for-hamburger-rice-in-xujiahui/"] },
+
+  wukang: { kind:"see", en:"Wukang Mansion", th:"ตึกอู่คัง", zh:"武康大楼",
+    addr:{ zh:"上海市徐汇区淮海中路1842-1858号", en:"Huaihai Middle Road × Wukang Road, Xuhui" }, at:[121.43784, 31.20486],
+    photos:[{ f:"wukang-front", cap:"ตึกอู่คังจากหัวมุมถนน", by:"Wikimedia Commons" }],
+    hours:"ชมจากถนน ไม่มีเวลาเปิดปิด", fee:"ฟรี (ชมจากภายนอก เป็นที่พักอาศัย)",
+    metro:"交通大学站 สาย 10/11 ทางออก 7 (华山路/淮海中路) เดินราว 5 นาที",
+    note:"เสาร์อาทิตย์คนแน่น มาให้ทัน 09:30",
+    check:{ metro:"ทางออก 7 มาจากบทความท่องเที่ยว ตรงกับป้ายใน Wikipedia แต่ยังไม่ได้เทียบใน Amap" },
+    src:["https://zh.wikipedia.org/zh-cn/交通大学站_(上海)"] },
+
+  anfu: { kind:"see", en:"Wukang Road and Anfu Road", th:"ถนนอู่คังและอันฝู", zh:"安福路",
+    addr:{ zh:"上海市徐汇区安福路", en:"Anfu Road, Xuhui" }, at:[121.442651, 31.213747], approx:true,
+    photos:[{ f:"anfu-front", cap:"คาเฟ่บนถนนอันฝู", by:"Wikimedia Commons" }],
+    hours:"ถนนเดินได้ตลอด ร้านส่วนใหญ่เปิดสาย", fee:"ฟรี",
+    metro:"常熟路站 สาย 1/7 อยู่ปลายถนนอันฝูฝั่งตะวันออก",
+    note:"คาเฟ่เป็นตัวเลือก ไม่ต้องแวะหลายร้าน อาคารเก่าและต้นเพลนอยู่ตลอดสองสาย",
+    check:{ metro:"ยังไม่ได้ตรวจเลขทางออกใน Amap", at:"หมุดกลางถนนอันฝูจาก OpenStreetMap ไม่ใช่ร้านใดร้านหนึ่ง" },
+    src:["https://commons.wikimedia.org/wiki/File:A_brunch_spot_at_Anfu_Rd.jpg"] },
+
+  wuyouxian: { kind:"eat", en:"Wu You Xian", th:"อู๋โหย่วเซียน", zh:"屋有鲜",
+    addr:{ zh:"上海市黄浦区茂名南路7号1-103室", en:"Room 1-103, 7 South Maoming Road, Huangpu" }, at:[121.461886, 31.215822],
+    michelin:{ award:"star", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wu-you-xian" },
+    photos:[{ f:"wuyouxian-front", cap:"หน้าร้าน 茂名南路7号", by:"NetEase" }, { f:"wuyouxian-dish1", cap:"เสี่ยวหลงเปาปู", by:"NetEase" }, { f:"wuyouxian-dish2", cap:"纯蟹黄汤包", by:"NetEase" }, { f:"wuyouxian-menu", cap:"ใบเมนู ธ.ค. 2024", by:"NetEase" }],
+    hours:"09:00–18:00 ทุกวัน ขายหมดแล้วปิด", price:"¥58–138 ต่อเข่ง 6 ลูก",
+    queue:"ไม่รับจอง (Michelin) ไปต่อแถวหน้าร้าน ขายหมดแล้วปิด ไปให้ถึงก่อนเที่ยง",
+    metro:"淮海中路站 สาย 13 ทางออก 3 เดินราว 690 ม.",
+    menu:[
+      { zh:"感蟹贵客", th:"เข่งรวมปู: ไข่ปู มันปู เนื้อปู อย่างละ 2 (Michelin แนะนำสำหรับครั้งแรก)", price:"¥125 / 6 ลูก" },
+      { zh:"蟹粉(肉)汤包", th:"เสี่ยวหลงเปาเนื้อปูผสมหมู", price:"¥58 / 6 ลูก" },
+      { zh:"纯蟹粉汤包", th:"เสี่ยวหลงเปาเนื้อปูล้วน", price:"¥88 / 6 ลูก" },
+      { zh:"纯蟹黄汤包", th:"เสี่ยวหลงเปาไข่ปูล้วน", price:"¥125 / 6 ลูก" },
+      { zh:"纯蟹膏汤包", th:"เสี่ยวหลงเปามันปูล้วน", price:"¥138 / 6 ลูก" },
+      { zh:"蟹粉小馄饨", th:"เกี๊ยวน้ำเล็กไส้ปู", price:"¥28 / 12 ชิ้น" },
+    ],
+    note:"ร้านเรียกเมนูว่า 汤包 และไม่มีเสี่ยวหลงเปาหมูล้วน ตัวที่ใกล้ที่สุดคือ 蟹粉(肉)汤包 · สั่ง 感蟹贵客 1 เข่งแบ่งกันได้ครบสามแบบ",
+    check:{ hours:"มาจากบทความ ธ.ค. 2024 ไม่พบแหล่งปี 2025–2026", price:"อ่านจากรูปเมนู ธ.ค. 2024", queue:"ไม่พบว่ามีระบบกดบัตรคิวหรือไม่" },
+    src:["https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wu-you-xian", "https://www.163.com/dy/article/JIDBL3KD0522BBQM.html"] },
+
+  weixiangzhai: { kind:"eat", en:"Wei Xiang Zhai", th:"บะหมี่เว่ยเซียงไจ", zh:"味香斋",
+    addr:{ zh:"上海市黄浦区雁荡路14号", en:"14 Yandang Road, Huangpu" }, at:[121.469959, 31.220349],
+    michelin:{ award:"selected", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wei-xiang-zhai" },
+    photos:[{ f:"weixiangzhai-front", cap:"หน้าร้าน ป้ายเวลา 06:15–21:00", by:"Ctrip" }, { f:"weixiangzhai-dish1", cap:"麻酱拌面", by:"Ctrip" }, { f:"weixiangzhai-dish2", cap:"炸猪排", by:"Ctrip" }, { f:"weixiangzhai-menu", cap:"ป้ายราคาในร้าน มิ.ย. 2026", by:"Ctrip" }],
+    hours:"06:15–21:00 ทุกวัน", price:"¥14–24 ต่อชาม · เซ็ต ¥41–44",
+    queue:"ไม่รับจอง สั่งและจ่ายที่เคาน์เตอร์ แล้วนั่งรวมโต๊ะ ได้อาหารใน 2–3 นาที · ไม่รับบัตรเครดิต (Michelin) จ่าย Alipay ได้ พกเงินสดสำรอง",
+    metro:null,
+    menu:[
+      { zh:"麻酱拌面", th:"บะหมี่คลุกซอสงา (เมนูหลัก)", price:"¥14" },
+      { zh:"炸猪排", th:"หมูชุบแป้งทอด (ท็อปปิ้ง)", price:"¥16" },
+      { zh:"小牛汤", th:"ซุปเนื้อถ้วยเล็ก", price:"¥11" },
+      { zh:"辣肉面", th:"บะหมี่หมูสับเผ็ด", price:"¥21" },
+      { zh:"牛肉汤面", th:"บะหมี่น้ำเนื้อ", price:"¥24" },
+      { zh:"麻酱拌面+炸猪排+小牛汤", th:"เซ็ต บะหมี่งา หมูทอด ซุปเนื้อ", price:"¥41" },
+    ],
+    liver:{ zh:"酱爆猪肝面", th:"บะหมี่ตับหมูผัดซอส", where:"味香斋·麻酱面 (豫园店) 河南南路489号香港名都1楼" },
+    alert:"ป้ายราคาในร้านสาขานี้ (มิ.ย. 2026) ไม่มีบะหมี่ตับ ไม่มี 猪肝 หรือ 腰花 เลย · บะหมี่ตับที่เจอในเครือเดียวกันคือ 酱爆猪肝面 ที่สาขาหน้าหยูหยวน 河南南路489号 (ผู้ใช้ Ctrip แท็กไว้ ไม่มีราคา) ซึ่งเดินจากหยูหยวนได้ในวันที่ 1 · ร้านตัวเลือกวันที่ 3 (沪西老弄堂) มี 蛤蜊猪肝 บนกระดานเมนู",
+    check:{ metro:"ไม่พบสถานีและทางออกจากแหล่ง ร้านอยู่ห่างถนนหวยไห่จงไม่กี่ก้าว", liver:"酱爆猪肝面 มาจากแท็กผู้ใช้ Ctrip ของสาขาหยูหยวนเท่านั้น ไม่พบรูปเมนูหรือราคา" },
+    src:["https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/wei-xiang-zhai", "https://you.ctrip.com/food/shanghai2/6977327.html"] },
+
+  matchawang: { kind:"eat", en:"Matcha Wang", th:"มัทฉะหวัง", zh:"抹茶旺",
+    addr:{ zh:"上海市黄浦区淮海中路550号 HAI550 L1层02号", en:"L1-02, HAI550, 550 Middle Huaihai Road, Huangpu" }, at:[121.468415, 31.220928],
+    photos:[{ f:"matchawang-dish1", cap:"小羊莉莉 Lily Lamb", by:"THE STANDARD" }],
+    hours:"10:00–22:00", price:"¥34 ต่อแก้ว",
+    queue:"เดินเข้าไปสั่งที่เคาน์เตอร์ ซื้อกลับ",
+    metro:"淮海中路站 สาย 13",
+    menu:[
+      { zh:"小羊莉莉", th:"Lily Lamb มัทฉะลาเต้วานิลลา ลายแกะบนฟองนม", price:"¥34" },
+      { zh:"抹茶香草籽拿铁", th:"มัทฉะลาเต้วานิลลา ไม่มีลายแกะ", price:"¥34" },
+      { zh:"抹茶白玉柚", th:"มัทฉะส้มโอ", price:"¥36" },
+      { zh:"抹茶 gelato", th:"เจลาโตมัทฉะ", price:"เริ่ม ¥39" },
+    ],
+    check:{ hours:"Apple Maps (ข้อมูล Dianping) 10:00–22:00 แต่ THE STANDARD (เม.ย. 2026) 10:00–18:00 · 14:00 เปิดทั้งสองแบบ", metro:"ไม่พบเลขทางออก", photo:"ไม่พบรูปหน้าร้าน" },
+    src:["https://thestandard.co/life/matcha-wang-cafe-shanghai/"] },
+
+  butterful: { kind:"eat", en:"Butterful & Creamorous", th:"บัตเตอร์ฟูล แอนด์ ครีมโมรัส", zh:"黄油与面包",
+    addr:{ zh:"上海市黄浦区兴业路123弄6号楼1楼L1-18 (新天地)", en:"L1-18, Building 6, Lane 123 Xingye Road, Xintiandi" }, at:[121.4749606, 31.2188842],
+    photos:[{ f:"butterful-dish1", cap:"ครัวซองต์ครีมสตรอว์เบอร์รี", by:"Ctrip" }, { f:"butterful-dish2", cap:"ครัวซองต์และชูครีม", by:"Ctrip" }, { f:"butterful-dish3", cap:"ชูครีมองุ่น", by:"Ctrip" }],
+    hours:"12:00–22:00", price:"ราว ¥51 ต่อคน",
+    queue:"ต่อแถวหน้าร้าน ราว 20 นาทีช่วงเที่ยง · ครัวซองต์เนื้อเวลลิงตันออกเป็นรอบราว 13:00–14:00 และ 17:00–18:00",
+    metro:"一大会址·新天地站 สาย 10/13",
+    menu:[
+      { zh:"草莓奶油蛋糕牛角包", th:"ครัวซองต์ครีมสตรอว์เบอร์รี" },
+      { zh:"蓝莓奶油牛角包", th:"ครัวซองต์ครีมบลูเบอร์รี" },
+      { zh:"惠灵顿牛排牛角包", th:"ครัวซองต์เนื้อเวลลิงตัน (ออกเป็นรอบ)", price:"ราว ¥58" },
+      { zh:"巧克力长泡芙", th:"เอแคลร์ช็อกโกแลต" },
+    ],
+    note:"เลือกสาขาซินเทียนตี้ เพราะเป็นจุดถัดไปพอดี สาขา 吴江路289–291号 ต้องย้อนขึ้นเหนือราว 2.5 กม.",
+    check:{ hours:"Trip.com ระบุ 12:00–22:00 แบบ \"ใช้อ้างอิง\" บางโพสต์ว่า 11:00", price:"ราคาขนมส่วนใหญ่ไม่พบ", addr:"มีโพสต์หนึ่งเขียน 兴业路123弄18号 เช็กหมุดใน Amap", metro:"ไม่พบเลขทางออกสำหรับร้านนี้ ใช้สถานีของซินเทียนตี้", photo:"ไม่พบรูปหน้าร้าน รูปขนมเป็นรีวิวผู้ใช้ราวปี 2022" },
+    src:["https://you.ctrip.com/food/2027195/25042345.html"] },
+
+  xintiandi: { kind:"see", en:"Xintiandi", th:"ซินเทียนตี้", zh:"新天地",
+    addr:{ zh:"上海市黄浦区太仓路181弄新天地", en:"Lane 181 Taicang Road, Huangpu" }, at:[121.475235, 31.217389],
+    photos:[{ f:"xintiandi-front", cap:"ตรอกซินเทียนตี้ตอนเย็น", by:"Wikimedia Commons" }],
+    hours:"ย่านเดินได้ตลอด ร้านเปิดปิดไม่เท่ากัน", fee:"ฟรี",
+    metro:"一大会址·新天地站 สาย 10/13 ทางออก 6 แล้วเดินขึ้นเหนือ",
+    check:{ fee:"เป็นย่านสาธารณะ ไม่พบแหล่งที่เขียนค่าเข้าตรงๆ" },
+    src:["https://commons.wikimedia.org/wiki/File:Xintiandi6.jpg"] },
+
+  newsukiyaki: { kind:"eat", en:"New Sukiyaki", th:"สุกี้ยากี้ หนิวนิว", zh:"牛New寿喜烧",
+    addr:{ zh:"上海市黄浦区淮海中路755号淮海755商场3层F3003", en:"F3003, 3F, Huaihai 755, 755 Middle Huaihai Road, Huangpu" }, at:[121.4645222, 31.2189805],
+    photos:[{ f:"newsukiyaki-front", cap:"บาร์ซอสในร้าน", by:"Ctrip" }, { f:"newsukiyaki-dish1", cap:"หม้อสุกี้ยากี้ ไข่ดิบ", by:"Ctrip" }, { f:"newsukiyaki-dish2", cap:"เนื้อวากิว", by:"Ctrip" }],
+    hours:null, price:"บุฟเฟต์ต่อคน เริ่ม ¥149 · ค่าเฉลี่ย ¥167",
+    queue:"ไม่รับจอง สแกน QR ที่หน้าร้านรับบัตรคิว บัตรคิวแต่ละวันมีจำกัด · เดินผ่าน 755 ตอนไป Matcha Wang (ห่างราว 700 ม.) แวะรับคิวไว้ก่อนได้",
+    metro:"陕西南路站 สาย 1/10/12",
+    menu:[
+      { zh:"精选超值版", th:"บุฟเฟต์ชุดเริ่มต้น เนื้อวัว หอย กุ้ง", price:"¥149 / คน" },
+      { zh:"寿喜锅", th:"หม้อสุกี้ยากี้ น้ำซุปหวาน จิ้มไข่" },
+      { zh:"和牛", th:"เนื้อวากิว (ชุดราคาสูง)" },
+      { zh:"海鲜拼盘", th:"ชุดซีฟู้ด" },
+      { zh:"冰淇淋", th:"ไอศกรีม" },
+    ],
+    check:{ hours:"ไม่พบเวลาเปิดสาขานี้", price:"ยืนยันได้เฉพาะชุด ¥149 (TMTPost ก.ค. 2026) ชุดอื่นและเวลาจำกัดการกินยังไม่พบ · ไม่พบหลักฐานว่ามีเป๋าฮื้อ",
+      queue:"วิธีรับคิวมาจากรีวิว Ctrip ปี 2021", metro:"ไม่พบสถานีและทางออกจากแหล่ง ใช้สถานีที่ใกล้ที่สุดบนแผนที่", photo:"ไม่พบรูปหน้าร้าน รูปเป็นรีวิวผู้ใช้ปี 2021" },
+    src:["https://you.ctrip.com/food/2/12306934.html"] },
+
+  trees: { kind:"see", en:"1000 Trees", th:"หนึ่งพันต้นไม้", zh:"天安千树",
+    addr:{ zh:"上海市普陀区莫干山路600号", en:"600 Moganshan Road, Putuo" }, at:[121.44503, 31.24995],
+    photos:[{ f:"trees-front", cap:"ระเบียงต้นไม้", by:"Wikimedia Commons" }],
+    hours:"ลานกลางแจ้งเปิดตลอด · ห้างด้านใน 10:00–22:00", fee:"ฟรี",
+    metro:"江宁路站 สาย 13 ทางออก 1 แล้วเดินขึ้นเหนือตาม 昌化路",
+    note:"บันไดด้านนอกอาคาร และวิวจากสะพาน 昌化路桥 ข้ามคลองคือจุดถ่ายรูป",
+    check:{ metro:"ทางออก 1 มาจากบันทึกของผู้ใช้ Ctrip" },
+    src:["https://commons.wikimedia.org/wiki/File:1000_Trees_20251127_(II).jpg"] },
+
+  yuxingji: { kind:"eat", en:"Yuxingji Noodle House", th:"บะหมี่อวี้ซิงจี้", zh:"裕兴记",
+    addr:{ zh:"上海市静安区威海路830号 (近陕西北路)", en:"830 Weihai Road, Jing'an" }, at:null,
+    photos:[{ f:"yuxingji-dish1", cap:"招牌蟹黄面 (สาขาเดอะบันด์)", by:"Hedonist HK" }, { f:"yuxingji-dish2", cap:"三虾面", by:"Dianping" }, { f:"yuxingji-dish3", cap:"蟹黄面 และ 三虾面", by:"Dianping" }],
+    hours:"08:00–20:00", price:null,
+    queue:"สั่งและจ่ายที่เคาน์เตอร์ แล้วหาที่นั่ง เลี่ยงช่วงเที่ยงตรง",
+    metro:"南京西路站 สาย 2/12/13 เดินราว 10 นาที",
+    menu:[
+      { zh:"招牌蟹黄面", th:"บะหมี่มันปู สูตรประจำร้าน (ชามเดียว แบ่งกันได้)", price:"¥118 (สาขาเดอะบันด์)" },
+      { zh:"秃黄油面", th:"บะหมี่คลุกมันปูล้วน" },
+      { zh:"三虾面", th:"บะหมี่สามกุ้ง เนื้อ มัน ไข่กุ้ง" },
+      { zh:"两面黄", th:"บะหมี่ทอดกรอบสองด้าน (หมดเร็ว)" },
+    ],
+    check:{ hours:"แหล่งไม่ตรงกัน: The Paper (พ.ย. 2024) 08:00–20:00 · Trip.com 09:30–20:00", price:"ไม่พบราคาสาขาเวยไห่ ราคา ¥118 เป็นของสาขาเดอะบันด์ เม.ย. 2026 ไม่พบไซซ์เล็ก",
+      at:"ไม่พบพิกัดที่เชื่อถือได้ ปุ่มแผนที่จะค้นชื่อร้านใน Amap แทน", metro:"ไม่พบเลขทางออก", photo:"ไม่พบรูปหน้าร้านสาขานี้ รูปอาหารจากสาขาอื่นของแบรนด์" },
+    src:["https://www.thepaper.cn/", "https://hedonisthk.blogspot.com/2026/04/yuxingji-crab-roe-noodle-house-the-bund-amazing-best-suzhou-style-crab-noodle-in-shanghai.html"] },
+
+  huxilao: { kind:"eat", en:"Huxilao Longtang Noodle House", th:"บะหมี่ตรอกเก่าหูซี", zh:"沪西老弄堂面馆",
+    addr:{ zh:"上海市静安区北京西路1738号", en:"1738 Beijing West Road, Jing'an" }, at:null,
+    photos:[{ f:"huxilao-front", cap:"คิวหน้าร้าน สาขาวัดจิ้งอัน", by:"Ctrip" }, { f:"huxilao-menu", cap:"กระดานเมนู", by:"Ctrip" }, { f:"huxilao-dish1", cap:"บะหมี่น้ำกับท็อปปิ้ง", by:"Ctrip" }, { f:"huxilao-dish2", cap:"辣肉面 (สาขาติ้งซี)", by:"Live2Makan" }],
+    hours:"10:00–15:00, 16:00–20:30", price:"ราว ¥42 ต่อคน",
+    queue:"สั่งที่แคชเชียร์ เขียนออร์เดอร์บนกระดาษ เลือกเส้นนิ่มหรือแข็ง น้ำหรือแห้ง แล้วเลือกท็อปปิ้ง จ่าย WeChat/Alipay หรือเงินสด",
+    metro:"静安寺站 สาย 2 ทางออก 1 (华山路) เดินราว 7 นาที",
+    menu:[
+      { zh:"蛤蜊猪肝面", th:"บะหมี่หอยลายกับตับหมู (ท็อปปิ้ง 蛤蜊猪肝)" },
+      { zh:"辣肉面", th:"บะหมี่หมูเต๋าผัดเผ็ด" },
+      { zh:"葱烤大排拌面", th:"บะหมี่แห้งกับซี่โครงหมูอบต้นหอม" },
+      { zh:"腰花拌面", th:"บะหมี่แห้งกับไตหมู" },
+    ],
+    note:"ร้านพัก 15:00–16:00 ถ้าจะแวะต้องก่อนบ่ายสาม",
+    check:{ menu:"ราคาบะหมี่หอยลายตับหมูอ่านจากรูปกระดานไม่ชัด", queue:"วิธีสั่งมาจากสาขา 定西路 (เม.ย. 2025)", at:"ไม่พบพิกัดที่เชื่อถือได้ ปุ่มแผนที่จะค้นชื่อร้านใน Amap แทน" },
+    src:["https://gs.ctrip.com/html5/you/foods/2/136424662.html", "https://live2makan.com/2025/07/18/lao-long-tang-%e6%b3%b8%e8%a5%bf%e8%80%81%e5%bc%84%e5%a0%82-shanghai/"] },
+
+  jingan: { kind:"see", en:"Jing'an Temple", th:"วัดจิ้งอัน", zh:"静安寺",
+    addr:{ zh:"上海市静安区南京西路1686号", en:"1686 Nanjing West Road, Jing'an" }, at:[121.445404, 31.223345],
+    photos:[{ f:"jingan-front", cap:"ลานและวิหารหลัก", by:"Wikimedia Commons" }],
+    hours:"07:30–17:00 · เข้าได้ถึง 16:30", fee:"¥50 (ได้ธูป 3 ดอก) · ดูจากด้านนอกฟรี",
+    metro:"静安寺站 สาย 2/7/14 ทางออก 1 ประตูวัดห่างราว 60 ม.",
+    note:"ทางออก 14 เป็นจุดถ่ายรูปวัดสะท้อนน้ำ ไม่ใช่ทางเข้า",
+    src:["https://commons.wikimedia.org/wiki/File:Jing%27an_Temple_Shanghai_11.jpg"] },
+
+  tower: { kind:"see", en:"Shanghai Tower", th:"เซี่ยงไฮ้ทาวเวอร์", zh:"上海中心大厦",
+    addr:{ zh:"上海市浦东新区银城中路501号", en:"501 Middle Yincheng Road, Pudong" }, at:[121.505682, 31.233629],
+    photos:[{ f:"tower-front", cap:"เซี่ยงไฮ้ทาวเวอร์", by:"Wikimedia Commons" }],
+    hours:"08:30–22:00 · เข้าได้ถึง 21:30", fee:"¥180 ผู้ใหญ่ · ชั้น 118–119 · ใช้พาสปอร์ต",
+    metro:"陆家嘴站 สาย 2/14 ทางออก 8 (ป้าย 上海中心大厦) หรือ 9A",
+    note:"ซื้อตั๋วที่เคาน์เตอร์ ใน Trip.com/Klook หรือ WeChat 上海之巅观光厅 ใช้ชื่อตามพาสปอร์ต",
+    check:{ fee:"¥180 จากแหล่งปี 2025 และ Trip.com ยังไม่พบประกาศปี 2026 จากเว็บทางการ", entrance:"ทางเข้าลิฟต์ แหล่งที่พบบอกว่าอยู่ชั้น B2" },
+    src:["https://commons.wikimedia.org/wiki/File:Shanghai_-_Shanghai_Tower_-_0001.jpg"] },
+
+  bridge: { kind:"see", en:"Lujiazui Circular Pedestrian Bridge", th:"สะพานวงกลมลู่เจียจุ่ย", zh:"陆家嘴环形天桥",
+    addr:{ zh:"上海市浦东新区陆家嘴环路 世纪大道", en:"Lujiazui Ring Road × Century Avenue, Pudong" }, at:[121.500483, 31.237617],
+    photos:[{ f:"bridge-front", cap:"ตึกที่เห็นจากบนสะพาน", by:"Wikimedia Commons" }],
+    hours:"เปิดตลอด", fee:"ฟรี",
+    metro:"陆家嘴站 สาย 2 ทางออก 1 (东方明珠/陆家嘴环路 มีลิฟต์)",
+    note:"บนสะพานเห็น เซี่ยงไฮ้ทาวเวอร์ ตึก SWFC (环球金融中心) จินเม่า (金茂大厦) และหอไข่มุก (东方明珠) รอบตัว คำค้น Amap: 陆家嘴环形天桥",
+    alert:"โน้ตเดิมเขียนทางออก 6 แต่ป้ายในสถานีบอกว่าทางออก 6 ไป 世纪大道/国金中心 LG2 · ทางออก 1 ป้ายบอก 东方明珠/陆家嘴环路 และบล็อกท่องเที่ยวบอกว่ามีบันไดเลื่อนขึ้นสะพาน",
+    check:{ metro:"บันไดเลื่อนจากทางออก 1 ยังไม่ยืนยันจาก Amap หรือแหล่งทางการ" },
+    src:["https://zh.wikipedia.org/zh-cn/陆家嘴站"] },
+
+  yongfu: { kind:"eat", en:"YongFu Mini", th:"หย่งฝู่ มินิ (อาหารทะเลหนิงปัว)", zh:"甬府小鲜",
+    addr:{ zh:"上海市浦东新区浦东南路899号陆家嘴中心L+Mall 9楼910", en:"Shop 910, 9F, L+Mall, 899 South Pudong Road" }, at:[121.515606, 31.231107], approx:true,
+    michelin:{ award:"bib", url:"https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/yongfu-mini" },
+    photos:[{ f:"yongfu-dish1", cap:"ปอเปี๊ยะ", by:"MICHELIN Guide" }, { f:"yongfu-dish2", cap:"ปลาไหลซีอิ๊ว", by:"MICHELIN Guide" }],
+    hours:null, price:"Michelin ระดับ ¥¥ · รีวิวหนึ่งจ่ายราว ¥250 ต่อคน",
+    queue:"ไม่รับจอง (Michelin) ไปถึงตอนร้านเปิดรอบเย็น รีวิวใน Trip.com ได้คิวที่ 15",
+    metro:null,
+    menu:[
+      { zh:"十八斩", th:"ปูม้าดิบหมัก หั่น 18 ชิ้น (มีช่วง พ.ย.–เม.ย.)" },
+      { zh:"绍兴醉鸡", th:"ไก่แช่เหล้าเส้าซิง" },
+      { zh:"带鱼", th:"ปลาดาบเงิน" },
+    ],
+    note:"ตรงเกณฑ์อาหารจีนที่น่าสนใจ ได้ Bib Gourmand · เสี่ยงเรื่องคิวและราคาเกินงบเล็กน้อย",
+    check:{ hours:"Michelin ไม่แสดงเวลาเปิด", price:"¥250 มาจากรีวิวผู้ใช้คนเดียว", at:"หมุดที่ตัวห้าง L+Mall", metro:"ไม่พบสถานี ทางออก และเวลาเดินจากสะพาน", photo:"ไม่มีรูปหน้าร้าน" },
+    src:["https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/yongfu-mini"] },
+
+  dintaifung: { kind:"eat", en:"Din Tai Fung (IFC)", th:"ติ่นไท่ฟง สาขา IFC", zh:"鼎泰丰 (国金中心)",
+    addr:{ zh:"上海市浦东新区世纪大道8号上海国金中心商场", en:"Shanghai IFC Mall, 8 Century Avenue, Pudong" }, at:[121.502421, 31.237163], approx:true,
+    photos:[],
+    hours:null, price:"ราว ¥130 ต่อคน (Trip.com 2026)",
+    queue:null,
+    metro:"陆家嘴站 สาย 2 ทางออก 6 (ป้าย 国金中心 LG2)",
+    menu:[{ zh:"小笼包", th:"เสี่ยวหลงเปาหมู", price:"¥48 / 6 ลูก" }, { zh:"蟹粉小笼包", th:"เสี่ยวหลงเปาปู" }],
+    note:"ใกล้สะพานที่สุด ในห้างมีเครื่องทำความร้อน เมนูภาษาอังกฤษ ราคาในงบ แต่เป็นร้านไต้หวัน ไม่ใช่อาหารเซี่ยงไฮ้แท้",
+    alert:"ยังไม่ยืนยันว่าสาขา IFC ยังเปิด เครือนี้ปิดสาขาในจีนต่อเนื่องปี 2026 (เหลือ 14 สาขา ส.ค. 2026) เช็กใน Amap ก่อน",
+    check:{ hours:"ไม่พบเวลาเปิด", price:"ราคามาจากบทความ Trip.com ปี 2026 ยังไม่ได้เทียบกับเมนูร้าน", queue:"ไม่พบวิธีรับคิว", metro:"ไม่พบเวลาเดินจากสะพาน", at:"หมุดที่ทางเข้าห้าง IFC จาก OpenStreetMap", photo:"ไม่มีรูปร้าน" },
+    src:["https://us.trip.com/blog/xiaolongbao-shanghai/", "https://m.gmw.cn/2026-08/03/content_1304542451.htm"] },
+
+  xiaonanguo: { kind:"eat", en:"Xiao Nan Guo (Super Brand Mall)", th:"เสี่ยวหนานกั๋ว (อาหารเซี่ยงไฮ้)", zh:"小南国 (正大广场)",
+    addr:{ zh:"上海市浦东新区陆家嘴西路168号正大广场9楼", en:"9F, Super Brand Mall, 168 Lujiazui West Road" }, at:[121.499189, 31.23665], approx:true,
+    photos:[],
+    hours:"11:00–14:00, 17:00–21:30", price:"ราว ¥157 ต่อคน",
+    queue:"โทรจอง 4008209777",
+    metro:"陆家嘴站 สาย 2 ทางออก 2 (ป้าย 正大广场)",
+    menu:[
+      { zh:"蟹粉豆腐", th:"เต้าหู้ผัดเนื้อปู" },
+      { zh:"红烧肉", th:"หมูสามชั้นตุ๋นซีอิ๊วแบบเซี่ยงไฮ้" },
+      { zh:"清炒河虾仁", th:"กุ้งแม่น้ำผัดใส" },
+      { zh:"葱油拌面", th:"บะหมี่คลุกน้ำมันต้นหอม" },
+    ],
+    note:"ตรงเกณฑ์ที่สุด: อาหารเซี่ยงไฮ้ ราคาในงบ เปิด 17:00 จองได้ ใกล้สะพาน",
+    alert:"ข้อมูลทุกชิ้นเก่า รีวิวล่าสุดที่พบปี 2020 และห้าง 正大广场 ปรับปรุงตั้งแต่ พ.ค. 2024 ยังไม่ยืนยันว่ายังเปิด",
+    check:{ hours:"จากหน้า 4travel ไม่ระบุวันที่", price:"ค่าเฉลี่ยใน Qunar ข้อมูลเก่า", queue:"เบอร์จาก Qunar อาจเปลี่ยนแล้ว", metro:"ไม่พบเวลาเดินจากสะพาน", at:"หมุดที่ตัวห้าง 正大广场 จาก OpenStreetMap", photo:"ไม่มีรูปร้าน" },
+    src:["https://travel.qunar.com/"] },
+};
+const MICHELIN_AWARD = { star:"★ 1 ดาว Michelin", bib:"🏅 Bib Gourmand", selected:"MICHELIN SELECTED" };
+const spotImg = f => `img/${f}.jpg`;
+for (const s of Object.values(SPOTS)) if (s.at) PLACES[s.zh] ??= { th: s.th, at: s.at };
+
 const OPEN_ITEMS = [
   { id:"hotel-late", label:"hotel not told about 01:30 arrival", thLabel:"ยังไม่ได้บอกโรงแรม", th:"บอกโรงแรมว่าจะถึงประมาณตีหนึ่ง", text:"Message the hotel before you fly. MU8612 lands at 00:15 on 11 Dec and the taxi gets you there around 01:30. The room is the night of 10 Dec, so ask them to keep it. A line you can send: 航班00:15到浦东T1，大约凌晨1:30到酒店，请保留房间。谢谢。" },
   { id:"alipay", label:"Alipay not set up", th:"ผูกบัตรใน Alipay และลง Amap ก่อนบิน", text:"Link a Visa or Mastercard in Alipay, and install Amap, before you fly. WeChat Pay is the backup. Bring some cash yuan for the airport taxi in case the card fails. Google, WhatsApp, Instagram and YouTube do not open in China." },
   { id:"arrival-card", label:"arrival card not filled in", th:"กรอกบัตรขาเข้าจีนก่อนลงเครื่อง", text:"Fill in China's arrival card before landing. A Thai ordinary passport enters visa-free for up to 30 days on a tourist stay." },
-  { id:"tower", label:"tower ticket not booked", thLabel:"ตั๋วหอ เป็นทางเลือก", th:"จองเซี่ยงไฮ้ทาวเวอร์วันอาทิตย์ ถ้าจะขึ้น", text:"Sunday's plan works without it: the Lujiazui riverside faces the Bund and is free. The observation deck is ¥180, real-name, and needs your passport. Sunset is 16:52, so a slot around 16:00 if you book. Last entry 21:30." },
+  { id:"tower", label:"tower ticket not booked", thLabel:"ตั๋วเซี่ยงไฮ้ทาวเวอร์", th:"ซื้อตั๋วเซี่ยงไฮ้ทาวเวอร์ วันอาทิตย์ 15:30", text:"Shanghai Tower is on Sunday's plan at 15:30. The deck on floors 118–119 is ¥180, real-name, so book with the passport you travel on: Trip.com, Klook, the WeChat account 上海之巅观光厅, or the counter on the day. Open 08:30–22:00, last entry 21:30." },
+  { id:"shops-check", label:"some shops not confirmed", thLabel:"เช็กร้านที่ยังไม่ยืนยัน", th:"เช็กใน Amap: เนื้อแกะ 云南南路, เปาซือฟู่, ข้าวแฮมเบิร์ก, ร้านเย็นลู่เจียจุ่ย", text:"Before you go, search Amap or Dianping for the shops the plan marks ยังไม่ยืนยัน: Long Time Ago at 云南南路180号 (may have closed, and no source shows an 11:00 lunch), a Bao Master and a ROU ROU RICE near Nanjing Road, and whether Xiao Nan Guo and Din Tai Fung in Lujiazui are still open." },
 ];
 
-// hours for the sights that have a gate. Yu Garden is closed on Monday 14 Dec, which is why it sits on Saturday.
 const PARKS = [
-  { en:"Yu Garden", th:"หยูหยวน", open:"09:00–16:30", last:"16:00", note:"¥30 ในเดือนธันวาคม · ปิดทุกวันจันทร์" },
+  { en:"Yu Garden", th:"หยูหยวน", open:"09:00–16:30", last:"16:00", note:"¥30 ในเดือนธันวาคม · ปิดทุกวันจันทร์ ศุกร์ 11 ธ.ค. เปิด" },
   { en:"The Bund", th:"เดอะบันด์", open:"ตลอดวัน", note:"ฟรี · ไฟตึกฝั่งผู่ตงติดช่วงพลบค่ำ" },
   { en:"Shanghai Tower", th:"เซี่ยงไฮ้ทาวเวอร์", open:"08:30–22:00", last:"21:30", note:"¥180 · จองชื่อจริง พกพาสปอร์ต" },
-  { en:"Jing'an Temple", th:"วัดจิ้งอัน", open:"เช้า–เย็น", note:"ซื้อตั๋วที่หน้าวัด" },
-  { en:"1000 Trees", th:"พันต้นไม้", open:"10:00–22:00", note:"ระเบียงด้านนอก · อาทิตย์เช้า ก่อนข้ามไปผู่ตง" },
+  { en:"Jing'an Temple", th:"วัดจิ้งอัน", open:"07:30–17:00", last:"16:30", note:"¥50 ซื้อที่หน้าวัด" },
+  { en:"1000 Trees", th:"พันต้นไม้", open:"10:00–22:00", note:"ลานด้านนอกเปิดตลอด ห้าง 10:00–22:00 · อาทิตย์เช้า" },
 ];
 const WEATHER = [
   { en:"Shanghai", th:"เซี่ยงไฮ้", temp:"3–12°C", rise:"06:43", set:"16:52" },
@@ -558,46 +964,76 @@ const WEATHER = [
 
 // alt = metres of the day's highest viewpoint. The city is about 4 m; Sunday's deck is 546 m. The nav uses this only as the shape of the day strip.
 const DAYS = [
-  { date:"2026-12-10", alt:4, altAt:"Suvarnabhumi", cover:"pudong", guide:true, title:"Bangkok → Shanghai", th:"กรุงเทพฯ → เซี่ยงไฮ้", sub:"Evening flight. You land after midnight, at Terminal 1", events:[
+  { date:"2026-12-10", alt:4, altAt:"Suvarnabhumi", cover:"pudong", guide:true, label:"Fly", title:"Bangkok → Shanghai", th:"กรุงเทพฯ → เซี่ยงไฮ้", sub:"Evening flight. You land after midnight, at Terminal 1", events:[
     { time:"Before flight", text:"Leave for Suvarnabhumi (สุวรรณภูมิ)", th:"ไปสุวรรณภูมิ", detail:"MU8612 departs 19:05. Shanghai Airlines operates it, so the gate screen may show their flight number beside MU8612." },
     { flight:0, map:"上海浦东国际机场1号航站楼", photo:"t1" },
   ]},
-  { date:"2026-12-11", alt:4, altAt:"the Bund", cover:"bund", guide:true, title:"Land, sleep, then the Bund", th:"ถึงตีหนึ่ง แล้วเดินเดอะบันด์", sub:"Metro is closed when you land. Sunset on the Bund is 16:52", needs:"hotel-late", events:[
-    { time:"00:15", text:"Land at Pudong (ผู่ตง) Terminal 1", th:"ถึงผู่ตง T1", detail:"Immigration and bags. Line 2 and the maglev have stopped. Follow the signs for the official taxi queue, 出租车, and ignore ride offers inside the terminal.", zh:"上海浦东国际机场1号航站楼", map:"上海浦东国际机场1号航站楼" },
-    { time:"~01:30", text:"Taxi to the hotel", th:"แท็กซี่ไปโรงแรม", detail:"About 45–70 min at this hour. Show the hotel card. The meter adds a night charge from 23:00 to 05:00. Pay in the Alipay taxi, or in cash if the card is not ready yet.", zh:HOTELS.lusso.zh, map:HOTELS.lusso.zh },
-    hotelEv("~02:00", "lusso"),
-    { time:"13:00", text:"Lunch on Tianjin Road, then Nanjing Road", th:"กลางวันที่ถนนเทียนจิน", detail:"Hotel breakfast is 07:00–10:00, so you will miss it. Tianjin Road is just south of Nanjing Road. Pick one shop. Lai Lai (ไหลไหล), 天津路506号, is the xiaolongbao queue: order 蟹粉小笼 and 蟹黄小笼. The lunch sitting ends at 14:00. Xie San Bao (เสียซันเป่า) at 天津路513号 is three minutes further along the same street: crab-oil noodles, 蟹黄面, if a bowl sounds better than dumplings. Then walk east on the pedestrian street.", zh:"莱莱小笼", map:"莱莱小笼", photo:"nanjing" },
-    { time:"14:40", text:"Liver noodles, or stay on Nanjing Road", th:"บะหมี่ตับ หรือเดินต่อหนานจิง", detail:"Only if you want a different bowl before sunset. The sign says 福和面馆, 虹口区峨眉路116号, north of the Bund. Line 10 from 南京东路 to 四川北路 is about 19 minutes, then 16 minutes on foot to the shop. Order 猪肝面. The walk south to the Bund, across Waibaidu Bridge, is another 26 minutes, so this only works if you leave Tianjin Road by 14:40. Skip it, and stay on Nanjing Road, if you would rather keep the walk.", zh:"福和面馆", map:"福和面馆" },
-    { time:"16:20", text:"The Bund (เดอะบันด์) for sunset", th:"เดอะบันด์ ช่วงพระอาทิตย์ตก", detail:"Amap puts the hotel 2 km from here, just under half an hour on foot. Sun sets 16:52. Stay for the lights on the Pudong towers. The promenade is free. Waibaidu Bridge (外白渡桥) is the way onto the Bund if you came from the liver-noodle shop.", map:"外滩", photo:"bundday" },
-    { time:"19:00", text:"Walk back along Nanjing Road", th:"เดินกลับตามถนนหนานจิง", detail:"The pedestrian street is the show on the way home. Shen Dacheng (沈大成) at 南京东路636号 is the old snack counter on that walk: 双酿团 and 条头糕. For a table, Haidilao (海底捞) is on the 5th floor of the No.1 Department Store, 南京东路830号. Order 番茄锅 if you do not want the spicy hotpot.", map:"南京路步行街", photo:"nanjingnight" },
+  { date:"2026-12-11", alt:4, altAt:"the Bund", cover:"yuyuan", guide:true, title:"Yu Garden, the bazaar, the Bund", th:"เมืองเก่า อาหารท้องถิ่น วิวริมแม่น้ำ", sub:"Yu Garden → Yuyuan Bazaar → the Bund · ตกดิน 16:52", needs:"hotel-late", events:[
+    { time:"00:15–02:00", text:"Pudong T1 → SK Lusso, check in", th:"เข้าเมืองและเช็กอิน", hotel:"lusso", zh:HOTELS.lusso.zh, map:HOTELS.lusso.zh,
+      detail:"ลงเครื่องที่ T1 ผ่าน ตม. รับกระเป๋า รถไฟใต้ดินปิดแล้ว ต่อคิวแท็กซี่ทางการ 出租车 ไม่รับรถที่มาเรียกในอาคาร แท็กซี่ราว 45–50 นาที ราว ¥215–225 ทั้งคัน (ประมาณจากอัตราทางการ กลางคืน 23:00–05:00 บวก 30%) ยื่นการ์ดโรงแรมให้คนขับ" },
+    { time:"08:30–09:15", spot:"lailai", how:"เดินจากโรงแรมไปถนนเทียนจิน ร้านอยู่ใต้ถนนหนานจิงตงลู่" },
+    { time:"09:45–10:45", spot:"yuyuan", how:"รถไฟใต้ดินสาย 10 南京东路 → 豫园 1 สถานี ราว ¥3 ออกทางออก 1 หรือ 4 · หรือเดินราว 20–25 นาที (ประมาณการ)" },
+    { time:"11:00–12:30", spot:"longtime", how:"เดินจากหยูหยวนไปทางตะวันตกที่ 云南南路 (ยังไม่ได้วัดเวลาใน Amap)" },
+    { time:"12:30–15:15", spot:"bazaar", how:"เดินกลับมาทางหยูหยวน ราว 15–20 นาที (ประมาณการ)" },
+    { time:"15:30–17:00", spot:"bund", how:"เดินขึ้นเหนือริมแม่น้ำราว 20–25 นาที หรือสาย 10 豫园 → 南京东路 1 สถานี ¥3 ออกทางออก 7 (ประมาณการ)" },
+    { time:"17:00–18:00", spot:"baomaster", offMap:true, how:"ขนมหลังเดินเดอะบันด์ ไม่ต้องกินทั้งสองร้านเป็นมื้อใหญ่ · สาขาบนทางกลับยังไม่ยืนยัน ปุ่ม Amap ด้านล่างค้น 鲍师傅 ใกล้ตัว" },
+    { time:"17:00–18:00", spot:"rourou", optional:true, how:"มื้อเย็นตัวเลือก ถ้ายังหิว" },
   ]},
-  { date:"2026-12-12", alt:4, altAt:"Yu Garden", cover:"yuyuan", guide:true, title:"Old city, then the French Concession", th:"เมืองเก่า แล้วเขตสัมปทานฝรั่งเศส", sub:"Yu Garden is closed on Monday, so this is the day. Sunset 16:52", events:[
-    { time:"08:20", text:"Metro Line 10 to Yu Garden (หยูหยวน)", th:"สาย 10 ไปหยูหยวน", detail:"Breakfast first: the hotel serves it from 07:00. Then an 11-minute walk to 南京东路. Line 10 toward 航中路, no change of train, to 豫园. From that station the gate is 12 minutes on foot. Amap's whole trip from the platform is 28 minutes, so leaving the hotel at 08:20 puts you at the gate around 09:00.", zh:"豫园", map:"豫园" },
-    { time:"09:00", text:"Yu Garden when it opens", th:"เข้าสวนหยูหยวน", detail:"09:00–16:30, last entry 16:00, ¥30 in December. The garden is the ticket. The bazaar lanes around it are free and much more crowded.", map:"豫园" },
-    { time:"11:00", text:"One snack in the old city", th:"ของว่างเมืองเก่า เลือกอย่างใดอย่างหนึ่ง", detail:"Pick one, so lunch is not a second basket of the same dumplings. Nanxiang (หนานเซียง), in the bazaar, is the soup-dumpling queue. Xian De Lai (เสียนเต๋อไหล) at 云南南路36号 is 1.6 km west, about 20 minutes on foot, and you walk back the same way to the metro. One dish: 排骨年糕, pork chop on rice cakes. Skip it if you would rather stay in the garden.", zh:"南翔馒头店", map:"南翔馒头店", photo:"bao" },
-    { time:"13:30", text:"Stay on Line 10 to the French Concession", th:"สาย 10 ต่อไปเขตกงเซสชั่น", detail:"From 豫园 stay on Line 10 toward 航中路 and get off at 上海图书馆. The ride is 16 minutes. Wukang Mansion is 13 minutes on foot from the station, about 1 km. Leave the garden at 13:30 and you are on the street around 14:10." },
-    { time:"14:30", text:"Wukang Road (อู่คังลู่) and Anfu Road (อันฝูลู่)", th:"ถนนอู่คังและอันฝู", detail:"Plane trees, the wedge-shaped Wukang Mansion on the corner, and cafés on Anfu Road one block north. This is the walk. Amap's walk from the mansion east to the restaurants on South Maoming Road is 2.9 km, about 40 minutes, so leave here by 15:20 if you want to sit down at 16:00. It gets dark at 16:52.", map:"武康大楼", photo:"mansion" },
-    { time:"16:00", text:"Huaihai Road: one meal, and a takeaway", th:"ถนนหวยไห่ เลือกหนึ่งมื้อ", detail:"Walk east and pick one sit-down. Wu You Xian (อู๋โหย่วเซียน), 茂名南路7号, is the Michelin crab xiaolongbao, open 09:00–20:00. Order the mixed set 感蟹贵客. They stop when that day's dumplings sell out, so don't leave it for after Tianzifang. Wei Xiang Zhai (เว่ยเซียงไจ่), 雁荡路14号, is sesame noodles until 21:00: 麻酱面 with 牛肉汤 or 辣肉面. Ding Te Le (ติงเท่อเล่อ), 淮海中路494号, is prawn congee if you only want a bowl. On this same stretch, Matcha Wang at 淮海中路550号 and Bao Master (เปาซือฟู่) at 淮海中路576号 are takeaway: a matcha, and 海苔小贝. The lamb-skewer shop is not here. It is back west, so take it instead of this meal if that is what you want for dinner.", zh:"屋有鲜", map:"屋有鲜" },
-    { time:"17:30", text:"Tianzifang (เถียนจื่อฟาง)", th:"เถียนจื่อฟาง", detail:"The lanes are the evening. From the Huaihai restaurants it is about 20 minutes south on foot. Xintiandi is back to the north afterwards, about 25 minutes on foot.", zh:"田子坊", map:"田子坊", photo:"tianzi" },
-    { time:"18:30", text:"Xintiandi (ซินเทียนตี้), then one dinner", th:"ซินเทียนตี้ แล้วเลือกมื้อเย็น", detail:"Restored shikumen streets, free to walk, livelier and dearer than Tianzifang. From the lanes, the walk north is about 25 minutes. Line 10 or 13 to 一大会址·新天地 is the other way. If you already sat down on Huaihai, Din Tai Fung (ติงไท่เฟิง) upstairs at 兴业路123弄 is the dinner that is actually here. Long Time Ago is not on this walk: 陕西南路141号 is west, back toward Wukang, and only reopens at 16:30. Lao Ji Shi (เหลาจี๋ซื่อ), 天平路41号, only if you never left that neighbourhood.", zh:"新天地", map:"新天地", photo:"xintiandi" },
+  { date:"2026-12-12", alt:4, altAt:"Wukang Road", cover:"mansion", guide:true, title:"Wukang Road, Huaihai Road, Xintiandi", th:"คาเฟ่ ย่านสวย มัทฉะ สุกี้ยากี้", sub:"Wukang Mansion → Anfu Road → Huaihai Road → Xintiandi", events:[
+    { time:"08:30–09:00", text:"A light breakfast near the hotel", th:"อาหารเช้าเบาๆ", detail:"อาหารเช้าเบาๆ ที่โรงแรม (เสิร์ฟ 07:00–10:00) หรือร้านเบเกอรี่ใกล้โรงแรม เก็บท้องไว้สำหรับเสี่ยวหลงเปาตอนเที่ยง" },
+    { time:"09:30–10:30", spot:"wukang", how:"เดิน 11 นาทีไป 南京东路站 → สาย 10 ไป 交通大学 6 สถานี ราว 20 นาที ราว ¥4 → ทางออก 7 เดินราว 5 นาที (ประมาณการ)" },
+    { time:"10:30–12:00", spot:"anfu", how:"เดินจากตึกอู่คังขึ้นเหนือตามถนนอู่คังถึงถนนอันฝู" },
+    { time:"12:00–13:00", spot:"wuyouxian", how:"จากปลายถนนอันฝูฝั่งตะวันออก 常熟路站 สาย 1 ไป 陕西南路 1 สถานี แล้วเดินตาม 茂名南路 ราว 15–20 นาทีรวมเดิน ราว ¥3 · หรือแท็กซี่ราว 10 นาที (ประมาณการ)" },
+    { time:"13:00–14:00", spot:"weixiangzhai", how:"เดินไปทางตะวันออกตามถนนหวยไห่จงถึง 雁荡路 (ยังไม่ได้วัดเวลาใน Amap)" },
+    { time:"14:00–15:00", spot:"matchawang", how:"เดินกลับขึ้นถนนหวยไห่จง ร้านอยู่ HAI550 ห่างไม่กี่ร้อยเมตร" },
+    { time:"15:00–15:45", spot:"butterful", how:"เดินลงใต้ไปซินเทียนตี้ (ยังไม่ได้วัดเวลาใน Amap)" },
+    { time:"15:45–16:30", spot:"xintiandi", how:"ร้านเบเกอรี่อยู่ในซินเทียนตี้แล้ว เดินต่อได้เลย" },
+    { time:"16:30–17:00", text:"Walk to Huaihai 755 and take a queue number", th:"เดินไปรับคิวร้านสุกี้", map:"淮海755", detail:"เดินจากซินเทียนตี้ไปทางตะวันตกตามถนนหวยไห่ราว 15–20 นาที (ประมาณการ) แล้วสแกน QR หน้าร้านรับบัตรคิว ถ้าแวะรับไว้ตอนบ่ายแล้วก็ไปตามคิว" },
+    { time:"17:00–18:30", spot:"newsukiyaki", how:"ห้าง 淮海755 ชั้น 3 · กลับโรงแรม: เดินไป 陕西南路站 สาย 10 ตรงไป 南京东路 ราว 25 นาทีรวมเดิน ราว ¥3–4 (ประมาณการ)" },
   ]},
-  { date:"2026-12-13", alt:546, altAt:"Shanghai Tower", cover:"lujiazui", guide:true, title:"1000 Trees, then the Pudong skyline", th:"พันต้นไม้ แล้วฝั่งผู่ตงตอนพระอาทิตย์ตก", sub:"The terraces need daylight. Sunset on the river is 16:52", events:[
-    { time:"09:00", text:"Line 10, then Line 13, to 1000 Trees", th:"สาย 10 ต่อสาย 13 ไปพันต้นไม้", detail:"Eleven minutes on foot to 南京东路. Amap's metro is Line 10 toward 航中路 to 一大会址·新天地, then Line 13 toward 金运路 to 江宁路. That ride is 40 minutes from 南京东路, and the change is inside the station. Exit 1 and walk north on 昌化路. The listing says about 500 m. Amap's walking engine instead sends you 1.9 km along the creek; ignore that loop. You are at the terraces around 10:00, when it opens.", zh:"天安千树", map:"天安千树" },
-    { time:"10:00", text:"1000 Trees (เทียนอันเชียนซู่)", th:"ระเบียงพันต้นไม้", detail:"The stacked outdoor terraces are the reason to come. Walk the stairs on the outside of the building, and the view from 昌化路桥 across the creek. The shops can wait. Leave at noon. Line 13 toward 张江路 is a 12-minute ride from 江宁路 to 南京西路, and getting from the terrace to the platform takes the rest. Lunch is 12:45.", zh:"天安千树", map:"天安千树" },
-    { time:"12:45", text:"Shengjian at Yang's (เสี่ยวหยาง), Wujiang Road", th:"เซิงเจียนที่เสี่ยวหยาง", detail:"Line 13 toward 张江路, 江宁路 to 南京西路, and tap out. Pan-fried buns, crisp on the bottom, soup inside. This branch of 小杨生煎 is on 吴江路, just off the station. It is the chain Thai reviews mean.", zh:"小杨生煎", map:"小杨生煎", photo:"shengjian" },
-    { time:"13:20", text:"Jing'an Temple (จิ้งอันซื่อ), if you still want it", th:"แวะวัดจิ้งอัน", detail:"The gold roof sits on the square above 静安寺, one Line 2 stop west of 南京西路. On foot from Wujiang Road it is about 20 minutes, 1.6 km. Ticket at the gate. A look is enough. The afternoon belongs to the river.", zh:"静安寺", map:"静安寺", photo:"jingan" },
-    { time:"14:00", text:"Line 2 east to Lujiazui (ลู่เจียจุ่ย)", th:"สาย 2 ข้ามแม่น้ำไปลู่เจียจุ่ย", detail:"Line 2 toward 浦东1号2号航站楼. From 南京东路, Amap times the ride to 陆家嘴 at 19 minutes. From Jing'an it is the same train, a few stops earlier. The river is 6 minutes on foot from the station.", zh:"东方明珠", map:"东方明珠" },
-    { time:"14:40", text:"The riverside, facing the Bund", th:"ทางเดินริมแม่น้ำ ฝั่งผู่ตง", detail:"Walk toward the river. The Oriental Pearl is the tower with the spheres; you do not need to go up it. The view back at the Bund is the point, and it is free.", map:"东方明珠", photo:"pearl" },
-    { time:"16:00", text:"Shanghai Tower (เซี่ยงไฮ้ทาวเวอร์), if you booked", th:"ขึ้นหอ ถ้าจองไว้", detail:"Observatory on floors 118–119, 546 m, ¥180, last entry 21:30. Bring the passport you booked with. If you have no ticket, stay on the riverside for sunset at 16:52 and the lights after.", zh:"上海中心大厦", map:"上海中心大厦", photo:"tower" },
-    { time:"18:30", text:"Line 2 home, dinner near the hotel", th:"สาย 2 กลับ กินข้าวใกล้ที่พัก", detail:"Line 2 toward 蟠祥路·国家会计学院, 陆家嘴 to 南京东路, about half an hour including the walks. Then 11 minutes on foot to the hotel. A ferry crosses the river near Dongchang Road if you would rather arrive at the Bund on the water.", map:"南京东路站" },
+  { date:"2026-12-13", alt:546, altAt:"Shanghai Tower", cover:"lujiazui", guide:true, title:"1000 Trees, Jing'an, then Lujiazui", th:"สถาปัตยกรรม ตึกระฟ้า บะหมี่มันปู", sub:"1000 Trees → Jing'an → Lujiazui · ตกดิน 16:52", events:[
+    { time:"09:00", text:"Leave the hotel for 1000 Trees", th:"ออกจากโรงแรม", map:HOTELS.lusso.zh, detail:"เดิน 11 นาทีไป 南京东路站 · ใน Amap เส้นทางคือสาย 10 (ไปทาง 航中路) ถึง 一大会址·新天地 แล้วเปลี่ยนสาย 13 (ไปทาง 金运路) ถึง 江宁路 ราว 40 นาทีจาก 南京东路 เปลี่ยนสายในสถานี ราว ¥4 (ค่าโดยสารประมาณการ)" },
+    { time:"10:00–11:30", spot:"trees", how:"江宁路站 ทางออก 1 เดินขึ้นเหนือตาม 昌化路 ราว 8–10 นาที" },
+    { time:"12:00–13:00", spot:"yuxingji", how:"สาย 13 (ไปทาง 张江路) 江宁路 → 南京西路 ราว 12 นาที แล้วเดินราว 10 นาทีไปถนนเวยไห่" },
+    { time:"12:00–13:00", spot:"huxilao", optional:true, how:"ร้านตัวเลือก ไม่ต้องแวะทั้งสองร้านถ้าอิ่ม อยู่ใกล้วัดจิ้งอัน 静安寺站 ทางออก 1 เดินราว 7 นาที" },
+    { time:"13:30–14:15", spot:"jingan", how:"จากถนนเวยไห่ไปทางตะวันตกถึง 静安寺 (ยังไม่ได้วัดเวลาใน Amap) · ดูจากด้านนอกได้ เข้าด้านในถ้าสนใจ" },
+    { time:"15:00–15:30", text:"Line 2 to Lujiazui", th:"เดินทางไปลู่เจียจุ่ย", map:"陆家嘴站", detail:"静安寺站 สาย 2 ตรงไป 陆家嘴 4 สถานี ราว 15 นาที ราว ¥4 (ประมาณการ) แล้วเดินในสถานีไปฝั่งสาย 14 ออกทางออก 8" },
+    { time:"15:30–16:30", spot:"tower", how:"陆家嘴站 ทางออก 8 หรือ 9A เดินราว 6–12 นาที" },
+    { time:"16:30–17:15", spot:"bridge", how:"เดินจากเซี่ยงไฮ้ทาวเวอร์ไปทางแยก 世纪大道 × 陆家嘴环路 ราว 10 นาที (ประมาณการ)" },
+    { time:"17:30–18:00", spots:["xiaonanguo", "dintaifung", "yongfu"], th:"มื้อเย็นลู่เจียจุ่ย เลือก 1 ร้าน", text:"Dinner in Lujiazui: pick one", how:"เกณฑ์: เดินจากสะพานสะดวก อาหารจีนน่าสนใจ ราคาเหมาะ ไม่รอนาน · กลับโรงแรม: สาย 2 陆家嘴 → 南京东路 ราว 30 นาทีรวมเดิน แล้วเดิน 11 นาที" },
   ]},
   { date:"2026-12-14", alt:4, altAt:"Pudong T2", cover:"nanjing", guide:true, title:"Shanghai → Bangkok", th:"เซี่ยงไฮ้ → กรุงเทพฯ", sub:"Check out by 12:00. The flight leaves Terminal 2 at 17:15", events:[
-    { time:"09:00", text:"Breakfast and bags", th:"กินเช้า เก็บกระเป๋า", detail:"Yu Garden is closed today. A last walk only works if you are back, checked out and in a taxi by 12:15." },
-    { time:"11:30", text:"Check out", th:"เช็กเอาต์", detail:"The desk wants you out before 12:00. The hotel can hold a bag for a few minutes if the taxi is late.", zh:HOTELS.lusso.zh, map:HOTELS.lusso.zh },
-    { time:"12:15", text:"Taxi to Pudong Terminal 2", th:"แท็กซี่ไปผู่ตง T2", detail:"Amap's fastest drive on a quiet night is 51 minutes and 48 km. Monday noon sits at the slow end of 50–70 min. Show 浦东机场2号航站楼. You landed at Terminal 1; this flight leaves from Terminal 2. Aim to be at the terminal by 14:15. Backup if you cannot get a taxi: Line 2 from 南京东路 to 浦东国际机场, about 80 min, so you would leave the hotel earlier.", zh:"上海浦东国际机场2号航站楼", map:"上海浦东国际机场2号航站楼", photo:"t2" },
+    { time:"09:00", text:"Breakfast near the hotel", th:"อาหารเช้าใกล้โรงแรม", detail:"หยูหยวนปิดวันจันทร์ วันนี้ไม่มีที่เที่ยว" },
+    { time:"10:00–11:30", text:"Pack", th:"เก็บกระเป๋า", detail:"เช็กพาสปอร์ต และของที่ซื้อเข้ากระเป๋าโหลด" },
+    { time:"11:30", text:"Check out", th:"เช็กเอาต์", detail:"เช็กเอาต์ก่อน 12:00 ฝากกระเป๋าที่โรงแรมได้ถ้าแท็กซี่มาช้า", zh:HOTELS.lusso.zh, map:HOTELS.lusso.zh },
+    { time:"12:15", text:"Taxi to Pudong Terminal 2", th:"แท็กซี่ไปผู่ตง T2", detail:"แท็กซี่ราว 50–70 นาที ราว ¥165–175 ทั้งคัน (ประมาณจากอัตราทางการ) ยื่น 浦东机场2号航站楼 ให้คนขับ ขามาลงที่ T1 ขากลับออกที่ T2 · สำรอง: สาย 2 จาก 南京东路 ไป 浦东国际机场 ราว 80 นาที", zh:"上海浦东国际机场2号航站楼", map:"上海浦东国际机场2号航站楼", photo:"t2" },
+    { time:"14:15", text:"At Terminal 2", th:"ถึงสนามบิน", detail:"เช็กอินการบินไทย ตรวจเวลาและเลขเที่ยวบินกับ e-ticket", map:"上海浦东国际机场2号航站楼" },
     { flight:1, map:"上海浦东国际机场2号航站楼" },
   ]},
 ];
+
+const COSTS = [
+  { cat:"food", day:1, label:"เสี่ยวหลงเปาไหลไหล 2 เข่งแบ่งกัน", cny:[40, 46], check:"ราคาร้านยังไม่ยืนยัน ใช้ ¥40–46 ต่อ 8 ลูกจากบทความ" },
+  { cat:"food", day:1, label:"เนื้อแกะเสียบไม้", cny:[99, 125], check:"สาขาอาจปิด ใช้ค่าเฉลี่ยต่อคนจาก Ctrip/city8" },
+  { cat:"food", day:1, label:"เปาซือฟู่ 海苔小贝 แบ่งกัน", cny:[15, 15], check:"ราคาปี 2019" },
+  { cat:"food", day:1, label:"ข้าวแฮมเบิร์ก (ตัวเลือก)", cny:[68, 98], optional:true },
+  { cat:"food", day:2, label:"อู๋โหย่วเซียน 感蟹贵客 + 蟹粉(肉)汤包 แบ่งกัน", cny:[92, 92] },
+  { cat:"food", day:2, label:"เว่ยเซียงไจ เซ็ต + บะหมี่งา แบ่งกัน", cny:[28, 41] },
+  { cat:"food", day:2, label:"Matcha Wang 小羊莉莉", cny:[34, 34] },
+  { cat:"food", day:2, label:"Butterful ขนมแบ่งกัน", cny:[26, 51] },
+  { cat:"food", day:2, label:"New Sukiyaki บุฟเฟต์", cny:[149, 167], check:"ยืนยันได้เฉพาะชุด ¥149" },
+  { cat:"food", day:3, label:"อวี้ซิงจี้ 招牌蟹黄面 แบ่งกัน", cny:[59, 118], check:"ราคาสาขาเดอะบันด์" },
+  { cat:"food", day:3, label:"บะหมี่ตรอกเก่า (ตัวเลือก)", cny:[42, 42], optional:true },
+  { cat:"food", day:3, label:"มื้อเย็นลู่เจียจุ่ย", cny:[130, 250], check:"ขึ้นกับร้านที่เลือก" },
+  { cat:"move", label:"แท็กซี่ T1 → โรงแรม หารสอง", cny:[108, 113], check:"ประมาณจากอัตราทางการ" },
+  { cat:"move", label:"รถไฟใต้ดิน 3 วัน ราว 7–9 เที่ยว เที่ยวละ ¥3–4", cny:[21, 34], check:"ประมาณจากอัตราใหม่ 1 ธ.ค. 2026" },
+  { cat:"move", label:"แท็กซี่โรงแรม → T2 หารสอง", cny:[83, 88], check:"ประมาณจากอัตราทางการ" },
+  { cat:"entry", label:"สวนหยูหยวน", cny:[30, 30] },
+  { cat:"entry", label:"วัดจิ้งอัน (ถ้าเข้าด้านใน)", cny:[0, 50] },
+  { cat:"entry", label:"เดอะบันด์ ตึกอู่คัง ซินเทียนตี้ หนึ่งพันต้นไม้ สะพานวงกลม", cny:[0, 0] },
+  { cat:"tower", label:"เซี่ยงไฮ้ทาวเวอร์ ชั้น 118–119", cny:[180, 180] },
+];
+const COST_CATS = { food:"อาหาร", move:"เดินทาง", entry:"ค่าเข้าชม", tower:"บัตร Shanghai Tower" };
 
 const GUIDE = [
   { id:"see", title:"Places", th:"ที่เที่ยว", groups:[
@@ -607,53 +1043,28 @@ const GUIDE = [
       { id:"waibaidu", name:"Waibaidu Bridge", zh:"外白渡桥", th:"สะพานไว่ไป่ตู้", at:[121.490228, 31.243338], photo:"1/14/Waibaidu_Bridge_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"The steel bridge at the north end of the Bund, over Suzhou Creek. A ten-minute walk from the main Bund photo spot.", tags:["Free", "North end of the Bund"] },
       { id:"peoples-square", name:"People's Square", zh:"人民广场", th:"จัตุรัสประชาชน", at:[121.473515, 31.23327], photo:"f/f1/Fountain_People%27s_Square_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"The open square between the hotel and Jing'an: park, pigeons, and the metro interchange for lines 1, 2 and 8. The museum building on the square is running one ticketed exhibition during this trip. The permanent galleries are at the East branch.", tags:["Free", "Line 1, 2 or 8", "Walk from the hotel"] },
     ]},
-    { title:"Old city, Saturday", items:[
-      { id:"yuyuan", name:"Yu Garden", zh:"豫园", addr:"黄浦区福佑路168号", th:"สวนหยูหยวน", at:[121.49296, 31.22858], photo:"7/72/Shanghai_-_Yu_Garden_-_0034.jpg", photoCredit:"Wikimedia Commons", note:"A Ming garden in the old city. Go at 09:00 on Saturday, before the tour groups. Closed Mondays, including 14 Dec. ¥30 in December, last entry 16:00. The bazaar outside is free and is not the garden.", tags:["¥30 in December", "09:00–16:30, last entry 16:00", "Closed Mondays", "Line 10, 豫园"] },
+    { title:"Old city, Friday", items:[
+      { id:"yuyuan", name:"Yu Garden", zh:"豫园", addr:"黄浦区福佑路168号", th:"สวนหยูหยวน", at:[121.49296, 31.22858], photo:"7/72/Shanghai_-_Yu_Garden_-_0034.jpg", photoCredit:"Wikimedia Commons", note:"A Ming garden in the old city. Friday 09:45 on the plan, before the tour groups. Closed Mondays, including 14 Dec. ¥30 in December, last entry 16:00. The bazaar outside is free and is not the garden.", tags:["¥30 in December", "09:00–16:30, last entry 16:00", "Closed Mondays", "Line 10, 豫园"] },
       { id:"chenghuang", name:"City God Temple bazaar", zh:"上海城隍庙", th:"เชิงหวงเมี่ยว", at:[121.492665, 31.225894], photo:"b/be/20090510_Shanghai_City_God_Temple_6514.jpg", photoCredit:"Wikimedia Commons", note:"The lanes and the temple beside the garden. Walk them after the garden. The temple itself is small; the point is the streets, the dumplings and the crowds.", tags:["Lanes free", "Beside Yu Garden"] },
     ]},
-    { title:"French Concession, Saturday afternoon", items:[
+    { title:"French Concession, Saturday", items:[
       { id:"wukang", name:"Wukang Road and Wukang Mansion", zh:"武康路 · 武康大楼", th:"อู่คังลู่ · ตึกอู่คัง", at:[121.43784, 31.20486], photo:"4/41/Wukang_Mansion_20251128.jpg", photoCredit:"Wikimedia Commons", note:"The plane-tree street and the wedge-shaped apartment building on the corner of Huaihai Road. Anfu Road, one block north, is cafés. Be here before sunset.", tags:["Free", "Line 10 to 上海图书馆, then walk", "Go while it is light"] },
-      { id:"tianzifang", name:"Tianzifang", zh:"田子坊", th:"เถียนจื่อฟาง", at:[121.468655, 31.208413], photo:"a/a4/Tianzifang_20140309_114717.jpg", photoCredit:"Wikimedia Commons", note:"Old lilong lanes turned into small shops and cafés. Better after dark than Wukang Road is. Xintiandi is the tidier, newer version a short walk north.", tags:["Free", "Evening", "Near Line 10, 一大会址·新天地"] },
-      { id:"xintiandi", name:"Xintiandi", zh:"新天地", th:"ซินเทียนตี้", at:[121.475235, 31.217389], photo:"c/c2/Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg", photoCredit:"Wikimedia Commons", note:"Saturday at 18:30, after Tianzifang. Walk north from the lanes, or take Line 10 or 13 to 一大会址·新天地. Restored shikumen streets, free to walk. Din Tai Fung is upstairs in the south block. The lamb-skewer shop is not on the way: it is west, on Shaanxi South Road.", tags:["Free to walk", "Saturday 18:30", "Line 10 or 13, 一大会址·新天地"] },
+      { id:"xintiandi", name:"Xintiandi", zh:"新天地", th:"ซินเทียนตี้", at:[121.475235, 31.217389], photo:"c/c2/Fountain_with_Sculptures_in_Xintiandi_Shanghai_20210329.jpg", photoCredit:"Wikimedia Commons", note:"Saturday 15:45, after the Huaihai Road cafés. Restored shikumen streets, free to walk. Butterful & Creamorous is inside, on Xingye Road. Line 10 or 13 to 一大会址·新天地, exit 6.", tags:["Free to walk", "Saturday 15:45", "Line 10 or 13, 一大会址·新天地"] },
     ]},
     { title:"Sunday, and if it rains", items:[
       { id:"trees", name:"1000 Trees", zh:"天安千树", addr:"普陀区莫干山路600号", th:"หนึ่งพันต้นไม้", at:[121.44503, 31.24995], photo:null, photoCredit:"", note:"Sunday morning, while the terraces are in daylight. The outside stairs, and the view from Changhua Road Bridge, are the visit. Opens 10:00. Leave the hotel at 09:00: Line 10 toward 航中路 to 一大会址·新天地, then Line 13 toward 金运路 to 江宁路. Exit 1, north on 昌化路, about 500 m. Leave at noon so Lujiazui still gets the sunset.", tags:["Free to walk the terraces", "10:00–22:00", "Sunday morning", "Line 13, 江宁路"] },
-      { id:"jingan", name:"Jing'an Temple", zh:"静安寺", th:"วัดจิ้งอัน", at:[121.445404, 31.223345], photo:"b/b8/Jing%27an_Temple_Shanghai_11.jpg", photoCredit:"Wikimedia Commons", note:"A gold-roofed temple on the square above the Line 2 station. On this trip it is a short look on the way from lunch to the river, not its own morning.", tags:["Ticket at the gate", "Sunday, after lunch", "Line 2, 静安寺"] },
+      { id:"jingan", name:"Jing'an Temple", zh:"静安寺", th:"วัดจิ้งอัน", at:[121.445404, 31.223345], photo:"b/b8/Jing%27an_Temple_Shanghai_11.jpg", photoCredit:"Wikimedia Commons", note:"A gold-roofed temple on the square above the Line 2 station. On this trip it is a short look on the way from lunch to the river, not its own morning.", tags:["¥50", "07:30–17:00", "Sunday 13:30", "Line 2, 静安寺, exit 1"] },
       { id:"pearl", name:"Lujiazui riverside and the Oriental Pearl", zh:"东方明珠 · 陆家嘴滨江", th:"หอไข่มุก · ริมแม่น้ำลู่เจียจุ่ย", at:[121.49971, 31.239947], photo:"1/1f/Oriental_Pearl_Tower_in_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"Cross on Line 2 to 陆家嘴 and walk to the river. The sphere tower is the landmark. The free promenade looking back at the Bund is the reason to come. You do not need a ticket for the Pearl.", tags:["Riverside free", "Line 2, 陆家嘴", "Sunset 16:52"] },
-      { id:"tower", name:"Shanghai Tower", zh:"上海中心大厦", addr:"浦东新区银城中路501号", th:"เซี่ยงไฮ้ทาวเวอร์", at:[121.505682, 31.233629], photo:"e/e0/Shanghai_-_Shanghai_Tower_-_0001.jpg", photoCredit:"Wikimedia Commons", note:"China's tallest building. The public deck is on floors 118–119 at 546 m. Book a real-name ticket and bring that passport. Skip it without losing the day: the riverside is the view from below.", tags:["¥180", "08:30–22:00, last entry 21:30", "Passport", "Optional"] },
+      { id:"tower", name:"Shanghai Tower", zh:"上海中心大厦", addr:"浦东新区银城中路501号", th:"เซี่ยงไฮ้ทาวเวอร์", at:[121.505682, 31.233629], photo:"e/e0/Shanghai_-_Shanghai_Tower_-_0001.jpg", photoCredit:"Wikimedia Commons", note:"China's tallest building. The public deck is on floors 118–119 at 546 m. Book a real-name ticket and bring that passport. Sunday 15:30 on the plan.", tags:["¥180", "08:30–22:00, last entry 21:30", "Passport", "Sunday 15:30"] },
       { id:"jade", name:"Jade Buddha Temple", zh:"玉佛禅寺", addr:"静安区安远路170号", th:"วัดหยกพุทธะ", at:[121.444399, 31.241827], photo:"0/0a/Shanghai_Jade_Buddha_Temple-20150517-RM-095254.jpg", photoCredit:"Wikimedia Commons", note:"A working temple with two jade Buddhas, north of Jing'an. Go only if you want a quieter temple after Jing'an. It is a detour, not on the timed plan.", tags:["Ticket at the gate", "Further north than Jing'an"] },
       { id:"museum-east", name:"Shanghai Museum East", zh:"上海博物馆东馆", addr:"浦东新区世纪大道1952号", th:"พิพิธภัณฑ์เซี่ยงไฮ้ สาขาตะวันออก", at:null, photo:null, photoCredit:"", note:"The rain plan. Permanent galleries are here, not at People's Square. 10:00–18:00, last entry 17:00, closed Tuesdays, so Sunday is open. Ordinary visits do not need a booking. It is a long metro ride east and would replace the Lujiazui afternoon.", tags:["Free for the permanent galleries", "10:00–18:00, closed Tuesdays", "Rain only"] },
     ]},
   ]},
-  { id:"eat", title:"Food", th:"ของกิน", groups:[
-    { title:"What to eat this week", items:[
-      { id:"nanxiang", name:"Nanxiang soup dumplings", zh:"南翔馒头店", th:"เสี่ยวหลงเปาหนานเซียง", at:[121.49235, 31.22601], photo:"b/bd/Xiaolongbao.jpg", photoCredit:"Wikimedia Commons", note:"The xiaolongbao shop in the Yu Garden bazaar. Saturday late morning, when you come out of the garden. Lift the dumpling, bite a hole, let the soup cool, then eat it.", tags:["In the Yu Garden bazaar", "Queue", "Saturday"] },
-      { id:"shengjian", name:"Yang's Dumpling", zh:"小杨生煎", addr:"吴江路，静安（อีกสาขา 黄河路288号）", th:"เซิงเจียนเสี่ยวหยาง", at:[121.459307, 31.229237], photo:"b/ba/Shengjian_Mantou_on_a_Pan.jpg", photoCredit:"Wikimedia Commons", note:"The shengjian chain in the Thai reviews. Sunday, the Wujiang Road branch is a few minutes from Jing'an Temple. Crisp bottom, soup inside. The Huanghe Road branch, 黄河路288号, is the other queue, a walk from the hotel past People's Square.", tags:["吴江路, Sunday lunch", "黄河路288号, near the hotel"], ask:{ zh:"生煎包", th:"เซิงเจียนเปา" } },
-      { id:"laojishi", name:"Lao Ji Shi", zh:"老吉士", addr:"徐汇区天平路41号", th:"เหลาจี๋ซื่อ", at:[121.437942, 31.20282], photo:"a/a8/Red_braised_pork_belly.jpg", photoCredit:"Wikimedia Commons", note:"Old Shanghainese, a short walk south of Wukang Mansion. Order red-braised pork (红烧肉) and a green vegetable. Eat here on Saturday if you would rather sit down before Tianzifang.", tags:["天平路41号", "Beside Wukang Road"], ask:{ zh:"红烧肉", th:"หงสาวโร่ว" } },
-    ]},
-    { title:"Shops Thai reviews queue for", items:[
-      { id:"lailai", name:"Lai Lai", zh:"莱莱小笼", addr:"黄浦区天津路506号", th:"ไหลไหลเสี่ยวหลง", at:[121.476204, 31.235657], photo:"b/bd/Xiaolongbao.jpg", photoCredit:"Wikimedia Commons", note:"Friday lunch, one of two shops on Tianjin Road. Bib Gourmand xiaolongbao. Order 蟹粉小笼 and 蟹黄小笼. The lunch sitting ends at 14:00, then the shop opens again at 15:00. Pay at the counter and share a table. Xie San Bao is three minutes further along the street, if you would rather have a bowl.", tags:["天津路506号", "Friday 13:00", "Pick this or Xie San Bao"], ask:{ zh:"蟹粉小笼、蟹黄小笼", th:"เสี่ยวหลงเปาไส้ปู และไข่ปู" } },
-      { id:"xiandelai", name:"Xian De Lai", zh:"鲜得来", addr:"黄浦区云南南路36号", th:"เสียนเต๋อไหล", at:[121.47886, 31.22722], photo:"f/f1/Xiandelai_Pork_chop_with_Nian_gao-20240106.jpg", photoCredit:"Wikimedia Commons", note:"Fried pork chop on chewy rice cakes. Saturday, 1.6 km west of Yu Garden, about 20 minutes on foot, and you walk back to the metro. One dish is the point: 排骨年糕.", tags:["云南南路36号", "Saturday, after the garden", "About ¥30"], ask:{ zh:"排骨年糕", th:"ซี่โครงกับเส้นข้าว" } },
-      { id:"shendacheng", name:"Shen Dacheng", zh:"沈大成", addr:"黄浦区南京东路636号", th:"เสิ่นต้าเฉิง", at:[121.4792, 31.2356], photo:"2/21/%E6%9D%A1%E5%A4%B4%E7%B3%95.jpg", photoCredit:"Wikimedia Commons", note:"The 1875 snack counter on the pedestrian street. Friday evening, on the walk back from the Bund. Buy 双酿团 and 条头糕 and eat them as you walk. It is a counter, not a table.", tags:["南京东路636号", "Friday walk back", "Takeaway"] },
-      { id:"haidilao", name:"Haidilao", zh:"海底捞", addr:"黄浦区南京东路830号第一百货5楼", th:"ไห่ตี่เหลา", at:[121.47924, 31.233637], photo:"6/6a/Hotpot_with_tomato_soup.jpg", photoCredit:"Wikimedia Commons", note:"The hotpot Thai trips default to, on the 5th floor of the No.1 Department Store at the west end of Nanjing Road. Friday dinner if you want a table instead of snacks on the street. There is usually a queue. Order 番茄锅 for a tomato broth.", tags:["南京东路830号", "Friday dinner", "Queue"], ask:{ zh:"番茄锅", th:"หม้อไฟซุปมะเขือเทศ" } },
-      { id:"dintaifung", name:"Din Tai Fung", zh:"鼎泰丰", addr:"黄浦区兴业路123弄新天地广场南里6号楼2楼", th:"ติงไท่เฟิง", at:[121.478711, 31.219152], photo:"b/bd/Xiaolongbao.jpg", photoCredit:"Wikimedia Commons", note:"The xiaolongbao house Thai people already know from Bangkok. The Xintiandi branch is on Saturday's evening walk, upstairs in the south block. Quieter and dearer than Nanxiang.", tags:["Xintiandi", "Saturday evening", "Upstairs"] },
-      { id:"dingtele", name:"Ding Te Le", zh:"鼎特乐粥面馆", addr:"黄浦区淮海中路494号", th:"ติงเท่อเล่อ", at:[121.474096, 31.219375], photo:null, photoCredit:"", note:"Prawn congee and noodles, the cheap Michelin shop on Huaihai Road. Saturday at 16:00, one of the sit-down choices between Wukang and Tianzifang. A bowl, not a long meal. Pick this or Wei Xiang Zhai or Wu You Xian, not all three.", tags:["淮海中路494号", "Saturday 16:00", "Congee"] },
-    ]},
-    { title:"Other meals, so nothing repeats", items:[
-      { id:"xiesanbao", name:"Xie San Bao", zh:"蟹叁宝", addr:"黄浦区天津路513号", th:"เสียซันเป่า", at:[121.478334, 31.235545], photo:null, photoCredit:"", note:"Crab-oil noodles on the same street as Lai Lai, three minutes further along. Friday lunch if you want 蟹黄面 instead of xiaolongbao.", tags:["天津路513号", "Friday lunch", "Instead of Lai Lai"], ask:{ zh:"蟹黄面", th:"บะหมี่มันปู" } },
-      { id:"fuhe", name:"Fuhe noodles", zh:"福和面馆", addr:"虹口区峨眉路116号", th:"ฝูเหอเมี่ยนกวน", at:[121.49133, 31.249617], photo:null, photoCredit:"", note:"The liver-noodle shop north of the Bund. The characters on the sign are 福和, at 峨眉路116号. Friday after lunch, only if you want a different bowl before sunset: Line 10 from 南京东路 to 四川北路 is about 19 minutes, then 16 minutes on foot. Order 猪肝面, then 26 minutes south across Waibaidu onto the Bund. Leave Tianjin Road by 14:40 or skip it. Skip it to stay on Nanjing Road.", tags:["峨眉路116号", "Friday, before the Bund"], ask:{ zh:"猪肝面", th:"บะหมี่ตับ" } },
-      { id:"wuyouxian", name:"Wu You Xian", zh:"屋有鲜", addr:"黄浦区茂名南路7号1-103室", th:"อู๋โหย่วเซียน", at:[121.461886, 31.215822], photo:null, photoCredit:"", note:"One Michelin star for crab xiaolongbao, on South Maoming Road a short walk south of Huaihai. Saturday at 16:00, after Wukang, and before Tianzifang. Order the mixed set 感蟹贵客 so one sitting covers several crab fillings. Open 09:00–20:00, and they stop earlier if that day's dumplings sell out.", tags:["茂名南路7号", "Saturday 16:00", "09:00–20:00"], ask:{ zh:"感蟹贵客", th:"ชุดเสี่ยวหลงเปาปูรวม" } },
-      { id:"weixiangzhai", name:"Wei Xiang Zhai", zh:"味香斋", addr:"黄浦区雁荡路14号", th:"เว่ยเซียงไจ่", at:[121.469959, 31.220349], photo:null, photoCredit:"", note:"Sesame noodles in a tiny shop off Huaihai, in the Michelin Guide. Saturday at 16:00 if you would rather have a bowl than sit down for crab dumplings. Order 麻酱面. Add 牛肉汤 or 辣肉面. Open 06:30–21:00. Counter service, and there is usually a line.", tags:["雁荡路14号", "Saturday 16:00", "Until 21:00"], ask:{ zh:"麻酱面", th:"บะหมี่ซอสงา" } },
-      { id:"longtime", name:"Long Time Ago", zh:"很久以前羊肉串", addr:"黄浦区陕西南路141号3楼", th:"เหิ่นจิ่วอีเฉียน", at:[121.459781, 31.215735], photo:null, photoCredit:"", note:"Lamb skewers on the 3rd floor opposite iAPM. This is west of Huaihai's restaurant row, back toward Wukang, not inside Xintiandi. Closed mid-afternoon and open again at 16:30, so it replaces the 16:00 Huaihai meal rather than following Tianzifang. Order 羊肉串, 烤鸡翅 and 烤馒头, plus whatever grilled vegetable they have.", tags:["陕西南路141号", "Instead of the 16:00 meal", "From 16:30"], ask:{ zh:"羊肉串、烤鸡翅、烤馒头", th:"เนื้อแกะเสียบไม้ ปีกไก่ หมั่นโถวปิ้ง" } },
-      { id:"matchawang", name:"Matcha Wang", zh:"Matcha Wang", addr:"黄浦区淮海中路550号HAI550一层", th:"มัทฉะวัง", at:[121.468415, 31.220928], photo:null, photoCredit:"", note:"The matcha shop on Huaihai, Saturday while you are walking from Wukang toward Tianzifang. Takeaway. It queues. 10:00–22:00. Not a meal: drink it with the pastry from next door.", tags:["淮海中路550号", "Saturday, takeaway", "10:00–22:00"] },
-      { id:"baomaster", name:"Bao Master", zh:"鲍师傅糕点", addr:"黄浦区淮海中路576号", th:"เปาซือฟู่", at:[121.468, 31.2208], photo:null, photoCredit:"", note:"The pastry shop a few doors from Matcha Wang. Buy 海苔小贝, the small soft cake wrapped in seaweed and pork floss with cream inside, and eat it as you walk. Takeaway. About 09:00–22:30.", tags:["淮海中路576号", "Saturday, takeaway"], ask:{ zh:"海苔小贝", th:"เค้กสาหร่ายหมูหยอง" } },
-    ]},
-  ]},
+  { id:"eat", title:"Food", th:"ของกิน", groups:planFood() },
   { id:"shop", title:"Shopping", th:"ช้อปปิ้ง", groups:[
     { title:"Where", items:[
       { id:"nanjing-shops", name:"Nanjing Road", zh:"南京路步行街", th:"ถนนหนานจิง", at:[121.47982, 31.235741], photo:"a/a5/20090705_Shanghai_Nanjing_Road_0602.jpg", photoCredit:"Wikimedia Commons", note:"The easy shops: malls, silk, tea, snacks. Prices are marked. Tax refund from ¥200 in one store on the same day, if you ask for the form.", tags:["Walk from the hotel", "Tax refund from ¥200"] },
-      { id:"tianzi-shops", name:"Tianzifang shops", zh:"田子坊", th:"เถียนจื่อฟาง", at:[121.468655, 31.208413], photo:"a/a4/Tianzifang_20140309_114717.jpg", photoCredit:"Wikimedia Commons", note:"Smaller things than Nanjing Road: prints, tea, clothes. The lanes just outside the marked area are cheaper than the shops on the main alley.", tags:["Saturday evening"] },
-      { id:"bazaar", name:"Yu Garden bazaar", zh:"豫园商城", th:"ตลาดหยูหยวน", at:[121.492449, 31.226944], photo:"5/51/Yuyuan_Tourist_Mart_gate%2C_Lishui_Road%2C_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"Tourist prices, and bargaining is normal in the small stalls. Fine for a snack and a look. Skip it for anything expensive.", tags:["Bargain", "Saturday"] },
+      { id:"bazaar", name:"Yu Garden bazaar", zh:"豫园商城", th:"ตลาดหยูหยวน", at:[121.492449, 31.226944], photo:"5/51/Yuyuan_Tourist_Mart_gate%2C_Lishui_Road%2C_Shanghai.jpg", photoCredit:"Wikimedia Commons", note:"Tourist prices, and bargaining is normal in the small stalls. Fine for a snack and a look. Skip it for anything expensive.", tags:["Bargain", "Friday 12:30"] },
     ]},
     { title:"What to bring home", items:[
       { id:"silk", name:"Silk scarf", zh:"丝绸围巾", th:"ผ้าพันคอไหม", at:null, photo:null, photoCredit:"", note:"A Shanghai silk scarf, from a shop on Nanjing Road with a price tag. Avoid the unpriced stalls at the bazaar.", tags:["Nanjing Road"], ask:{ zh:"丝绸围巾", th:"ซือโฉวเว่ยจิน" } },
@@ -727,8 +1138,20 @@ const GUIDE = [
     { title:"Emergency numbers", text:"Police 110, ambulance 120, fire 119, traffic accident 122. Royal Thai Consulate-General in Shanghai: +86 21 5260 9899; 24-hour line for Thai nationals +86 185 1626 8776." },
   ]},
 ];
+function planFood() {
+  return DAYS.map(d => {
+    const ids = [...new Set(d.events.flatMap(ev => ev.spots ?? (ev.spot ? [ev.spot] : [])))].filter(id => SPOTS[id].kind === "eat");
+    return { title:`Day ${DAYS.indexOf(d)} · ${d.th}`, items: ids.map(id => {
+      const sp = SPOTS[id];
+      return { id, name:sp.en, zh:sp.zh, th:sp.th, addr:sp.addr.zh, at:sp.at, img:sp.photos[0] && spotImg(sp.photos[0].f), photoCredit:sp.photos[0]?.by ?? "",
+        note:[sp.alert, sp.note].filter(Boolean).join(" ") || sp.queue || "", tags:[sp.michelin && MICHELIN_AWARD[sp.michelin.award], sp.price, sp.hours].filter(Boolean),
+        ask: sp.menu[0] && { zh: sp.menu[0].zh, th: sp.menu[0].th } };
+    }) };
+  }).filter(g => g.items.length);
+}
 const guideItems = () => GUIDE.flatMap(s => s.groups ?? []).flatMap(g => g.items ?? []);
-const PHOTO_URLS = [...new Set([...Object.keys(IMAGES).map(imgUrl), ...guideItems().filter(i => i.photo).map(i => thumbUrl(i.photo))])];
+const PHOTO_URLS = [...new Set([...Object.keys(IMAGES).map(imgUrl), ...guideItems().filter(i => i.photo).map(i => thumbUrl(i.photo)),
+  ...Object.values(SPOTS).flatMap(sp => sp.photos).map(p => new URL(spotImg(p.f), location.href).href)])];
 
 const MAX_ALT = 546;
 const WEEKDAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -763,7 +1186,7 @@ const Rate = (() => {
   // ≈ is a guide, so it rounds: to the baht under ฿100, to ฿10 under ฿1,000, then to ฿100
   const round = v => { const step = v < 100 ? 1 : v < 1000 ? 10 : 100; return Math.round(v / step) * step; };
   const baht = cny => round(cny * current().thbPerCny).toLocaleString("en");
-  const approx = range => `≈ ฿${range.map(baht).join("–")}`;
+  const approx = range => `≈ ฿${[...new Set(range.map(baht))].join("–")}`;
   const num = s => Number(s.replace(/,/g, ""));
   // every ¥ amount or range in already-escaped text gets its baht after it
   const annotate = html => html.replace(/¥\s?(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s?[–-]\s?(\d+(?:,\d{3})*(?:\.\d+)?))?/g, (m, lo, hi) => {
@@ -816,7 +1239,13 @@ const Saved = {
 };
 const flightAt = i => FLIGHTS[i];
 const flightSummary = f => ({ time:f.depart, text:`${f.no} ${f.from.code} → ${f.to.code}`, detail:`Arrives ${f.arrive} · ${f.dur}${f.note ? ` · ${f.note}` : ""}` });
-const resolveEvent = base => base.flight === undefined ? base : { ...base, ...flightSummary(flightAt(base.flight)) };
+const resolveEvent = base => {
+  if (base.flight !== undefined) return { ...base, ...flightSummary(flightAt(base.flight)) };
+  const s = SPOTS[base.spot];
+  return s ? { text:`${s.en} (${s.th})`, th:s.th, map:s.zh, ...base } : base;
+};
+const evPlace = ev => ev.spot ? spotPlace(SPOTS[ev.spot]) : PLACES[ev.map] ?? null;
+const dayName = i => DAYS[i].label ?? `Day ${i}`;
 const eventsOf = i => DAYS[i].events.map(resolveEvent);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1094,26 +1523,200 @@ function zhRow(zh, card) {
   return copyRow(b, "Copy Chinese name", zh);
 }
 
-function eventBody(ev) {
+function eventBody(ev, prev) {
   const head = el("div", "ev-head", `<span class="time">${esc(ev.time)}</span>`);
   if (ev.map) {
     const tools = el("div", "ev-tools");
-    tools.append(mapLink(ev.map, PLACES[ev.map]));
+    tools.append(mapLink(ev.map, ev.offMap ? null : PLACES[ev.map]));
     head.append(tools);
   }
   const txt = el("div", "txt");
-  txt.append(head, el("div", "t", `${ev.hotel ? ICONS.hotel : ""}${withReadings(ev.text)}`));
+  txt.append(head, el("div", "t", `${ev.hotel ? ICONS.hotel : ""}${withReadings(ev.text)}${ev.optional ? ' <span class="chip opt">ตัวเลือก</span>' : ""}`));
   if (ev.photo && IMAGES[ev.photo]) txt.append(photo(imgUrl(ev.photo), "ev-photo"));
+  if (ev.how) txt.append(el("div", "detail how", `<b>วิธีไป</b> ${Rate.annotate(esc(ev.how))}`));
   if (ev.detail) txt.append(el("div", "detail", Rate.annotate(esc(ev.detail))));
+  for (const id of ev.spots ?? (ev.spot ? [ev.spot] : [])) txt.append(spotCard(SPOTS[id], prev, ev));
   if (ev.ref) txt.append(copyRow(el("span", "ref", `Booking no. <b>${esc(ev.ref)}</b>`), "Copy booking number", ev.ref));
   if (ev.zh) txt.append(zhRow(ev.zh, placeCard({ zh: ev.zh, thai: PLACES[ev.map]?.th, addr: HOTELS[ev.hotel]?.addr })));
   return txt;
 }
 
-function renderEvent(ev) {
+const spotPlace = s => s.at ? { at: s.at, th: s.th } : null;
+const hostOf = url => new URL(url).hostname.replace(/^(www|m|gs|you|us)\./, "");
+function navUrl(from, to) {
+  if (!to.at) return amapUrl(to.zh, null);
+  const pt = p => `${p.at.join(",")},${encodeURIComponent(p.th)}`;
+  return `https://uri.amap.com/navigation?${from?.at ? `from=${pt(from)}&` : ""}to=${pt(to)}&mode=bus&policy=1&src=shanghai-trip&coordinate=gaode&callnative=1`;
+}
+function michelinBadge(m) {
+  const a = el("a", `mich mich-${m.award}`, esc(MICHELIN_AWARD[m.award]));
+  Object.assign(a, { href: m.url, target: "_blank", rel: "noopener" });
+  a.title = "หน้าร้านนี้ใน MICHELIN Guide";
+  return a;
+}
+function photoStrip(s) {
+  const strip = el("div", "sp-photos");
+  for (const p of s.photos) {
+    const b = el("button", "sp-ph");
+    b.type = "button";
+    b.setAttribute("aria-label", `ดูรูป ${p.cap} เต็มจอ`);
+    b.append(photo(spotImg(p.f), ""), el("span", "", `${esc(p.cap)} · ${esc(p.by)}`));
+    b.onclick = () => { const i = photo(spotImg(p.f), ""); i.loading = "eager"; showViewer(i, p.cap, 720); };
+    strip.append(b);
+  }
+  return strip;
+}
+function factRow(label, value, why) {
+  const row = el("div", `wx-row sp-row${value == null ? " unknown" : ""}`, `<dt>${label}</dt><dd>${value == null ? "ยังไม่ยืนยัน" : Rate.annotate(esc(value))}</dd>`);
+  if (why) row.append(el("p", "sp-why", esc(why)));
+  return row;
+}
+function menuList(s) {
+  const box = el("div", "sp-menu");
+  for (const m of s.menu) {
+    const zh = el("button", "sp-zh", esc(m.zh));
+    zh.type = "button";
+    zh.lang = "zh-CN";
+    zh.setAttribute("aria-label", `Show ${m.zh} large`);
+    zh.onclick = () => showCard({ entries: [{ zh: m.zh, thai: m.th }], caption: "Show this in the shop" });
+    const row = el("div", "sp-dish");
+    row.append(zh, el("span", "sp-dish-th", esc(m.th)), el("span", "sp-dish-p", m.price ? Rate.annotate(esc(m.price)) : ""));
+    box.append(row);
+  }
+  return box;
+}
+function spotCard(s, prev, ev) {
+  const card = el("section", `sp sp-${s.kind}${ev.optional ? " optional" : ""}`);
+  if (ev.spots) card.append(el("div", "sp-name", `<b>${esc(s.en)}</b><span class="th">${esc(s.th)}</span>`));
+  if (s.michelin) card.append(el("div", "sp-badges"));
+  card.querySelector(".sp-badges")?.append(michelinBadge(s.michelin));
+  if (s.photos.length) card.append(photoStrip(s));
+  if (s.alert) card.append(el("p", "wx-note", esc(s.alert)));
+  card.append(zhRow(s.zh, placeCard({ zh: s.zh, thai: s.th, addr: s.addr.zh })));
+  const c = s.check ?? {};
+  const facts = el("dl", "sp-facts");
+  if (s.kind === "eat") facts.append(factRow("เวลาเปิด", s.hours, c.hours), factRow("ราคา", s.price, c.price), factRow("คิว / จอง", s.queue, c.queue));
+  else facts.append(factRow("ค่าเข้า", s.fee, c.fee), factRow("เวลาเปิด", s.hours, c.hours));
+  facts.append(factRow("สถานี", s.metro, c.metro));
+  card.append(facts);
+  const more = el("details", "sp-more");
+  more.append(el("summary", "", s.kind === "eat" ? `เมนู ${s.menu.length} อย่าง · ที่อยู่ · แหล่งข้อมูล` : "ที่อยู่ · แหล่งข้อมูล"));
+  if (s.kind === "eat") more.append(menuList(s));
+  if (c.menu) more.append(el("p", "sp-why", esc(c.menu)));
+  if (s.liver) more.append(el("p", "sp-liver", `บะหมี่ตับที่มีในเมนูจริงของเครือนี้ <span lang="zh-CN">${esc(s.liver.zh)}</span> ${esc(s.liver.th)} · ${esc(s.liver.where)}`), el("p", "sp-why", esc(c.liver)));
+  const addr = el("dl", "sp-facts");
+  addr.append(factRow("Address", s.addr.en, c.addr), factRow("พิกัด", s.at ? `${s.approx ? "ตำแหน่งโดยประมาณ " : ""}${s.at[1].toFixed(5)}, ${s.at[0].toFixed(5)} (GCJ-02)` : null, c.at));
+  if (c.photo) addr.append(factRow("รูป", "มีบางส่วน", c.photo));
+  if (c.entrance) addr.append(factRow("ทางเข้า", null, c.entrance));
+  more.append(addr, zhRow(s.addr.zh, placeCard({ zh: s.addr.zh, thai: s.th })));
+  if (s.note) more.append(el("p", "gd-note", esc(s.note)));
+  more.append(el("p", "sp-src", `แหล่ง: ${s.src.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(hostOf(u))}</a>`).join(" · ")}`));
+  card.append(more);
+  const tools = el("div", "sp-tools");
+  const near = ev.offMap;
+  const go = iconButton("a", ICONS.pin, `${near ? "Search nearby for" : "Navigate to"} ${s.en} in Amap`, near ? "Find nearby" : prev ? "Go from last stop" : "Open in Amap");
+  Object.assign(go, { href: near ? amapUrl(s.zh, null) : navUrl(prev, s), target: "_blank", rel: "noopener" });
+  tools.append(go);
+  card.append(tools);
+  return card;
+}
+
+const RIVER = [[121.488, 31.202], [121.499, 31.210], [121.503, 31.218], [121.501, 31.225], [121.4955, 31.230], [121.4937, 31.2334], [121.4935, 31.237], [121.4945, 31.2399], [121.4925, 31.244], [121.499, 31.247], [121.510, 31.251], [121.525, 31.253]];
+const AIRPORT = [121.80606, 31.150347];
+function dayStops(d) {
+  const evs = d.events.map(resolveEvent);
+  const main = [], extra = [], nopin = [];
+  for (const ev of evs) for (const id of ev.spots ?? (ev.spot ? [ev.spot] : [])) {
+    const s = SPOTS[id];
+    const kind = ev.optional || ev.spots ? extra : main;
+    (s.at && !ev.offMap ? kind : nopin).push({ id, s, optional: kind === extra });
+  }
+  return { main, extra, nopin, airport: evs.some(e => /机场/.test(e.map ?? "")) };
+}
+const PIN_GAP = 19;
+function spreadPins(dots, gap, W, H) {
+  for (let pass = 0; pass < 40; pass++) for (const a of dots) for (const b of dots) {
+    if (a === b) continue;
+    const dx = b[0] - a[0], dy = b[1] - a[1], dist = Math.hypot(dx, dy) || .1;
+    if (dist >= gap) continue;
+    const push = (gap - dist) / 2, ux = dx / dist || 1, uy = dy / dist;
+    a[0] -= ux * push; a[1] -= uy * push; b[0] += ux * push; b[1] += uy * push;
+  }
+  for (const d of dots) { d[0] = +Math.min(W - 10, Math.max(10, d[0])).toFixed(1); d[1] = +Math.min(H - 10, Math.max(10, d[1])).toFixed(1); }
+}
+function dayMap(d) {
+  if (d.label) return null;
+  const { main, extra, nopin, airport } = dayStops(d);
+  if (!main.length && !extra.length && !airport) return null;
+  const hotel = PLACES[HOTELS.lusso.zh];
+  const airportIsDestination = airport && !main.length;
+  const pts = [hotel.at, ...main.map(m => m.s.at), ...extra.map(m => m.s.at), ...(airportIsDestination ? [AIRPORT] : [])];
+  const lngs = pts.map(p => p[0]), lats = pts.map(p => p[1]);
+  const kx = Math.cos(31.23 * Math.PI / 180), pad = Math.max(.004, (Math.max(...lngs) - Math.min(...lngs)) * .06);
+  const [x0, x1, y0, y1] = [Math.min(...lngs) - pad, Math.max(...lngs) + pad, Math.min(...lats) - pad, Math.max(...lats) + pad];
+  const W = 340, H = Math.round(Math.min(300, Math.max(200, W * (y1 - y0) / ((x1 - x0) * kx))));
+  const span = Math.max((x1 - x0) * kx / W, (y1 - y0) / H);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const P = ([lng, lat]) => [+(W / 2 + (lng - cx) * kx / span).toFixed(1), +(H / 2 - (lat - cy) / span).toFixed(1)];
+  const at = new Map([hotel, ...main.map(m => m.s), ...extra.map(m => m.s)].map(o => [o, P(o.at)]));
+  spreadPins([...at.values()], PIN_GAP, W, H);
+  const Q = o => at.get(o);
+  const out = [];
+  out.push(`<path class="dm-river" d="M${RIVER.map(P).join("L")}"/>`);
+  const route = airportIsDestination ? [Q(hotel), P(AIRPORT)] : [hotel, ...main.map(m => m.s), hotel].map(Q);
+  out.push(`<path class="dm-route" d="M${route.join("L")}"/>`);
+  for (const m of extra) { const [x, y] = Q(m.s); out.push(`<circle class="dm-opt" cx="${x}" cy="${y}" r="7"/><text class="dm-optl" x="${x}" y="${y + 3.5}">${String.fromCharCode(65 + extra.indexOf(m))}</text>`); }
+  const [hx, hy] = Q(hotel);
+  out.push(`<rect class="dm-hotel" x="${hx - 8}" y="${hy - 8}" width="16" height="16" rx="4"/><text class="dm-hotell" x="${hx}" y="${hy + 4}">H</text>`);
+  main.forEach((m, k) => { const [x, y] = Q(m.s); out.push(`<circle class="dm-pin" cx="${x}" cy="${y}" r="9"/><text class="dm-num" x="${x}" y="${y + 4}">${k + 1}</text>`); });
+  if (airportIsDestination) {
+    const [ax, ay] = P(AIRPORT);
+    out.push(`<circle class="dm-pin" cx="${ax}" cy="${ay}" r="10"/><path class="dm-plane" d="M${ax - 5},${ay}h10m-4,-4l4,4l-4,4"/>`);
+  } else if (airport) {
+    const [ax, ay] = P(AIRPORT), ex = Math.min(ax, W - 12), ey = Math.max(14, Math.min(ay, H - 14));
+    out.push(`<path class="dm-air" d="M${ex - 16},${ey}h14m-5,-5l5,5l-5,5"/><text class="dm-airl" x="${ex - 20}" y="${ey - 8}">สนามบินผู่ตง ~45 กม.</text>`);
+  }
+  out.push(`<text class="dm-riverl" x="6" y="${H - 6}">เส้นสีฟ้า = แม่น้ำหวงผู่ (โดยประมาณ)</text>`);
+  const fig = el("figure", "dmap");
+  fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of the day's stops in order">${out.join("")}</svg>`;
+  const key = el("ol", "dm-key");
+  key.append(el("li", "dm-k-h", "<i>H</i>โรงแรม SK Lusso"));
+  if (airport) key.append(el("li", "", `<i>→</i>${airportIsDestination ? "สนามบินผู่ตง T2" : "สนามบินผู่ตง T1 (ลูกศรชี้ทาง)"}`));
+  main.forEach((m, k) => key.append(el("li", "", `<i>${k + 1}</i>${esc(m.s.th)}`)));
+  extra.forEach((m, k) => key.append(el("li", "dm-k-opt", `<i>${String.fromCharCode(65 + k)}</i>${esc(m.s.th)}`)));
+  fig.append(key);
+  if (extra.length) fig.append(el("p", "dm-note", "วงประสีทอง = ร้านตัวเลือก ไม่อยู่ในเส้นทางหลัก"));
+  if (nopin.length) fig.append(el("p", "sp-why", `ไม่ได้ปักบนแผนที่ เพราะสาขาหรือพิกัดยังไม่ยืนยัน: ${nopin.map(m => esc(m.s.th)).join(" · ")} (ปุ่ม Amap ในการ์ดค้นชื่อร้านแทน)`));
+  return fig;
+}
+
+function renderCosts() {
+  const root = document.getElementById("costs");
+  const sum = rows => rows.filter(r => !r.optional).reduce((a, r) => [a[0] + r.cny[0], a[1] + r.cny[1]], [0, 0]);
+  const yuan = ([lo, hi]) => lo === hi ? `¥${num(lo)}` : `¥${num(lo)}–${num(hi)}`;
+  const total = sum(COSTS);
+  const head = el("div", "card cost-total", `<p class="cost-k">รวมโดยประมาณต่อคน (2 คน มื้อชิมหารสอง)</p><b>${Rate.annotate(yuan(total))}</b><p class="cost-rate">ไม่รวมตัวเลือกและของฝาก · <span class="rate-label"></span></p>`);
+  const blocks = Object.entries(COST_CATS).map(([cat, title]) => {
+    const rows = COSTS.filter(r => r.cat === cat);
+    const card = el("section", "card cost-cat", `<header><h3>${esc(title)}</h3><b>${Rate.annotate(yuan(sum(rows)))}</b></header>`);
+    const dl = el("dl", "");
+    for (const r of rows) {
+      const row = el("div", `wx-row${r.optional ? " cost-optional" : ""}`, `<dt>${r.day ? `วัน ${r.day} · ` : ""}${esc(r.label)}</dt><dd>${Rate.annotate(yuan(r.cny))}</dd>`);
+      if (r.check) row.append(el("p", "sp-why", esc(r.check)));
+      dl.append(row);
+    }
+    card.append(dl);
+    return card;
+  });
+  root.replaceChildren(head, ...blocks);
+  Rate.paint();
+}
+
+function renderEvent(ev, prev) {
   const li = el("li", "ev");
   li.dataset.time = ev.time;
-  li.append(el("div", "line", "<i></i>"), eventBody(ev));
+  li.append(el("div", "line", "<i></i>"), eventBody(ev, prev));
+  if (ev.optional) li.classList.add("optional");
   return li;
 }
 
@@ -1179,7 +1782,7 @@ function renderDays() {
     sec.id = id;
     const cover = el("div", "cover");
     cover.append(photo(imgUrl(d.cover), ""));
-    cover.append(el("div", "", `<span class="dlabel">Day ${i + 1} · ${dateLabel(d.date)}</span><h2>${esc(d.title)}</h2><p class="th-line">${esc(d.th)}</p>`));
+    cover.append(el("div", "", `<span class="dlabel">${dayName(i)} · ${dateLabel(d.date)}</span><h2>${esc(d.title)}</h2><p class="th-line">${esc(d.th)}</p>`));
     const events = eventsOf(i);
     const sub = el("div", "dsub");
     const tools = el("div", "dsub-tools");
@@ -1188,7 +1791,7 @@ function renderDays() {
       g.href = "#guide";
       tools.append(g);
     }
-    const url = dayRouteUrl(d.date, events);
+    const url = dayRouteUrl(d.date, events.filter(ev => !ev.optional && !ev.spots && !ev.offMap));
     if (url) {
       const a = iconButton("a", ICONS.pin, "Open this day's route in Amap", "Route");
       Object.assign(a, { href: url, target: "_blank", rel: "noopener" });
@@ -1196,8 +1799,11 @@ function renderDays() {
     }
     sub.append(el("span", "", dayNote(d)), tools);
     const ul = el("ul", "tl");
-    ul.append(...events.map(renderEvent));
+    let prev = PLACES[morningHotel(d.date)?.zh] ?? null;
+    ul.append(...events.map(ev => { const li = renderEvent(ev, prev); if (!ev.optional && !ev.spots && !ev.offMap) prev = evPlace(ev) ?? prev; return li; }));
     sec.append(cover, sub, ul);
+    const map = dayMap(d);
+    if (map) sec.append(map);
     if (d.picks) sec.append(freeDayPicks(d.picks));
     root.append(sec);
     const dt = dateOf(d.date);
@@ -1205,7 +1811,7 @@ function renderDays() {
     a.title = d.altAt;
     if (d.date === today) a.classList.add("today");
     a.style.gridColumn = i + 1;
-    a.href = `#${id}`; a.dataset.id = id; a.setAttribute("aria-label", `Day ${i + 1} · ${dateLabel(d.date)} · ${d.altAt}`);
+    a.href = `#${id}`; a.dataset.id = id; a.setAttribute("aria-label", `${dayName(i)} · ${dateLabel(d.date)} · ${d.altAt}`);
     nav.append(a);
   });
   nav.prepend(ridge());
@@ -1267,7 +1873,7 @@ function renderFlights() {
 // one card per stop, in trip order: when you are there, a temperature bar on one shared scale, sun times, and park hours and altitude
 const WX_STOPS = [
   { en:"Shanghai", when:"10–14 Dec" },
-  { en:"Yu Garden", when:"Sat 12" },
+  { en:"Yu Garden", when:"Fri 11" },
   { en:"The Bund", when:"Fri 11" },
   { en:"Jing'an Temple", when:"Sun 13" },
   { en:"Shanghai Tower", when:"Sun 13" },
@@ -1458,7 +2064,7 @@ function posterSvg() {
   let y = DY;
   DAYS.forEach((d, i) => {
     const x = PM, w = MAIN_W, x0 = x + 98, px = x + w - 10 - photoW, cw = px - 18 - x0, high = d.alt > SICK, dt = dateOf(d.date);
-    const evs = eventsOf(i), p = [];
+    const evs = eventsOf(i).filter(e => !e.optional), p = [];
     p.push(T(x0, y + 34, d.th, "dtitle"));
     const thW = tw(d.th, "dtitle");
     if (thW + 12 + tw(d.title, "dten") <= cw) p.push(T(x0 + thW + 12, y + 34, d.title, "dten"));
@@ -1763,6 +2369,7 @@ function buildOpenItems() {
   renderOpenItems();
 }
 
+const itemPhoto = item => item.img ?? (item.photo ? thumbUrl(item.photo) : null);
 const itemCard = item => placeCard({ zh: item.zh, thai: item.th, addr: item.addr });
 
 function heartButton(key, name) {
@@ -1779,7 +2386,7 @@ function itemToggle(item, tags) {
   const b = el("button", "gd-toggle");
   b.type = "button";
   const chips = item.tags.slice(0, tags).map(t => `<span class="chip">${Rate.annotate(esc(t))}</span>`).join("");
-  b.append(item.photo ? photo(thumbUrl(item.photo), "gd-thumb") : el("span", "gd-thumb"),
+  b.append(itemPhoto(item) ? photo(itemPhoto(item), "gd-thumb") : el("span", "gd-thumb"),
     el("span", "gd-name", `<b>${esc(item.name)}</b><span class="gd-th">${esc(item.th)}</span>${chips ? `<span class="gd-mini">${chips}</span>` : ""}`));
   return b;
 }
@@ -1800,7 +2407,7 @@ function guideItem(item, secId) {
 }
 
 function itemDetails(card, item) {
-  if (item.photo) card.prepend(photo(thumbUrl(item.photo), "gd-photo"), el("p", "gd-credit", esc(item.photoCredit)));
+  if (itemPhoto(item)) card.prepend(photo(itemPhoto(item), "gd-photo"), el("p", "gd-credit", esc(item.photoCredit)));
   const more = el("div", "gd-more");
   if (item.tags.length) more.append(el("div", "gd-tags", item.tags.map(t => `<span class="chip">${Rate.annotate(esc(t))}</span>`).join("")));
   more.append(el("p", "gd-note", Rate.annotate(esc(item.note))), zhRow(item.zh, itemCard(item)));
@@ -2189,7 +2796,7 @@ function renderCountdown() {
   const n = Math.round((today - start) / 864e5) + 1, next = document.querySelector(".ev.next")?.dataset.time;
   box.innerHTML = today > end
     ? `<div class="cd-trip"><p class="cd-cap">Trip over</p><b>Home</b></div>`
-    : `<div class="cd-trip"><p class="cd-cap">${dateLabel(DAYS[n - 1].date)}</p><b>Day ${n}<small> / ${DAYS.length}</small></b>${next ? `<p>Next ${esc(next)}</p>` : ""}</div>`;
+    : `<div class="cd-trip"><p class="cd-cap">${dateLabel(DAYS[n - 1].date)}</p><b>${dayName(n - 1)}<small> / ${DAYS.length - 1}</small></b>${next ? `<p>Next ${esc(next)}</p>` : ""}</div>`;
 }
 // the seconds tick before take-off while the page is visible
 setInterval(() => { if (takeOff() > currentTime() && document.hidden === false) renderCountdown(); }, 1000);
@@ -2247,6 +2854,7 @@ function renderTrip() {
   renderPoster();
   buildOpenItems();
   renderDays();
+  renderCosts();
   refreshActiveDay();
   refreshClock();
 }

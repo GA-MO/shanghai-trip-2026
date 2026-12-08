@@ -1,5 +1,5 @@
 // เปลี่ยนเลขเวอร์ชันเมื่อเพิ่มหรือเปลี่ยนชื่อไฟล์ในรายการ FILES (รูปอยู่ในแคชแยกและไม่ถูกลบตอนอัปเดต)
-const CACHE = "shanghai-trip-v2";
+const CACHE = "shanghai-trip-v3";
 const IMAGE_CACHE = "shanghai-trip-images";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "fonts/outfit-400.woff2", "fonts/outfit-500.woff2", "fonts/outfit-600.woff2", "fonts/plex-thai-400.woff2", "fonts/plex-thai-500.woff2", "fonts/plex-thai-600.woff2"];
 const IMAGE_HOSTS = ["commons.wikimedia.org", "thumb.wikimedia.org", "upload.wikimedia.org"];
@@ -41,6 +41,6 @@ async function networkFirst(request) {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (IMAGE_HOSTS.includes(url.hostname)) e.respondWith(cacheFirst(e.request));
+  if (IMAGE_HOSTS.includes(url.hostname) || (url.origin === location.origin && url.pathname.includes("/img/"))) e.respondWith(cacheFirst(e.request));
   else if (url.origin === location.origin) e.respondWith(networkFirst(e.request));
 });
